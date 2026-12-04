@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Field Incharge | Industrial Web Applications — Buy or Subscribe</title>
+  <title>Field Incharge | Industrial Site Applications</title>
   <link id="dynamicFavicon" rel="icon" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,15 +19,14 @@
       --ink-2: #334155;
       --muted: #64748b;
       --brand: #0f172a;
-      --accent: #ea580c;
-      --link: #1d4ed8;
-      --link-soft: #eff6ff;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
       --green: #16a34a;
       --green-soft: #f0fdf4;
       --logo-h: 40px;
       --radius: 14px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 12px 26px rgba(15, 23, 42, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,7 +39,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ANNOUNCEMENT BAR */
+    /* Hidden by default until SETTINGS -> SHOW_PRICING = Yes */
+    .pricing-only { display: none !important; }
+    body.pricing-enabled .pricing-only { display: revert !important; }
+    body.pricing-enabled .pricing-only.flex-item { display: inline-flex !important; }
+    body.pricing-enabled .pricing-only.grid-item { display: grid !important; }
+
+    /* OPTIONAL TOP NOTICE */
     .announce-bar {
       display: none;
       background: var(--brand);
@@ -51,18 +56,18 @@
       padding: 8px 16px;
     }
 
-    /* NAVBAR */
+    /* CLEAN CORPORATE NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      height: 68px;
+      height: 66px;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       height: 100%;
       margin: 0 auto;
       padding: 0 24px;
@@ -78,7 +83,6 @@
       cursor: pointer;
       text-decoration: none;
       color: var(--ink);
-      flex-shrink: 0;
     }
     .brand-mark {
       height: var(--logo-h);
@@ -94,40 +98,13 @@
       font-size: 15px;
       overflow: hidden;
     }
-    .brand-mark.has-logo {
-      background: transparent;
-      border-radius: 6px;
-    }
-    .brand-mark img {
-      height: var(--logo-h);
-      width: auto;
-      max-width: 160px;
-      object-fit: contain;
-      display: block;
-    }
+    .brand-mark.has-logo { background: transparent; border-radius: 6px; }
+    .brand-mark img { height: var(--logo-h); width: auto; max-width: 160px; object-fit: contain; display: block; }
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.3px;
-      line-height: 1.15;
-    }
+    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.3px; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .nav-links a {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-2);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: var(--link); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex;
@@ -137,7 +114,7 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 9px;
       border: 1px solid transparent;
       cursor: pointer;
@@ -148,152 +125,60 @@
     .btn-primary { background: var(--brand); color: #fff; }
     .btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
     .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .btn-accent:hover { filter: brightness(0.92); }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--border-strong); }
     .btn-outline:hover { background: var(--surface); border-color: #94a3b8; }
     .btn-wa { background: var(--green); color: #fff; }
     .btn-wa:hover { filter: brightness(0.92); }
     .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
 
-    /* HERO */
-    .hero-wrap {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.06), transparent 45%),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border-bottom: 1px solid var(--border);
-    }
-    .hero {
-      max-width: 1200px;
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 54px 24px 50px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 36px;
-      align-items: center;
+      padding: 36px 24px 60px;
+    }
+
+    /* COMPACT CORPORATE HEADER */
+    .hub-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
     }
     .trust-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      gap: 7px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--link);
-      background: var(--link-soft);
+      color: var(--accent);
+      background: var(--accent-soft);
       border: 1px solid #dbeafe;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
-    .trust-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .hero h1 {
+    .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .hub-header h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(28px, 3.8vw, 44px);
+      font-size: clamp(24px, 3vw, 34px);
       font-weight: 800;
-      letter-spacing: -0.8px;
-      line-height: 1.15;
-      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+      line-height: 1.18;
+      margin-bottom: 6px;
     }
-    .hero-desc {
-      font-size: 15.5px;
-      color: var(--ink-2);
-      max-width: 560px;
-      margin-bottom: 24px;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Ownership Overview Card */
-    .ownership-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-    }
-    .oc-head {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .oc-option {
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      margin-bottom: 12px;
-    }
-    .oc-option.featured {
-      background: #fff;
-      border-color: #93c5fd;
-      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.06);
-    }
-    .oc-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-    .oc-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .hub-header p {
       font-size: 14.5px;
-      font-weight: 700;
-    }
-    .oc-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--link-soft);
-      color: var(--link);
-    }
-    .oc-tag.buy { background: #fff7ed; color: var(--accent); }
-    .oc-option p { font-size: 13px; color: var(--ink-2); }
-    .oc-foot {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--muted);
+      color: var(--ink-2);
+      max-width: 650px;
     }
 
-    /* CATALOG SECTION */
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 50px 24px;
-    }
-    .sec-bar { margin-bottom: 22px; }
-    .sec-bar h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
-    .sec-bar p { font-size: 14px; color: var(--muted); margin-top: 4px; }
-
+    /* FILTER & SEARCH BAR */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -312,7 +197,9 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
+    .pill:hover { border-color: #94a3b8; }
     .pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
     .search-wrap { position: relative; width: 260px; max-width: 100%; }
@@ -323,9 +210,10 @@
       border: 1px solid var(--border);
       background: var(--surface);
       font-size: 13.5px;
+      color: var(--ink);
       outline: none;
     }
-    .search-wrap input:focus { background: #fff; border-color: var(--link); }
+    .search-wrap input:focus { background: #fff; border-color: var(--accent); }
     .search-wrap svg {
       position: absolute;
       left: 11px;
@@ -336,10 +224,10 @@
       height: 15px;
     }
 
-    /* APP CARDS */
+    /* CLEAN APP CARDS */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
       gap: 22px;
     }
     .app-card {
@@ -358,7 +246,7 @@
     }
     .card-media {
       position: relative;
-      height: 175px;
+      height: 170px;
       background: linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
@@ -368,13 +256,13 @@
     .card-placeholder {
       width: 100%;
       height: 100%;
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: #fff;
       background:
-        radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.28), transparent 55%),
+        radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.25), transparent 55%),
         linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
     }
     .ph-top { display: flex; align-items: center; justify-content: space-between; }
@@ -389,7 +277,7 @@
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
     .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; }
-    .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
 
     .card-badge {
       position: absolute;
@@ -399,13 +287,13 @@
       color: var(--ink);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       box-shadow: var(--shadow-sm);
     }
 
     .card-body {
-      padding: 20px;
+      padding: 18px 20px 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -414,6 +302,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 6px;
     }
     .card-cat {
@@ -421,7 +310,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--link);
+      color: var(--accent);
     }
     .apk-pill {
       font-size: 11px;
@@ -437,35 +326,19 @@
 
     .card-body h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .card-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; }
+    .card-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
 
-    .feature-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      margin-bottom: 14px;
-    }
-    .feature-list li {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 5px;
-    }
-    .feature-list li::before { content: "✓"; color: var(--green); font-weight: 800; }
-
-    /* DEMO CREDENTIALS BOX ON CARD */
+    /* LOGIN CREDENTIALS BOX (SHOWN ONLY IF LOGIN IS SET IN SHEET) */
     .cred-box {
       background: #f8fafc;
       border: 1px solid #dbeafe;
-      border-left: 3px solid var(--link);
+      border-left: 3px solid var(--accent);
       border-radius: 9px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       margin-bottom: 14px;
       font-size: 12px;
     }
@@ -478,11 +351,7 @@
       margin-bottom: 6px;
     }
     .cred-note { font-weight: 500; color: var(--muted); font-size: 11px; }
-    .cred-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .cred-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .cred-chip {
       display: inline-flex;
       align-items: center;
@@ -490,33 +359,26 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 3px 8px;
       color: var(--ink-2);
     }
-    .cred-chip code {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-weight: 700;
-      color: var(--ink);
-      font-size: 12px;
-    }
+    .cred-chip code { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--ink); }
     .copy-mini {
       border: none;
-      background: var(--link-soft);
-      color: var(--link);
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 10.5px;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
       cursor: pointer;
     }
-    .copy-mini:hover { background: #dbeafe; }
 
+    /* FUTURE PRICING STRIP (HIDDEN BY DEFAULT) */
     .price-strip {
-      margin-top: auto;
-      display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -526,13 +388,13 @@
     .price-box strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; }
 
     .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      margin-top: auto;
+      display: flex;
       gap: 10px;
     }
-    .card-actions .btn { width: 100%; padding: 10px 12px; font-size: 13px; }
+    .card-actions .btn { flex: 1; padding: 10px 12px; font-size: 13.5px; }
 
-    /* PRICING MODELS */
+    /* FUTURE PRICING SECTION (HIDDEN BY DEFAULT) */
     .models-bg {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -548,53 +410,46 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
     }
     .model-card.highlight { border: 2px solid var(--brand); box-shadow: var(--shadow-md); }
-    .model-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--link);
-      margin-bottom: 8px;
-    }
-    .model-card.highlight .model-kicker { color: var(--accent); }
-    .model-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-    .model-card > p { font-size: 14px; color: var(--ink-2); margin-bottom: 18px; }
-    .model-list { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .model-list li { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 9px; }
+    .model-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 6px; }
+    .model-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .model-card > p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
+    .model-list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .model-list li { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; }
     .model-list li::before { content: "✓"; color: var(--green); font-weight: 800; }
 
     /* FOOTER */
     .footer {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 30px 24px 44px;
+      padding: 24px 24px 40px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    /* LIVE EMBEDDED WORKSPACE */
+    /* LIVE APP WORKSPACE (fieldincharge.in/<slug>) */
     .workspace {
       display: none;
       flex-direction: column;
-      height: calc(100vh - 68px);
+      height: calc(100vh - 66px);
       background: #fff;
     }
     .workspace.active { display: flex; }
     .workspace.full-mode { position: fixed; inset: 0; height: 100vh; z-index: 90; }
 
     .ws-bar {
-      min-height: 52px;
-      padding: 8px 18px;
+      min-height: 50px;
+      padding: 7px 18px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -628,7 +483,6 @@
     }
     .ws-btn:hover { background: var(--surface-2); color: var(--ink); }
 
-    /* SLIM DEMO LOGIN BANNER INSIDE WORKSPACE */
     .ws-cred-strip {
       display: none;
       padding: 8px 18px;
@@ -641,12 +495,7 @@
       font-size: 12.5px;
     }
     .ws-cred-strip.show { display: flex; }
-    .ws-cred-items {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .ws-cred-items { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 
     .iframe-stage { position: relative; flex: 1; width: 100%; background: #fff; }
     .stage-loader {
@@ -673,12 +522,12 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .app-iframe { width: 100%; height: 100%; border: none; display: block; }
 
-    /* MODALS (BUY/SUBSCRIBE & APK) */
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(11, 18, 32, 0.58);
+      background: rgba(11, 18, 32, 0.55);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -688,7 +537,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       background: #fff;
       border-radius: 16px;
       border: 1px solid var(--border);
@@ -705,7 +554,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .modal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; }
+    .modal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17.5px; font-weight: 800; }
     .modal-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .modal-close {
       border: none;
@@ -715,40 +564,36 @@
       border-radius: 8px;
       font-size: 18px;
       cursor: pointer;
-      color: var(--ink-2);
     }
     .modal-body { padding: 20px 22px 24px; }
 
-    .plan-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .plan-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .plan-chip {
-      padding: 9px 8px;
-      border-radius: 9px;
+      padding: 8px;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-2);
       cursor: pointer;
-      text-align: center;
     }
     .plan-chip.selected { background: var(--brand); border-color: var(--brand); color: #fff; }
-
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
     .field.full { grid-column: 1 / -1; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 9px;
       border: 1px solid var(--border-strong);
       font-family: inherit;
       font-size: 13.5px;
       outline: none;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--link); }
-
     .modal-success { text-align: center; padding: 14px 6px; display: none; }
+
     .apk-steps {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -761,7 +606,7 @@
     .apk-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
     .skeleton-card {
-      height: 360px;
+      height: 320px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: linear-gradient(90deg, #f8fafc 25%, #f1f5f9 50%, #f8fafc 75%);
@@ -778,103 +623,52 @@
       color: var(--muted);
     }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 34px 20px; }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .nav-inner { padding: 0 14px; }
-      .section { padding: 34px 16px; }
+      .container { padding: 24px 16px 44px; }
       .app-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .feature-list { grid-template-columns: 1fr; }
       .hide-sm { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- OPTIONAL SHEET-CONTROLLED ANNOUNCEMENT BAR -->
+  <!-- OPTIONAL ANNOUNCEMENT BAR -->
   <div class="announce-bar" id="announceBar"></div>
 
-  <!-- TOP NAVBAR -->
-  <header class="navbar" id="mainNavbar">
+  <!-- MINIMAL CORPORATE NAVBAR -->
+  <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="closeWorkspace(true)">
         <div class="brand-mark" id="brandMark">FI</div>
         <div class="brand-text">
           <span class="brand-title" id="brandName">Field Incharge</span>
-          <span class="brand-sub" id="brandTagline">Industrial Software Suite</span>
+          <span class="brand-sub" id="brandTagline">Industrial Site Applications</span>
         </div>
       </div>
 
-      <nav class="nav-links">
-        <a href="#apps" onclick="closeWorkspace(true)">Live Applications</a>
-        <a href="#pricing" onclick="closeWorkspace(true)">Buy vs. Subscribe</a>
-        <a href="javascript:void(0)" onclick="openQuoteModal('Custom Industrial App', 'Custom Build')">Custom Development</a>
-      </nav>
-
-      <div>
-        <button class="btn btn-primary" onclick="openQuoteModal('General Inquiry', 'Subscription')">Get Pricing</button>
+      <div class="nav-right">
+        <a class="btn btn-outline btn-sm" id="navSupportLink" href="https://wa.me/918007389008" target="_blank" rel="noopener">Support</a>
+        <button class="btn btn-primary btn-sm pricing-only flex-item" onclick="openQuoteModal('General Inquiry', 'Subscription')">Get Pricing</button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN PORTAL VIEW -->
+  <!-- MAIN APP HUB VIEW -->
   <div id="portalView">
-
-    <!-- HERO -->
-    <section class="hero-wrap">
-      <div class="hero">
+    <main class="container">
+      <div class="hub-header">
         <div>
-          <div class="trust-pill">
+          <div class="trust-pill" id="trustPill">
             <span class="trust-dot"></span>
-            <span id="msmeBadge">Udyam MSME &amp; GeM Registered Enterprise</span>
+            <span id="trustBadge">Udyam MSME &amp; GeM Registered</span>
           </div>
-          <h1 id="heroHeading">Industrial Site Software. Ready to Buy or Subscribe.</h1>
-          <p class="hero-desc" id="heroSubtitle">
-            Deploy field-tested DPR, Scaffolding Inspection, Training, and Workforce apps under your own company brand—with Google Sheets sync and Android APK support.
+          <h1 id="heroHeading">Industrial Site Applications</h1>
+          <p id="heroSubtitle">
+            Fast, mobile-ready web tools for scaffolding operations, safety inspections, training, and daily site reporting. Select any app below to start.
           </p>
-          <div class="hero-cta">
-            <a href="#apps" class="btn btn-accent" id="heroCtaPrimary">Try Live Demo Apps &darr;</a>
-            <button class="btn btn-outline" id="heroCtaSecondary" onclick="openQuoteModal('Complete App Ownership', 'Complete Buyout')">Buy Complete App</button>
-          </div>
-          <div class="hero-meta" id="heroHighlights">
-            <span>&#10003; White-Label Company Branding</span>
-            <span>&#10003; Own Google Sheets Database</span>
-            <span>&#10003; Web + Android APK Ready</span>
-          </div>
         </div>
-
-        <div class="ownership-card">
-          <div class="oc-head">2 Flexible Licensing Models</div>
-          <div class="oc-option featured">
-            <div class="oc-row">
-              <span class="oc-title">Monthly / Annual Subscription</span>
-              <span class="oc-tag">Low Upfront</span>
-            </div>
-            <p>Launch immediately with your company logo, dedicated Google Sheet database, managed hosting, and ongoing WhatsApp support.</p>
-          </div>
-          <div class="oc-option">
-            <div class="oc-row">
-              <span class="oc-title">Complete One-Time Buyout</span>
-              <span class="oc-tag buy">100% Ownership</span>
-            </div>
-            <p>Full source code transfer &amp; deployment on your own domain/GitHub/Vercel with zero recurring subscription fees.</p>
-          </div>
-          <div class="oc-foot">
-            <span>Need a custom site workflow?</span>
-            <a href="javascript:void(0)" onclick="openQuoteModal('Custom Site App', 'Custom Build')" style="color:var(--link);font-weight:700;text-decoration:none;">Talk to Sales &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- APPS CATALOG -->
-    <section class="section" id="apps">
-      <div class="sec-bar">
-        <h2 id="catalogHeading">Live Industrial Applications</h2>
-        <p id="catalogSubtitle">Test any application live inside our workspace with demo credentials before choosing Subscription or Full Ownership.</p>
       </div>
 
       <div class="controls">
@@ -885,42 +679,39 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="searchInput" placeholder="Search DPR, Inspector, Safety..." oninput="renderApps()" />
+          <input type="text" id="searchInput" placeholder="Search apps..." oninput="renderApps()" />
         </div>
       </div>
 
-      <div class="app-grid" id="appGrid">
+      <section class="app-grid" id="appGrid">
         <div class="skeleton-card"></div>
         <div class="skeleton-card"></div>
         <div class="skeleton-card"></div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- PRICING MODELS (CONTROLLED FROM PRICING_PLANS SHEET) -->
-    <section class="models-bg" id="pricing">
-      <div class="section">
-        <div class="sec-bar">
-          <h2 id="pricingHeading">Choose How You Deploy</h2>
-          <p id="pricingSubtitle">Every application on Field Incharge is available either on monthly subscription or complete outright sale.</p>
-        </div>
+    <!-- FUTURE PRICING SECTION (AUTOMATICALLY HIDDEN WHEN SHOW_PRICING = No) -->
+    <section class="models-bg pricing-only" id="pricingSection">
+      <div class="container" style="padding-top:46px;padding-bottom:52px;">
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;">Deployment Options</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px;">Available on flexible subscription or complete company buyout.</p>
         <div class="models-grid" id="pricingGrid"></div>
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
       <div>
         <strong id="footerBrand" style="color:var(--ink);">Field Incharge</strong> &copy; <span id="yearNow"></span> ·
-        <span id="footerText">Industrial Scaffolding &amp; Site Automation Solutions</span>
+        <span id="footerText">Industrial Scaffolding &amp; Site Operations Tools</span>
       </div>
       <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-        <a id="footerWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;text-decoration:none;">WhatsApp: <span id="displayPhone">+91 80073 89008</span></a>
+        <a id="footerWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none;">WhatsApp: <span id="displayPhone">+91 80073 89008</span></a>
         <a id="footerEmail" href="mailto:contact@fieldincharge.in" style="color:var(--ink-2);text-decoration:none;">contact@fieldincharge.in</a>
       </div>
     </footer>
   </div>
 
-  <!-- LIVE APP WORKSPACE VIEW (fieldincharge.in/<slug>) -->
+  <!-- EMBEDDED APP WORKSPACE VIEW (fieldincharge.in/<slug>) -->
   <section class="workspace" id="workspaceView">
     <div class="ws-bar">
       <div class="ws-left">
@@ -928,15 +719,14 @@
         <select class="ws-select" id="wsSwitcher" onchange="launchApp(this.value, true)"></select>
       </div>
       <div class="ws-right">
-        <button class="ws-btn" id="wsCredToggleBtn" style="display:none;color:var(--link);border-color:#93c5fd;" onclick="toggleWsCredStrip()">Demo Login</button>
+        <button class="ws-btn" id="wsCredToggleBtn" style="display:none;color:var(--accent);border-color:#93c5fd;" onclick="toggleWsCredStrip()">Login Info</button>
         <button class="ws-btn" id="wsApkBtn" style="display:none;color:var(--green);border-color:#86efac;" onclick="openApkForActiveApp()">Download APK</button>
-        <button class="btn btn-accent btn-sm" onclick="openQuoteForActiveApp()">Buy / Subscribe</button>
+        <button class="btn btn-accent btn-sm pricing-only flex-item" onclick="openQuoteForActiveApp()">Buy / Subscribe</button>
         <button class="ws-btn hide-sm" onclick="reloadWorkspace()">Reload</button>
         <a class="ws-btn hide-sm" id="wsExternalLink" href="#" target="_blank" rel="noopener">Fullscreen &#8599;</a>
       </div>
     </div>
 
-    <!-- AUTO DEMO CREDENTIALS BAR (ONLY FOR LOGIN-PROTECTED APPS) -->
     <div class="ws-cred-strip" id="wsCredStrip">
       <div class="ws-cred-items" id="wsCredItems"></div>
       <button class="ws-btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleWsCredStrip(false)">Hide &times;</button>
@@ -945,7 +735,7 @@
     <div class="iframe-stage">
       <div class="stage-loader" id="stageLoader">
         <div class="spinner"></div>
-        <span id="stageLoaderText">Launching application workspace...</span>
+        <span id="stageLoaderText">Opening application...</span>
       </div>
       <iframe
         id="appFrame"
@@ -956,13 +746,40 @@
     </div>
   </section>
 
-  <!-- BUY / SUBSCRIBE INQUIRY MODAL -->
+  <!-- APK DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="apkModal" onclick="if(event.target===this) closeApkModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="apkModalTitle">Download Android App (APK)</h3>
+          <p>Direct Android package for field mobile use.</p>
+        </div>
+        <button class="modal-close" onclick="closeApkModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="apk-steps">
+          <strong>3-Step Android Installation:</strong>
+          <ol>
+            <li>Tap <strong>Download APK Now</strong> below.</li>
+            <li>Open the downloaded file and allow installation if prompted.</li>
+            <li>Tap <strong>Install</strong> to add the app to your home screen.</li>
+          </ol>
+        </div>
+        <a id="apkDownloadBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;padding:12px;margin-bottom:10px;">
+          Download APK Now &darr;
+        </a>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeApkModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUTURE INQUIRY / QUOTE MODAL (ACTIVATES WHEN SHOW_PRICING = Yes) -->
   <div class="modal-backdrop" id="quoteModal" onclick="if(event.target===this) closeQuoteModal()">
     <div class="modal">
       <div class="modal-head">
         <div>
-          <h3>Get Pricing &amp; Deployment Details</h3>
-          <p>Submit your requirement for instant branding, pricing &amp; setup support.</p>
+          <h3>Request Pricing &amp; Setup</h3>
+          <p>Choose Subscription or Complete Ownership for your company.</p>
         </div>
         <button class="modal-close" onclick="closeQuoteModal()">&times;</button>
       </div>
@@ -974,15 +791,14 @@
             <button type="button" class="plan-chip" data-plan="Custom Build" onclick="selectPlan(this)">Custom Build</button>
           </div>
           <input type="hidden" id="qPlan" value="Subscription" />
-
           <div class="form-grid">
             <div class="field full">
-              <label>Application / Product</label>
+              <label>Application</label>
               <input type="text" id="qApp" readonly style="background:var(--surface);font-weight:600;" />
             </div>
             <div class="field">
               <label>Your Name *</label>
-              <input type="text" id="qName" required placeholder="e.g. Rajesh Sharma" />
+              <input type="text" id="qName" required placeholder="Full Name" />
             </div>
             <div class="field">
               <label>WhatsApp / Mobile *</label>
@@ -993,82 +809,42 @@
               <input type="text" id="qCompany" placeholder="Optional" />
             </div>
             <div class="field">
-              <label>Approx. Users / Sites</label>
+              <label>Team Size</label>
               <select id="qTeam">
-                <option value="1-5 Users (Single Site)">1–5 Users (Single Site)</option>
+                <option value="1-5 Users">1–5 Users</option>
                 <option value="5-20 Users">5–20 Users</option>
-                <option value="20+ Users (Multi-Site)">20+ Users (Multi-Site)</option>
-                <option value="Contractor / Agency">Contractor / Agency</option>
+                <option value="20+ Users">20+ Users</option>
               </select>
             </div>
             <div class="field full">
-              <label>Email (Optional)</label>
-              <input type="email" id="qEmail" placeholder="name@company.com" />
-            </div>
-            <div class="field full">
-              <label>Branding / Custom Requirements (Optional)</label>
-              <textarea id="qNotes" rows="2" placeholder="Company logo, custom PDF format, Android APK, etc."></textarea>
+              <label>Requirements (Optional)</label>
+              <textarea id="qNotes" rows="2" placeholder="Company logo, custom PDF format, APK..."></textarea>
             </div>
           </div>
-
-          <button type="submit" id="submitLeadBtn" class="btn btn-primary" style="width:100%;padding:12px;margin-top:4px;">
-            Submit &amp; Get Instant Quote
-          </button>
+          <button type="submit" id="submitLeadBtn" class="btn btn-primary" style="width:100%;padding:11px;margin-top:4px;">Submit Request</button>
         </form>
-
         <div class="modal-success" id="modalSuccess">
-          <div style="width:48px;height:48px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 12px;font-size:22px;font-weight:800;">✓</div>
-          <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin-bottom:6px;">Inquiry Received!</h4>
-          <p id="successMsg" style="font-size:13.5px;color:var(--ink-2);margin-bottom:18px;"></p>
-          <a id="waConfirmBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener" style="width:100%;padding:12px;margin-bottom:10px;">
-            Chat on WhatsApp Now
-          </a>
-          <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeQuoteModal()">Back to Portal</button>
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 10px;font-size:20px;font-weight:800;">✓</div>
+          <h4 style="font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:6px;">Request Sent!</h4>
+          <p id="successMsg" style="font-size:13.5px;color:var(--ink-2);margin-bottom:16px;"></p>
+          <a id="waConfirmBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener" style="width:100%;padding:11px;margin-bottom:8px;">Connect on WhatsApp</a>
+          <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeQuoteModal()">Close</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ANDROID APK DOWNLOAD MODAL -->
-  <div class="modal-backdrop" id="apkModal" onclick="if(event.target===this) closeApkModal()">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <h3 id="apkModalTitle">Download Android App (APK)</h3>
-          <p>Verified direct enterprise package for field smartphones.</p>
-        </div>
-        <button class="modal-close" onclick="closeApkModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p style="font-size:13.5px;color:var(--ink-2);">
-          This is an official private industrial APK (not listed on Google Play Store). It is completely safe for company supervisors and inspectors.
-        </p>
-        <div class="apk-steps">
-          <strong>Quick 3-Step Android Installation:</strong>
-          <ol>
-            <li>Tap <strong>Download APK Now</strong> below and wait for download to finish.</li>
-            <li>Open the downloaded file. If prompted, tap <strong>Settings &rarr; Allow from this source</strong>.</li>
-            <li>Tap <strong>Install</strong> and open the app from your home screen.</li>
-          </ol>
-        </div>
-        <a id="apkDownloadBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;padding:12px;margin-bottom:10px;">
-          Download APK Now &darr;
-        </a>
-        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeApkModal()">Close</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // ONLY ONE LINE TO EDIT: Paste your deployed Google Apps Script Web App URL
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
     // =========================================================================
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
+    const GAS_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
-    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V2";
+    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V3";
     let PORTAL_SETTINGS = {
+      SHOW_PRICING: "No",
       BRAND_NAME: "Field Incharge",
-      BRAND_TAGLINE: "Industrial Software Suite",
+      BRAND_TAGLINE: "Industrial Site Applications",
       WHATSAPP_NUMBER: "918007389008",
       DISPLAY_PHONE: "+91 80073 89008",
       CONTACT_EMAIL: "contact@fieldincharge.in"
@@ -1079,6 +855,11 @@
     let ACTIVE_APP = null;
 
     document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    function isPricingEnabled() {
+      const val = String(PORTAL_SETTINGS.SHOW_PRICING || "no").trim().toLowerCase();
+      return val === "yes" || val === "true" || val === "on";
+    }
 
     function resolvePhotoUrl(url) {
       if (!url) return "";
@@ -1109,7 +890,7 @@
       const done = () => {
         const prev = btn.textContent;
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = prev; }, 1400);
+        setTimeout(() => { btn.textContent = prev; }, 1300);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -1141,11 +922,12 @@
       PORTAL_SETTINGS = { ...PORTAL_SETTINGS, ...s };
       const root = document.documentElement;
 
+      document.body.classList.toggle("pricing-enabled", isPricingEnabled());
+
       if (s.PRIMARY_COLOR) root.style.setProperty("--brand", s.PRIMARY_COLOR);
       if (s.ACCENT_COLOR) root.style.setProperty("--accent", s.ACCENT_COLOR);
-      if (s.LINK_COLOR) root.style.setProperty("--link", s.LINK_COLOR);
       if (s.LOGO_HEIGHT_PX && !isNaN(Number(s.LOGO_HEIGHT_PX))) {
-        root.style.setProperty("--logo-h", Math.min(54, Math.max(28, Number(s.LOGO_HEIGHT_PX))) + "px");
+        root.style.setProperty("--logo-h", Math.min(52, Math.max(28, Number(s.LOGO_HEIGHT_PX))) + "px");
       }
 
       if (s.BRAND_NAME) {
@@ -1153,23 +935,18 @@
         document.getElementById("footerBrand").textContent = s.BRAND_NAME;
       }
       if (s.BRAND_TAGLINE) document.getElementById("brandTagline").textContent = s.BRAND_TAGLINE;
-      if (s.MSME_BADGE) document.getElementById("msmeBadge").textContent = s.MSME_BADGE;
       if (s.HERO_HEADING) document.getElementById("heroHeading").textContent = s.HERO_HEADING;
       if (s.HERO_SUBTITLE) document.getElementById("heroSubtitle").textContent = s.HERO_SUBTITLE;
-      if (s.HERO_CTA_PRIMARY) document.getElementById("heroCtaPrimary").innerHTML = escapeHtml(s.HERO_CTA_PRIMARY) + " &darr;";
-      if (s.HERO_CTA_SECONDARY) document.getElementById("heroCtaSecondary").textContent = s.HERO_CTA_SECONDARY;
-      if (s.CATALOG_HEADING) document.getElementById("catalogHeading").textContent = s.CATALOG_HEADING;
-      if (s.CATALOG_SUBTITLE) document.getElementById("catalogSubtitle").textContent = s.CATALOG_SUBTITLE;
-      if (s.PRICING_HEADING) document.getElementById("pricingHeading").textContent = s.PRICING_HEADING;
-      if (s.PRICING_SUBTITLE) document.getElementById("pricingSubtitle").textContent = s.PRICING_SUBTITLE;
       if (s.FOOTER_TEXT) document.getElementById("footerText").textContent = s.FOOTER_TEXT;
       if (s.DISPLAY_PHONE) document.getElementById("displayPhone").textContent = s.DISPLAY_PHONE;
 
-      if (s.HERO_HIGHLIGHTS) {
-        const items = s.HERO_HIGHLIGHTS.split("|").map(x => x.trim()).filter(Boolean);
-        if (items.length) {
-          document.getElementById("heroHighlights").innerHTML = items.map(t => `<span>&#10003; ${escapeHtml(t)}</span>`).join("");
-        }
+      const trustText = s.TRUST_BADGE !== undefined ? s.TRUST_BADGE : (s.MSME_BADGE || "");
+      const trustPill = document.getElementById("trustPill");
+      if (trustText) {
+        document.getElementById("trustBadge").textContent = trustText;
+        trustPill.style.display = "inline-flex";
+      } else {
+        trustPill.style.display = "none";
       }
 
       const bar = document.getElementById("announceBar");
@@ -1181,7 +958,9 @@
       }
 
       if (s.WHATSAPP_NUMBER) {
-        document.getElementById("footerWaLink").href = "https://wa.me/" + s.WHATSAPP_NUMBER.replace(/\D/g, "");
+        const waUrl = "https://wa.me/" + s.WHATSAPP_NUMBER.replace(/\D/g, "");
+        document.getElementById("footerWaLink").href = waUrl;
+        document.getElementById("navSupportLink").href = waUrl;
       }
       if (s.CONTACT_EMAIL) {
         const el = document.getElementById("footerEmail");
@@ -1191,9 +970,8 @@
 
       const mark = document.getElementById("brandMark");
       if (s.LOGO_URL) {
-        const logoSrc = resolvePhotoUrl(s.LOGO_URL);
         mark.classList.add("has-logo");
-        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(s.BRAND_NAME || 'Logo')}" />`;
+        mark.innerHTML = `<img src="${escapeHtml(resolvePhotoUrl(s.LOGO_URL))}" alt="Logo" />`;
       } else {
         mark.classList.remove("has-logo");
         const initials = (s.BRAND_NAME || "FI").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
@@ -1229,23 +1007,20 @@
           </div>
           <div>
             <div class="ph-title">${escapeHtml(title)}</div>
-            <div class="ph-sub">${escapeHtml(tagline || "Click to launch live interactive demo")}</div>
+            <div class="ph-sub">${escapeHtml(tagline || "Click to open application")}</div>
           </div>
         </div>
       `;
     }
 
     function handleCardImgError(img) {
-      img.outerHTML = fallbackPreview(
-        img.dataset.slug || "",
-        img.dataset.title || "",
-        img.dataset.tagline || ""
-      );
+      img.outerHTML = fallbackPreview(img.dataset.slug || "", img.dataset.title || "", img.dataset.tagline || "");
     }
 
     function renderApps() {
       const grid = document.getElementById("appGrid");
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const showPricing = isPricingEnabled();
 
       const filtered = APPS_LIST.filter(app => {
         const matchCat = ACTIVE_CATEGORY === "All" || app.category === ACTIVE_CATEGORY;
@@ -1258,7 +1033,7 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-msg">No applications found. Try clearing your search or selecting "All Apps".</div>`;
+        grid.innerHTML = `<div class="empty-msg">No applications found. Try clearing your search.</div>`;
         return;
       }
 
@@ -1272,13 +1047,11 @@
                onerror="handleCardImgError(this)" />`
           : fallbackPreview(app.slug, app.title, app.tagline);
 
-        const featuresHtml = (app.features || []).slice(0, 4).map(f => `<li>${escapeHtml(f)}</li>`).join("");
         const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
-
         const credHtml = hasCreds ? `
           <div class="cred-box">
             <div class="cred-head">
-              <span>Demo Login Credentials</span>
+              <span>Login Credentials</span>
               ${app.demoLoginNote ? `<span class="cred-note">${escapeHtml(app.demoLoginNote)}</span>` : ""}
             </div>
             <div class="cred-row">
@@ -1300,11 +1073,22 @@
           ? `<button type="button" class="apk-pill" onclick="openApkBySlug('${escapeHtml(app.slug)}')">Android APK &darr;</button>`
           : "";
 
+        const priceHtml = (showPricing && (app.subscriptionPrice || app.fullBuyPrice)) ? `
+          <div class="price-strip pricing-only grid-item">
+            <div class="price-box"><small>Subscription</small><strong>${escapeHtml(app.subscriptionPrice || "Custom")}</strong></div>
+            <div class="price-box"><small>Complete Buyout</small><strong>${escapeHtml(app.fullBuyPrice || "Custom")}</strong></div>
+          </div>
+        ` : "";
+
+        const buyBtnHtml = showPricing
+          ? `<button class="btn btn-outline pricing-only flex-item" onclick="openQuoteBySlug('${escapeHtml(app.slug)}')">Buy / Subscribe</button>`
+          : "";
+
         return `
           <article class="app-card">
             <div class="card-media" onclick="launchApp('${escapeHtml(app.slug)}', true)">
               ${mediaHtml}
-              <span class="card-badge">${escapeHtml(app.badge)}</span>
+              ${app.badge ? `<span class="card-badge">${escapeHtml(app.badge)}</span>` : ""}
             </div>
             <div class="card-body">
               <div class="card-cat-row">
@@ -1313,21 +1097,11 @@
               </div>
               <h3>${escapeHtml(app.title)}</h3>
               <p class="card-desc">${escapeHtml(app.description)}</p>
-              ${featuresHtml ? `<ul class="feature-list">${featuresHtml}</ul>` : ""}
               ${credHtml}
-              <div class="price-strip">
-                <div class="price-box">
-                  <small>Subscription</small>
-                  <strong>${escapeHtml(app.subscriptionPrice)}</strong>
-                </div>
-                <div class="price-box">
-                  <small>Complete Buyout</small>
-                  <strong>${escapeHtml(app.fullBuyPrice)}</strong>
-                </div>
-              </div>
+              ${priceHtml}
               <div class="card-actions">
-                <button class="btn btn-primary" onclick="launchApp('${escapeHtml(app.slug)}', true)">Launch Demo</button>
-                <button class="btn btn-outline" onclick="openQuoteBySlug('${escapeHtml(app.slug)}')">Buy / Subscribe</button>
+                <button class="btn btn-primary" onclick="launchApp('${escapeHtml(app.slug)}', true)">Open Application &rarr;</button>
+                ${buyBtnHtml}
               </div>
             </div>
           </article>
@@ -1393,7 +1167,7 @@
       if (hasCreds) {
         credToggle.style.display = "inline-flex";
         credItems.innerHTML = `
-          <strong style="color:var(--ink);">Demo Login:</strong>
+          <strong style="color:var(--ink);">Login:</strong>
           ${app.demoLoginId ? `
             <span class="cred-chip">
               ID: <code>${escapeHtml(app.demoLoginId)}</code>
@@ -1413,7 +1187,7 @@
       }
 
       document.getElementById("wsExternalLink").href = app.liveUrl;
-      document.getElementById("stageLoaderText").textContent = "Launching " + app.title + "...";
+      document.getElementById("stageLoaderText").textContent = "Opening " + app.title + "...";
       document.getElementById("stageLoader").style.display = "flex";
       document.getElementById("appFrame").src = app.liveUrl;
       window.scrollTo(0, 0);
@@ -1421,11 +1195,8 @@
 
     function toggleWsCredStrip(forceState) {
       const strip = document.getElementById("wsCredStrip");
-      if (typeof forceState === "boolean") {
-        strip.classList.toggle("show", forceState);
-      } else {
-        strip.classList.toggle("show");
-      }
+      if (typeof forceState === "boolean") strip.classList.toggle("show", forceState);
+      else strip.classList.toggle("show");
     }
 
     function reloadWorkspace() {
@@ -1448,7 +1219,7 @@
       document.getElementById("wsCredStrip").classList.remove("show");
       document.getElementById("appFrame").src = "about:blank";
       document.getElementById("portalView").style.display = "block";
-      document.title = `${PORTAL_SETTINGS.BRAND_NAME} | Industrial Web Applications — Buy or Subscribe`;
+      document.title = `${PORTAL_SETTINGS.BRAND_NAME} | Industrial Site Applications`;
       if (pushUrl) {
         try { history.pushState({}, "", "/"); } catch (e) {}
       }
@@ -1460,7 +1231,7 @@
       else closeWorkspace(false);
     });
 
-    // ================= APK DOWNLOAD MODAL =================
+    // ================= APK MODAL =================
     function openApkBySlug(slug) {
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app || !app.apkUrl) return;
@@ -1468,30 +1239,21 @@
       document.getElementById("apkDownloadBtn").href = resolveApkUrl(app.apkUrl);
       document.getElementById("apkModal").classList.add("open");
     }
+    function openApkForActiveApp() { if (ACTIVE_APP) openApkBySlug(ACTIVE_APP.slug); }
+    function closeApkModal() { document.getElementById("apkModal").classList.remove("open"); }
 
-    function openApkForActiveApp() {
-      if (ACTIVE_APP) openApkBySlug(ACTIVE_APP.slug);
-    }
-
-    function closeApkModal() {
-      document.getElementById("apkModal").classList.remove("open");
-    }
-
-    // ================= BUY / SUBSCRIBE MODAL =================
+    // ================= FUTURE QUOTE MODAL =================
     function openQuoteBySlug(slug) {
       const app = APPS_LIST.find(a => a.slug === slug);
-      openQuoteModal(app ? app.title : "Industrial App", "Subscription");
+      openQuoteModal(app ? app.title : "Application", "Subscription");
     }
-
     function openQuoteForActiveApp() {
-      openQuoteModal(ACTIVE_APP ? ACTIVE_APP.title : "Industrial App", "Subscription");
+      openQuoteModal(ACTIVE_APP ? ACTIVE_APP.title : "Application", "Subscription");
     }
-
     function openQuoteModal(appName, defaultPlan) {
       document.getElementById("quoteForm").style.display = "block";
       document.getElementById("modalSuccess").style.display = "none";
-      document.getElementById("qApp").value = appName || "Custom Industrial App";
-
+      document.getElementById("qApp").value = appName || "Application";
       const targetPlan = defaultPlan || "Subscription";
       document.getElementById("qPlan").value = targetPlan;
       document.querySelectorAll("#planToggle .plan-chip").forEach(btn => {
@@ -1499,23 +1261,17 @@
       });
       document.getElementById("quoteModal").classList.add("open");
     }
-
     function selectPlan(btn) {
       document.querySelectorAll("#planToggle .plan-chip").forEach(b => b.classList.remove("selected"));
       btn.classList.add("selected");
       document.getElementById("qPlan").value = btn.dataset.plan;
     }
-
-    function closeQuoteModal() {
-      document.getElementById("quoteModal").classList.remove("open");
-    }
+    function closeQuoteModal() { document.getElementById("quoteModal").classList.remove("open"); }
 
     async function submitLead(e) {
       e.preventDefault();
       const btn = document.getElementById("submitLeadBtn");
-      btn.disabled = true;
-      btn.textContent = "Submitting...";
-
+      btn.disabled = true; btn.textContent = "Submitting...";
       const payload = {
         appName: document.getElementById("qApp").value.trim(),
         planType: document.getElementById("qPlan").value.trim(),
@@ -1523,10 +1279,8 @@
         phone: document.getElementById("qPhone").value.trim(),
         companyName: document.getElementById("qCompany").value.trim(),
         teamSize: document.getElementById("qTeam").value,
-        email: document.getElementById("qEmail").value.trim(),
         requirements: document.getElementById("qNotes").value.trim()
       };
-
       let leadId = "";
       if (GAS_API_URL && !GAS_API_URL.includes("PASTE_YOUR")) {
         try {
@@ -1539,29 +1293,21 @@
           if (data && data.leadId) leadId = data.leadId;
         } catch (err) {}
       }
-
       const waNum = (PORTAL_SETTINGS.WHATSAPP_NUMBER || "918007389008").replace(/\D/g, "");
       const waMsg = [
         `Hello ${PORTAL_SETTINGS.BRAND_NAME},`,
-        `I am interested in *${payload.appName}* (${payload.planType}).`,
+        `Inquiry for *${payload.appName}* (${payload.planType})`,
         `Name: ${payload.clientName}`,
         payload.companyName ? `Company: ${payload.companyName}` : "",
         `Phone: ${payload.phone}`,
-        `Team Size: ${payload.teamSize}`,
-        payload.requirements ? `Notes: ${payload.requirements}` : "",
-        leadId ? `Ref ID: ${leadId}` : ""
+        leadId ? `Ref: ${leadId}` : ""
       ].filter(Boolean).join("\n");
-
       document.getElementById("waConfirmBtn").href = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById("successMsg").textContent = leadId
-        ? `Reference ID ${leadId} saved. Click below to connect directly on WhatsApp for fastest setup.`
-        : `Thank you! Click below to connect on WhatsApp with your inquiry pre-filled.`;
-
+      document.getElementById("successMsg").textContent = leadId ? `Ref ID ${leadId} saved.` : "Request received.";
       document.getElementById("quoteForm").style.display = "none";
       document.getElementById("modalSuccess").style.display = "block";
       document.getElementById("quoteForm").reset();
-      btn.disabled = false;
-      btn.textContent = "Submit & Get Instant Quote";
+      btn.disabled = false; btn.textContent = "Submit Request";
     }
 
     // ================= DATA BOOTSTRAP =================
@@ -1599,7 +1345,7 @@
       if (!GAS_API_URL || GAS_API_URL.includes("PASTE_YOUR")) {
         document.getElementById("appGrid").innerHTML = `
           <div class="empty-msg">
-            <strong>Final Step:</strong> Paste your deployed Google Apps Script Web App URL in <code>GAS_API_URL</code> inside <code>index.html</code>.
+            <strong>Final Step:</strong> Paste your Google Apps Script Web App URL in <code>GAS_API_URL</code> inside <code>index.html</code>.
           </div>`;
         return;
       }
@@ -1614,16 +1360,13 @@
         }
       } catch (err) {
         if (!APPS_LIST.length) {
-          document.getElementById("appGrid").innerHTML = `
-            <div class="empty-msg">Unable to connect to Google Sheet right now. Please refresh.</div>`;
+          document.getElementById("appGrid").innerHTML = `<div class="empty-msg">Unable to connect to Google Sheet right now. Please refresh.</div>`;
         }
       }
     }
 
     const appFrameEl = document.getElementById("appFrame");
-    if (appFrameEl) {
-      appFrameEl.addEventListener("load", onFrameLoaded);
-    }
+    if (appFrameEl) appFrameEl.addEventListener("load", onFrameLoaded);
     initPortal();
   </script>
 </body>
