@@ -723,7 +723,6 @@
         <button class="ws-btn" id="wsApkBtn" style="display:none;color:var(--green);border-color:#86efac;" onclick="openApkForActiveApp()">Download APK</button>
         <button class="btn btn-accent btn-sm pricing-only flex-item" onclick="openQuoteForActiveApp()">Buy / Subscribe</button>
         <button class="ws-btn hide-sm" onclick="reloadWorkspace()">Reload</button>
-        <a class="ws-btn hide-sm" id="wsExternalLink" href="#" target="_blank" rel="noopener">Fullscreen &#8599;</a>
       </div>
     </div>
 
@@ -1185,8 +1184,6 @@
         credToggle.style.display = "none";
         credStrip.classList.remove("show");
       }
-
-      document.getElementById("wsExternalLink").href = app.liveUrl;
       document.getElementById("stageLoaderText").textContent = "Opening " + app.title + "...";
       document.getElementById("stageLoader").style.display = "flex";
       document.getElementById("appFrame").src = app.liveUrl;
