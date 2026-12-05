@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --surface-2: #f1f5f9;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --ink: #0b1220;
@@ -23,10 +23,11 @@
       --accent-soft: #eff6ff;
       --green: #16a34a;
       --green-soft: #f0fdf4;
-      --logo-h: 40px;
-      --radius: 14px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 26px rgba(15, 23, 42, 0.07);
+      --logo-h: 38px;
+      --radius: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 38px -10px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,44 +40,42 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* App open hone par freeze header completely hide ho jayega */
-    body.app-open {
-      overflow: hidden;
-    }
+    /* Full-screen app mode hides freeze header completely */
+    body.app-open { overflow: hidden; }
     body.app-open .navbar,
-    body.app-open .announce-bar {
-      display: none !important;
-    }
+    body.app-open .announce-bar { display: none !important; }
 
-    /* Hidden by default until SETTINGS -> SHOW_PRICING = Yes */
+    /* Master Pricing Switch (Hidden until SETTINGS -> SHOW_PRICING = Yes) */
     .pricing-only { display: none !important; }
     body.pricing-enabled .pricing-only { display: revert !important; }
     body.pricing-enabled .pricing-only.flex-item { display: inline-flex !important; }
     body.pricing-enabled .pricing-only.grid-item { display: grid !important; }
 
-    /* OPTIONAL TOP NOTICE */
+    /* OPTIONAL ANNOUNCEMENT BAR */
     .announce-bar {
       display: none;
       background: var(--brand);
-      color: #fff;
+      color: #f8fafc;
       text-align: center;
       font-size: 12.5px;
       font-weight: 500;
+      letter-spacing: 0.1px;
       padding: 8px 16px;
     }
 
-    /* HOMEPAGE NAVBAR */
+    /* EXECUTIVE NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      height: 66px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      height: 68px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
     }
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       height: 100%;
       margin: 0 auto;
       padding: 0 24px;
@@ -97,27 +96,35 @@
       height: var(--logo-h);
       min-width: var(--logo-h);
       border-radius: 10px;
-      background: var(--brand);
+      background: linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
+      letter-spacing: -0.2px;
       overflow: hidden;
+      box-shadow: var(--shadow-xs);
     }
-    .brand-mark.has-logo { background: transparent; border-radius: 0; }
+    .brand-mark.has-logo { background: transparent; border-radius: 0; box-shadow: none; }
     .brand-mark img {
       height: var(--logo-h);
       width: auto;
-      max-width: 160px;
+      max-width: 165px;
       object-fit: contain;
       display: block;
       background: transparent;
     }
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.3px; line-height: 1.15; }
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.35px;
+      line-height: 1.15;
+    }
     .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
 
     .nav-right { display: flex; align-items: center; gap: 10px; }
@@ -131,40 +138,67 @@
       font-size: 13.5px;
       font-weight: 600;
       padding: 10px 16px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.16s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
-    .btn-primary { background: var(--brand); color: #fff; }
-    .btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { filter: brightness(0.92); }
-    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border-strong); }
-    .btn-outline:hover { background: var(--surface); border-color: #94a3b8; }
-    .btn-wa { background: var(--green); color: #fff; }
-    .btn-wa:hover { filter: brightness(0.92); }
-    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
-
-    /* MAIN CONTAINER */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 36px 24px 60px;
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
+    .btn-primary:hover {
+      background: var(--accent);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
+      transform: translateY(-1px);
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.93); }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink-2);
+      border-color: var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-wa:hover { filter: brightness(0.93); }
+    .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
 
-    /* COMPACT CORPORATE HEADER */
-    .hub-header {
+    /* CORPORATE ARCHITECTURAL HERO BAND */
+    .hero-band {
+      position: relative;
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.06), transparent 42%),
+        radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 36px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      gap: 24px;
+    }
+    .hero-copy { max-width: 680px; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
     }
     .trust-pill {
       display: inline-flex;
@@ -177,59 +211,98 @@
       border: 1px solid #dbeafe;
       padding: 4px 11px;
       border-radius: 999px;
+    }
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .hero-copy h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.14;
+      color: var(--ink);
       margin-bottom: 10px;
     }
-    .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-    .hub-header h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      line-height: 1.18;
-      margin-bottom: 6px;
-    }
-    .hub-header p {
-      font-size: 14.5px;
+    .hero-copy p {
+      font-size: 15px;
       color: var(--ink-2);
-      max-width: 650px;
+      line-height: 1.6;
     }
 
-    /* FILTER & SEARCH BAR */
+    /* MAIN CONTENT AREA */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* CONTROLS BAR */
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-xs);
     }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--ink-2);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
-    .pill:hover { border-color: #94a3b8; }
-    .pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .pill:hover { background: var(--surface-soft); color: var(--ink); }
+    .pill.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
 
-    .search-wrap { position: relative; width: 260px; max-width: 100%; }
+    .search-wrap { position: relative; width: 270px; max-width: 100%; }
     .search-wrap input {
       width: 100%;
-      padding: 9px 12px 9px 36px;
+      padding: 8.5px 12px 8.5px 36px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       font-size: 13.5px;
       color: var(--ink);
       outline: none;
+      transition: all 0.16s ease;
     }
-    .search-wrap input:focus { background: #fff; border-color: var(--accent); }
+    .search-wrap input:focus {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
     .search-wrap svg {
       position: absolute;
       left: 11px;
@@ -240,76 +313,115 @@
       height: 15px;
     }
 
-    /* CLEAN APP CARDS */
+    /* CORPORATE APP CARDS WITH REFINED HOVER EFFECTS */
     .app-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    @keyframes cardFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .app-card {
-      background: #fff;
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s ease;
+    }
+    /* Animated Corporate Accent Bar on Top Edge */
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
     }
     .app-card:hover {
-      transform: translateY(-3px);
-      border-color: #94a3b8;
-      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-lg);
     }
+    .app-card:hover::before { transform: scaleX(1); }
+
     .card-media {
       position: relative;
-      height: 170px;
+      height: 178px;
       background: linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
       cursor: pointer;
     }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-card:hover .card-media img { transform: scale(1.05); }
+
     .card-placeholder {
       width: 100%;
       height: 100%;
-      padding: 18px 20px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: #fff;
       background:
-        radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.25), transparent 55%),
-        linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
+        radial-gradient(circle at 92% 8%, rgba(59, 130, 246, 0.34), transparent 52%),
+        linear-gradient(135deg, var(--brand) 0%, #1e293b 60%, #0f172a 100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .app-card:hover .card-placeholder { transform: scale(1.02); }
     .ph-top { display: flex; align-items: center; justify-content: space-between; }
     .ph-dots { display: flex; gap: 5px; }
-    .ph-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.28); display: block; }
+    .ph-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); display: block; }
     .ph-url {
       font-size: 11px;
       color: #cbd5e1;
       background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
       padding: 3px 9px;
       border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
-    .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; }
-    .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+    .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -0.2px; }
+    .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
 
     .card-badge {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       color: var(--ink);
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
     }
 
     .card-body {
-      padding: 18px 20px 20px;
+      padding: 20px 22px 22px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -319,14 +431,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .card-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: var(--accent);
+    }
+    .card-cat::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
     .apk-pill {
       font-size: 11px;
@@ -334,28 +456,36 @@
       color: var(--green);
       background: var(--green-soft);
       border: 1px solid #bbf7d0;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 7px;
       cursor: pointer;
+      transition: background 0.15s;
     }
     .apk-pill:hover { background: #dcfce7; }
 
     .card-body h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--ink);
       margin-bottom: 6px;
     }
-    .card-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
 
     /* LOGIN CREDENTIALS BOX */
     .cred-box {
-      background: #f8fafc;
+      background: var(--bg);
       border: 1px solid #dbeafe;
       border-left: 3px solid var(--accent);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 9px 11px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 12px;
     }
     .cred-head {
@@ -389,6 +519,7 @@
       border-radius: 4px;
       cursor: pointer;
     }
+    .copy-mini:hover { background: #dbeafe; }
 
     /* FUTURE PRICING STRIP (HIDDEN BY DEFAULT) */
     .price-strip {
@@ -396,7 +527,7 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
@@ -407,12 +538,18 @@
       margin-top: auto;
       display: flex;
       gap: 10px;
+      padding-top: 4px;
     }
-    .card-actions .btn { flex: 1; padding: 10px 12px; font-size: 13.5px; }
+    .card-actions .btn { flex: 1; padding: 10.5px 14px; font-size: 13.5px; }
+    .arrow-icon {
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-card:hover .arrow-icon { transform: translateX(4px); }
 
-    /* FUTURE PRICING SECTION (HIDDEN BY DEFAULT) */
+    /* FUTURE PRICING SECTION */
     .models-bg {
-      background: var(--surface);
+      background: #ffffff;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
@@ -423,14 +560,14 @@
       margin-top: 22px;
     }
     .model-card {
-      background: #fff;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 26px;
       display: flex;
       flex-direction: column;
     }
-    .model-card.highlight { border: 2px solid var(--brand); box-shadow: var(--shadow-md); }
+    .model-card.highlight { background: #fff; border: 2px solid var(--brand); box-shadow: var(--shadow-sm); }
     .model-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 6px; }
     .model-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
     .model-card > p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
@@ -440,7 +577,7 @@
 
     /* FOOTER */
     .footer {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 24px 24px 40px;
       border-top: 1px solid var(--border);
@@ -453,7 +590,9 @@
       color: var(--muted);
     }
 
-    /* FULL-SCREEN APP WORKSPACE (NO FREEZE HEADER — ONLY TRANSPARENT LOGO) */
+    /* =====================================================================
+       FULL-SCREEN APP VIEW: TRANSPARENT LOGO + UNOBTRUSIVE APP SWITCHER
+       ===================================================================== */
     .workspace {
       display: none;
       position: fixed;
@@ -466,6 +605,7 @@
     }
     .workspace.active { display: block; }
 
+    /* Transparent Brand Logo (Top-Left, Zero Background) */
     .ws-floating-logo {
       position: fixed;
       top: 10px;
@@ -480,15 +620,13 @@
       align-items: center;
       justify-content: center;
       outline: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
-    .ws-floating-logo:hover {
-      transform: scale(1.04);
-    }
+    .ws-floating-logo:hover { transform: scale(1.05); }
     .ws-floating-logo img {
       height: var(--logo-h);
       width: auto;
-      max-width: 150px;
+      max-width: 148px;
       object-fit: contain;
       display: block;
       background: transparent;
@@ -502,31 +640,203 @@
       letter-spacing: -0.3px;
     }
 
-    /* FLOATING BOTTOM LOGIN CREDENTIALS PILL (ONLY IF APP HAS LOGIN) */
+    /* Unobtrusive Floating App Switcher Dock (Bottom-Right) */
+    .switcher-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 108;
+      background: rgba(11, 18, 32, 0.14);
+      backdrop-filter: blur(1px);
+    }
+    .switcher-backdrop.open { display: block; }
+
+    .ws-switcher-wrap {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 112;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .ws-switcher-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--brand);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.48;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .ws-switcher-fab:hover,
+    .ws-switcher-fab:focus-visible,
+    .ws-switcher-wrap.open .ws-switcher-fab {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.98);
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+    .ws-switcher-fab svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* Popover App Switcher Card */
+    .ws-switcher-menu {
+      width: 285px;
+      max-width: calc(100vw - 32px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 0 22px 48px rgba(11, 18, 32, 0.22);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transform-origin: bottom right;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ws-switcher-wrap.open .ws-switcher-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .sw-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+    .sw-head-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+    .sw-home-link {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sw-home-link:hover { text-decoration: underline; }
+
+    .sw-list {
+      max-height: 270px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sw-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .sw-item:hover { background: var(--surface-soft); }
+    .sw-item.active {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+    .sw-item-info { min-width: 0; }
+    .sw-item-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sw-item-cat {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sw-active-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .sw-foot {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sw-util-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .sw-util-btn:hover { background: var(--surface-soft); color: var(--ink); border-color: var(--border-strong); }
+
+    /* FLOATING LOGIN CREDENTIALS PILL (BOTTOM-LEFT SO IT NEVER OVERLAPS SWITCHER) */
     .ws-cred-float {
       display: none;
       position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 16px;
+      left: 16px;
       z-index: 105;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border: 1px solid #bfdbfe;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-      border-radius: 10px;
-      padding: 7px 12px;
+      border-radius: 11px;
+      padding: 7px 11px;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      max-width: calc(100vw - 24px);
+      max-width: calc(100vw - 125px);
       font-size: 12px;
     }
     .ws-cred-float.show { display: flex; }
     .ws-cred-items { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .ws-cred-close {
       border: none;
-      background: var(--surface-2);
+      background: var(--surface-soft);
       color: var(--ink-2);
       width: 24px;
       height: 24px;
@@ -597,7 +907,7 @@
     .modal-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .modal-close {
       border: none;
-      background: var(--surface-2);
+      background: var(--surface-soft);
       width: 32px;
       height: 32px;
       border-radius: 8px;
@@ -611,7 +921,7 @@
       padding: 8px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--bg);
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-2);
@@ -634,7 +944,7 @@
     .modal-success { text-align: center; padding: 14px 6px; display: none; }
 
     .apk-steps {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
@@ -645,18 +955,19 @@
     .apk-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
     .skeleton-card {
-      height: 320px;
+      height: 330px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
-      background: linear-gradient(90deg, #f8fafc 25%, #f1f5f9 50%, #f8fafc 75%);
+      background: linear-gradient(90deg, #f8fafc 25%, #edf2f7 50%, #f8fafc 75%);
       background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
+      animation: shimmer 1.25s infinite;
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 44px 20px;
+      padding: 48px 20px;
+      background: #fff;
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
       color: var(--muted);
@@ -664,9 +975,13 @@
 
     @media (max-width: 640px) {
       .nav-inner { padding: 0 14px; }
-      .container { padding: 24px 16px 44px; }
+      .hero-inner { padding: 28px 16px 24px; }
+      .container { padding: 20px 16px 44px; }
       .app-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
+      .ws-switcher-fab .fab-label { display: none; }
+      .ws-switcher-fab { width: 42px; padding: 0; justify-content: center; }
+      .ws-cred-float { max-width: calc(100vw - 82px); }
     }
   </style>
 </head>
@@ -675,7 +990,7 @@
   <!-- OPTIONAL ANNOUNCEMENT BAR -->
   <div class="announce-bar" id="announceBar"></div>
 
-  <!-- HOMEPAGE NAVBAR -->
+  <!-- EXECUTIVE NAVBAR (HOMEPAGE ONLY) -->
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="closeWorkspace(true)">
@@ -693,14 +1008,19 @@
     </div>
   </header>
 
-  <!-- MAIN APP HUB VIEW -->
+  <!-- MAIN PORTAL HUB VIEW -->
   <div id="portalView">
-    <main class="container">
-      <div class="hub-header">
-        <div>
-          <div class="trust-pill" id="trustPill">
-            <span class="trust-dot"></span>
-            <span id="trustBadge">Udyam MSME &amp; GeM Registered</span>
+    <section class="hero-band">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <div class="trust-pill" id="trustPill">
+              <span class="trust-dot"></span>
+              <span id="trustBadge">Udyam MSME &amp; GeM Registered</span>
+            </div>
+            <div class="count-pill" id="appCountPill" style="display:none;">
+              <span id="appCountText">0 Applications</span>
+            </div>
           </div>
           <h1 id="heroHeading">Industrial Site Applications</h1>
           <p id="heroSubtitle">
@@ -708,7 +1028,9 @@
           </p>
         </div>
       </div>
+    </section>
 
+    <main class="container">
       <div class="controls">
         <div class="filter-pills" id="categoryFilters">
           <button class="pill active" onclick="setCategory('All', this)">All Apps</button>
@@ -717,7 +1039,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="searchInput" placeholder="Search apps..." oninput="renderApps()" />
+          <input type="text" id="searchInput" placeholder="Search applications..." oninput="renderApps()" />
         </div>
       </div>
 
@@ -749,12 +1071,48 @@
     </footer>
   </div>
 
-  <!-- FULL-SCREEN APP VIEW (NO FREEZE HEADER — ONLY TRANSPARENT FLOATING LOGO) -->
+  <!-- FULL-SCREEN APP VIEW: TRANSPARENT LOGO + UNOBTRUSIVE APP SWITCHER -->
   <section class="workspace" id="workspaceView">
+    <!-- Top-Left Transparent Brand Logo (Returns Home) -->
     <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to All Apps">
       <span class="logo-fallback">FI</span>
     </button>
 
+    <!-- Backdrop for closing switcher cleanly over iframe -->
+    <div class="switcher-backdrop" id="switcherBackdrop" onclick="toggleAppSwitcher(false)"></div>
+
+    <!-- Bottom-Right Unobtrusive Floating App Switcher -->
+    <div class="ws-switcher-wrap" id="wsSwitcherWrap">
+      <div class="ws-switcher-menu" id="wsSwitcherMenu">
+        <div class="sw-head">
+          <span class="sw-head-title">Switch Application</span>
+          <button type="button" class="sw-home-link" onclick="closeWorkspace(true)">&larr; All Apps</button>
+        </div>
+        <div class="sw-list" id="wsSwitcherList"></div>
+        <div class="sw-foot">
+          <button type="button" class="sw-util-btn" onclick="reloadWorkspace()">Reload</button>
+          <button type="button" class="sw-util-btn" id="swCredBtn" style="display:none;" onclick="showCredFloatFromMenu()">Login Info</button>
+          <button type="button" class="sw-util-btn" id="swApkBtn" style="display:none;color:var(--green);" onclick="openApkForActiveApp()">APK</button>
+        </div>
+      </div>
+
+      <button type="button" class="ws-switcher-fab" onclick="toggleAppSwitcher()" title="Switch Application">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="3" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="9.75" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="16.5" y="3" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="3" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="3" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+          <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
+        </svg>
+        <span class="fab-label">Apps</span>
+      </button>
+    </div>
+
+    <!-- Floating Bottom-Left Login Pill (Shown only if app has credentials) -->
     <div class="ws-cred-float" id="wsCredFloat">
       <div class="ws-cred-items" id="wsCredItems"></div>
       <button type="button" class="ws-cred-close" onclick="document.getElementById('wsCredFloat').classList.remove('show')" title="Hide">&times;</button>
@@ -822,7 +1180,7 @@
           <div class="form-grid">
             <div class="field full">
               <label>Application</label>
-              <input type="text" id="qApp" readonly style="background:var(--surface);font-weight:600;" />
+              <input type="text" id="qApp" readonly style="background:var(--bg);font-weight:600;" />
             </div>
             <div class="field">
               <label>Your Name *</label>
@@ -863,12 +1221,10 @@
   </div>
 
   <script>
-    // =========================================================================
-    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
-    // =========================================================================
+    // Connected Google Apps Script Web App URL
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
 
-    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V3";
+    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V4";
     let PORTAL_SETTINGS = {
       SHOW_PRICING: "No",
       BRAND_NAME: "Field Incharge",
@@ -1025,6 +1381,14 @@
           ${cat === 'All' ? 'All Apps' : escapeHtml(cat)}
         </button>
       `).join("");
+
+      const countPill = document.getElementById("appCountPill");
+      if (APPS_LIST.length) {
+        document.getElementById("appCountText").textContent = `${APPS_LIST.length} Active ${APPS_LIST.length === 1 ? 'App' : 'Apps'}`;
+        countPill.style.display = "inline-flex";
+      } else {
+        countPill.style.display = "none";
+      }
     }
 
     function setCategory(cat, btn) {
@@ -1073,7 +1437,7 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(app => {
+      grid.innerHTML = filtered.map((app, index) => {
         const imgUrl = resolvePhotoUrl(app.photoUrl);
         const mediaHtml = imgUrl
           ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(app.title)}" loading="lazy"
@@ -1121,7 +1485,7 @@
           : "";
 
         return `
-          <article class="app-card">
+          <article class="app-card" style="animation-delay:${Math.min(index * 55, 330)}ms;">
             <div class="card-media" onclick="launchApp('${escapeHtml(app.slug)}', true)">
               ${mediaHtml}
               ${app.badge ? `<span class="card-badge">${escapeHtml(app.badge)}</span>` : ""}
@@ -1136,7 +1500,10 @@
               ${credHtml}
               ${priceHtml}
               <div class="card-actions">
-                <button class="btn btn-primary" onclick="launchApp('${escapeHtml(app.slug)}', true)">Open Application &rarr;</button>
+                <button class="btn btn-primary" onclick="launchApp('${escapeHtml(app.slug)}', true)">
+                  <span>Launch App</span>
+                  <span class="arrow-icon">&rarr;</span>
+                </button>
                 ${buyBtnHtml}
               </div>
             </div>
@@ -1166,7 +1533,50 @@
       `).join("");
     }
 
-    // ================= FULL-SCREEN APP LAUNCH (NO FREEZE HEADER) =================
+    // ================= FULL-SCREEN APP WORKSPACE & UNOBTRUSIVE SWITCHER =================
+    function renderWorkspaceSwitcher() {
+      const listEl = document.getElementById("wsSwitcherList");
+      if (!listEl) return;
+      listEl.innerHTML = APPS_LIST.map(a => {
+        const isCurrent = ACTIVE_APP && a.slug === ACTIVE_APP.slug;
+        return `
+          <button type="button" class="sw-item ${isCurrent ? 'active' : ''}" onclick="switchFromMenu('${escapeHtml(a.slug)}')">
+            <div class="sw-item-info">
+              <span class="sw-item-name">${escapeHtml(a.title)}</span>
+              <span class="sw-item-cat">${escapeHtml(a.category)}</span>
+            </div>
+            ${isCurrent ? '<span class="sw-active-dot" title="Active"></span>' : '<span style="color:var(--muted);font-size:12px;">&rarr;</span>'}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleAppSwitcher(forceState) {
+      const wrap = document.getElementById("wsSwitcherWrap");
+      const backdrop = document.getElementById("switcherBackdrop");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !wrap.classList.contains("open");
+      wrap.classList.toggle("open", shouldOpen);
+      backdrop.classList.toggle("open", shouldOpen);
+    }
+
+    function switchFromMenu(slug) {
+      toggleAppSwitcher(false);
+      if (ACTIVE_APP && ACTIVE_APP.slug === slug) return;
+      launchApp(slug, true);
+    }
+
+    function showCredFloatFromMenu() {
+      toggleAppSwitcher(false);
+      document.getElementById("wsCredFloat").classList.add("show");
+    }
+
+    function reloadWorkspace() {
+      toggleAppSwitcher(false);
+      if (!ACTIVE_APP) return;
+      document.getElementById("stageLoader").style.display = "flex";
+      document.getElementById("appFrame").src = ACTIVE_APP.liveUrl;
+    }
+
     function launchApp(slug, pushUrl) {
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app || !app.liveUrl) return;
@@ -1177,6 +1587,8 @@
       }
 
       ACTIVE_APP = app;
+      toggleAppSwitcher(false);
+
       if (pushUrl) {
         try { history.pushState({ slug: app.slug }, app.title, "/" + app.slug); } catch (e) {}
       }
@@ -1186,9 +1598,13 @@
       document.getElementById("portalView").style.display = "none";
       document.getElementById("workspaceView").classList.add("active");
 
+      renderWorkspaceSwitcher();
+
       const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
       const credFloat = document.getElementById("wsCredFloat");
       const credItems = document.getElementById("wsCredItems");
+      document.getElementById("swCredBtn").style.display = hasCreds ? "inline-block" : "none";
+      document.getElementById("swApkBtn").style.display = app.apkUrl ? "inline-block" : "none";
 
       if (hasCreds) {
         credItems.innerHTML = `
@@ -1224,6 +1640,7 @@
 
     function closeWorkspace(pushUrl) {
       ACTIVE_APP = null;
+      toggleAppSwitcher(false);
       document.body.classList.remove("app-open");
       document.getElementById("workspaceView").classList.remove("active");
       document.getElementById("wsCredFloat").classList.remove("show");
@@ -1241,6 +1658,14 @@
       else closeWorkspace(false);
     });
 
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggleAppSwitcher(false);
+        closeApkModal();
+        closeQuoteModal();
+      }
+    });
+
     // ================= APK MODAL =================
     function openApkBySlug(slug) {
       const app = APPS_LIST.find(a => a.slug === slug);
@@ -1248,6 +1673,10 @@
       document.getElementById("apkModalTitle").textContent = app.title + " — Android APK";
       document.getElementById("apkDownloadBtn").href = resolveApkUrl(app.apkUrl);
       document.getElementById("apkModal").classList.add("open");
+    }
+    function openApkForActiveApp() {
+      toggleAppSwitcher(false);
+      if (ACTIVE_APP) openApkBySlug(ACTIVE_APP.slug);
     }
     function closeApkModal() { document.getElementById("apkModal").classList.remove("open"); }
 
@@ -1325,6 +1754,7 @@
       renderCategoryFilters();
       renderApps();
       renderPricingPlans();
+      if (ACTIVE_APP) renderWorkspaceSwitcher();
 
       if (checkRoute) {
         const slug = getCurrentSlugFromPath();
@@ -1346,14 +1776,6 @@
             openedFromCache = Boolean(ACTIVE_APP);
           }
         } catch (e) {}
-      }
-
-      if (!GAS_API_URL || GAS_API_URL.includes("PASTE_YOUR")) {
-        document.getElementById("appGrid").innerHTML = `
-          <div class="empty-msg">
-            <strong>Final Step:</strong> Paste your Google Apps Script Web App URL in <code>GAS_API_URL</code> inside <code>index.html</code>.
-          </div>`;
-        return;
       }
 
       try {
