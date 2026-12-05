@@ -39,6 +39,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* App open hone par freeze header completely hide ho jayega */
+    body.app-open {
+      overflow: hidden;
+    }
+    body.app-open .navbar,
+    body.app-open .announce-bar {
+      display: none !important;
+    }
+
     /* Hidden by default until SETTINGS -> SHOW_PRICING = Yes */
     .pricing-only { display: none !important; }
     body.pricing-enabled .pricing-only { display: revert !important; }
@@ -56,7 +65,7 @@
       padding: 8px 16px;
     }
 
-    /* CLEAN CORPORATE NAVBAR */
+    /* HOMEPAGE NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
@@ -98,8 +107,15 @@
       font-size: 15px;
       overflow: hidden;
     }
-    .brand-mark.has-logo { background: transparent; border-radius: 6px; }
-    .brand-mark img { height: var(--logo-h); width: auto; max-width: 160px; object-fit: contain; display: block; }
+    .brand-mark.has-logo { background: transparent; border-radius: 0; }
+    .brand-mark img {
+      height: var(--logo-h);
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+    }
     .brand-text { display: flex; flex-direction: column; }
     .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.3px; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
@@ -332,7 +348,7 @@
     }
     .card-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
 
-    /* LOGIN CREDENTIALS BOX (SHOWN ONLY IF LOGIN IS SET IN SHEET) */
+    /* LOGIN CREDENTIALS BOX */
     .cred-box {
       background: #f8fafc;
       border: 1px solid #dbeafe;
@@ -437,67 +453,90 @@
       color: var(--muted);
     }
 
-    /* LIVE APP WORKSPACE (fieldincharge.in/<slug>) */
+    /* FULL-SCREEN APP WORKSPACE (NO FREEZE HEADER — ONLY TRANSPARENT LOGO) */
     .workspace {
       display: none;
-      flex-direction: column;
-      height: calc(100vh - 66px);
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 90;
       background: #fff;
     }
-    .workspace.active { display: flex; }
-    .workspace.full-mode { position: fixed; inset: 0; height: 100vh; z-index: 90; }
+    .workspace.active { display: block; }
 
-    .ws-bar {
-      min-height: 50px;
-      padding: 7px 18px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .ws-left, .ws-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ws-select {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      max-width: 230px;
-      outline: none;
-    }
-    .ws-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: var(--ink-2);
-      font-size: 12.5px;
-      font-weight: 600;
+    .ws-floating-logo {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      z-index: 105;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
       cursor: pointer;
-      text-decoration: none;
-    }
-    .ws-btn:hover { background: var(--surface-2); color: var(--ink); }
-
-    .ws-cred-strip {
-      display: none;
-      padding: 8px 18px;
-      background: #eff6ff;
-      border-bottom: 1px solid #bfdbfe;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
+      justify-content: center;
+      outline: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .ws-cred-strip.show { display: flex; }
-    .ws-cred-items { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .ws-floating-logo:hover {
+      transform: scale(1.04);
+    }
+    .ws-floating-logo img {
+      height: var(--logo-h);
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+    }
+    .ws-floating-logo .logo-fallback {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--brand);
+      background: transparent;
+      letter-spacing: -0.3px;
+    }
 
-    .iframe-stage { position: relative; flex: 1; width: 100%; background: #fff; }
+    /* FLOATING BOTTOM LOGIN CREDENTIALS PILL (ONLY IF APP HAS LOGIN) */
+    .ws-cred-float {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 105;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      border-radius: 10px;
+      padding: 7px 12px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 24px);
+      font-size: 12px;
+    }
+    .ws-cred-float.show { display: flex; }
+    .ws-cred-items { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .ws-cred-close {
+      border: none;
+      background: var(--surface-2);
+      color: var(--ink-2);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .iframe-stage { position: relative; width: 100%; height: 100%; background: #fff; }
     .stage-loader {
       position: absolute;
       inset: 0;
@@ -628,7 +667,6 @@
       .container { padding: 24px 16px 44px; }
       .app-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
-      .hide-sm { display: none; }
     }
   </style>
 </head>
@@ -637,7 +675,7 @@
   <!-- OPTIONAL ANNOUNCEMENT BAR -->
   <div class="announce-bar" id="announceBar"></div>
 
-  <!-- MINIMAL CORPORATE NAVBAR -->
+  <!-- HOMEPAGE NAVBAR -->
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="closeWorkspace(true)">
@@ -690,7 +728,7 @@
       </section>
     </main>
 
-    <!-- FUTURE PRICING SECTION (AUTOMATICALLY HIDDEN WHEN SHOW_PRICING = No) -->
+    <!-- FUTURE PRICING SECTION (HIDDEN WHEN SHOW_PRICING = No) -->
     <section class="models-bg pricing-only" id="pricingSection">
       <div class="container" style="padding-top:46px;padding-bottom:52px;">
         <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;">Deployment Options</h2>
@@ -711,24 +749,15 @@
     </footer>
   </div>
 
-  <!-- EMBEDDED APP WORKSPACE VIEW (fieldincharge.in/<slug>) -->
+  <!-- FULL-SCREEN APP VIEW (NO FREEZE HEADER — ONLY TRANSPARENT FLOATING LOGO) -->
   <section class="workspace" id="workspaceView">
-    <div class="ws-bar">
-      <div class="ws-left">
-        <button class="ws-btn" onclick="closeWorkspace(true)">&larr; All Apps</button>
-        <select class="ws-select" id="wsSwitcher" onchange="launchApp(this.value, true)"></select>
-      </div>
-      <div class="ws-right">
-        <button class="ws-btn" id="wsCredToggleBtn" style="display:none;color:var(--accent);border-color:#93c5fd;" onclick="toggleWsCredStrip()">Login Info</button>
-        <button class="ws-btn" id="wsApkBtn" style="display:none;color:var(--green);border-color:#86efac;" onclick="openApkForActiveApp()">Download APK</button>
-        <button class="btn btn-accent btn-sm pricing-only flex-item" onclick="openQuoteForActiveApp()">Buy / Subscribe</button>
-        <button class="ws-btn hide-sm" onclick="reloadWorkspace()">Reload</button>
-      </div>
-    </div>
+    <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to All Apps">
+      <span class="logo-fallback">FI</span>
+    </button>
 
-    <div class="ws-cred-strip" id="wsCredStrip">
+    <div class="ws-cred-float" id="wsCredFloat">
       <div class="ws-cred-items" id="wsCredItems"></div>
-      <button class="ws-btn" style="padding:3px 9px;font-size:11.5px;" onclick="toggleWsCredStrip(false)">Hide &times;</button>
+      <button type="button" class="ws-cred-close" onclick="document.getElementById('wsCredFloat').classList.remove('show')" title="Hide">&times;</button>
     </div>
 
     <div class="iframe-stage">
@@ -772,7 +801,7 @@
     </div>
   </div>
 
-  <!-- FUTURE INQUIRY / QUOTE MODAL (ACTIVATES WHEN SHOW_PRICING = Yes) -->
+  <!-- FUTURE INQUIRY / QUOTE MODAL -->
   <div class="modal-backdrop" id="quoteModal" onclick="if(event.target===this) closeQuoteModal()">
     <div class="modal">
       <div class="modal-head">
@@ -968,13 +997,21 @@
       }
 
       const mark = document.getElementById("brandMark");
+      const floatLogo = document.getElementById("wsFloatingLogo");
       if (s.LOGO_URL) {
+        const logoSrc = resolvePhotoUrl(s.LOGO_URL);
         mark.classList.add("has-logo");
-        mark.innerHTML = `<img src="${escapeHtml(resolvePhotoUrl(s.LOGO_URL))}" alt="Logo" />`;
+        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Logo" />`;
+        if (floatLogo) {
+          floatLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Back to All Apps" />`;
+        }
       } else {
         mark.classList.remove("has-logo");
         const initials = (s.BRAND_NAME || "FI").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
         mark.textContent = initials || "FI";
+        if (floatLogo) {
+          floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials || "FI")}</span>`;
+        }
       }
 
       const favUrl = resolvePhotoUrl(s.FAVICON_URL || s.LOGO_URL || "");
@@ -1129,7 +1166,7 @@
       `).join("");
     }
 
-    // ================= WORKSPACE & CLEAN SLUG ROUTING =================
+    // ================= FULL-SCREEN APP LAUNCH (NO FREEZE HEADER) =================
     function launchApp(slug, pushUrl) {
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app || !app.liveUrl) return;
@@ -1145,26 +1182,15 @@
       }
 
       document.title = `${app.title} | ${PORTAL_SETTINGS.BRAND_NAME}`;
+      document.body.classList.add("app-open");
       document.getElementById("portalView").style.display = "none";
-
-      const ws = document.getElementById("workspaceView");
-      ws.classList.add("active");
-      ws.classList.toggle("full-mode", app.viewMode === "Full");
-
-      document.getElementById("wsSwitcher").innerHTML = APPS_LIST
-        .filter(a => a.viewMode !== "NewTab")
-        .map(a => `<option value="${escapeHtml(a.slug)}" ${a.slug === app.slug ? "selected" : ""}>${escapeHtml(a.title)}</option>`)
-        .join("");
-
-      document.getElementById("wsApkBtn").style.display = app.apkUrl ? "inline-flex" : "none";
+      document.getElementById("workspaceView").classList.add("active");
 
       const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
-      const credToggle = document.getElementById("wsCredToggleBtn");
-      const credStrip = document.getElementById("wsCredStrip");
+      const credFloat = document.getElementById("wsCredFloat");
       const credItems = document.getElementById("wsCredItems");
 
       if (hasCreds) {
-        credToggle.style.display = "inline-flex";
         credItems.innerHTML = `
           <strong style="color:var(--ink);">Login:</strong>
           ${app.demoLoginId ? `
@@ -1174,32 +1200,19 @@
             </span>` : ""}
           ${app.demoPassword ? `
             <span class="cred-chip">
-              Password: <code>${escapeHtml(app.demoPassword)}</code>
+              Pass: <code>${escapeHtml(app.demoPassword)}</code>
               <button type="button" class="copy-mini" data-copy="${escapeHtml(app.demoPassword)}" onclick="copyText(this.dataset.copy, this)">Copy</button>
             </span>` : ""}
-          ${app.demoLoginNote ? `<span style="color:var(--muted);font-size:12px;">(${escapeHtml(app.demoLoginNote)})</span>` : ""}
         `;
-        credStrip.classList.add("show");
+        credFloat.classList.add("show");
       } else {
-        credToggle.style.display = "none";
-        credStrip.classList.remove("show");
+        credFloat.classList.remove("show");
       }
+
       document.getElementById("stageLoaderText").textContent = "Opening " + app.title + "...";
       document.getElementById("stageLoader").style.display = "flex";
       document.getElementById("appFrame").src = app.liveUrl;
       window.scrollTo(0, 0);
-    }
-
-    function toggleWsCredStrip(forceState) {
-      const strip = document.getElementById("wsCredStrip");
-      if (typeof forceState === "boolean") strip.classList.toggle("show", forceState);
-      else strip.classList.toggle("show");
-    }
-
-    function reloadWorkspace() {
-      if (!ACTIVE_APP) return;
-      document.getElementById("stageLoader").style.display = "flex";
-      document.getElementById("appFrame").src = ACTIVE_APP.liveUrl;
     }
 
     function onFrameLoaded() {
@@ -1211,9 +1224,9 @@
 
     function closeWorkspace(pushUrl) {
       ACTIVE_APP = null;
-      const ws = document.getElementById("workspaceView");
-      ws.classList.remove("active", "full-mode");
-      document.getElementById("wsCredStrip").classList.remove("show");
+      document.body.classList.remove("app-open");
+      document.getElementById("workspaceView").classList.remove("active");
+      document.getElementById("wsCredFloat").classList.remove("show");
       document.getElementById("appFrame").src = "about:blank";
       document.getElementById("portalView").style.display = "block";
       document.title = `${PORTAL_SETTINGS.BRAND_NAME} | Industrial Site Applications`;
@@ -1236,16 +1249,12 @@
       document.getElementById("apkDownloadBtn").href = resolveApkUrl(app.apkUrl);
       document.getElementById("apkModal").classList.add("open");
     }
-    function openApkForActiveApp() { if (ACTIVE_APP) openApkBySlug(ACTIVE_APP.slug); }
     function closeApkModal() { document.getElementById("apkModal").classList.remove("open"); }
 
     // ================= FUTURE QUOTE MODAL =================
     function openQuoteBySlug(slug) {
       const app = APPS_LIST.find(a => a.slug === slug);
       openQuoteModal(app ? app.title : "Application", "Subscription");
-    }
-    function openQuoteForActiveApp() {
-      openQuoteModal(ACTIVE_APP ? ACTIVE_APP.title : "Application", "Subscription");
     }
     function openQuoteModal(appName, defaultPlan) {
       document.getElementById("quoteForm").style.display = "block";
