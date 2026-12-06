@@ -2,2218 +2,1543 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Field Incharge | Industrial Site Applications</title>
-  <link id="dynamicFavicon" rel="icon" href="" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Scaffolding Inspection Checklist — 1-Page A4 Portrait</title>
+
+  <!-- Export Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --ink: #0b1220;
-      --ink-2: #334155;
+      --navy: #0e3a5d;
+      --navy-dark: #09263e;
+      --accent: #1d6fa5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
       --muted: #64748b;
-      --brand: #0f172a;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --green: #16a34a;
-      --green-soft: #f0fdf4;
-      --logo-h: 38px;
-      --radius: 16px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 18px 38px -10px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+      --yes-bg: #dcfce7;
+      --yes-tx: #166534;
+      --no-bg: #fee2e2;
+      --no-tx: #991b1b;
+      --na-bg: #e2e8f0;
+      --na-tx: #475569;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0 0 92px 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body.app-open {
-      overflow: hidden;
-      overscroll-behavior: none;
-    }
-    body.app-open .navbar,
-    body.app-open .announce-bar { display: none !important; }
-
-    /* Master Pricing Switch (Hidden until SETTINGS -> SHOW_PRICING = Yes) */
-    .pricing-only { display: none !important; }
-    body.pricing-enabled .pricing-only { display: revert !important; }
-    body.pricing-enabled .pricing-only.flex-item { display: inline-flex !important; }
-    body.pricing-enabled .pricing-only.grid-item { display: grid !important; }
-
-    /* OPTIONAL ANNOUNCEMENT BAR */
-    .announce-bar {
-      display: none;
-      background: var(--brand);
-      color: #f8fafc;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.1px;
-      padding: 8px 16px;
-    }
-
-    /* EXECUTIVE NAVBAR */
-    .navbar {
+    /* ================= APP HEADER ================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 60;
-      height: 68px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
-    .nav-inner {
-      max-width: 1200px;
-      height: 100%;
+
+    .app-header-inner {
+      max-width: 1024px;
       margin: 0 auto;
-      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand {
+
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      color: var(--ink);
     }
-    .brand-mark {
-      height: var(--logo-h);
-      min-width: var(--logo-h);
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
-      color: #fff;
+
+    .header-logo-box {
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      height: 40px;
+      min-width: 84px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.2px;
-      overflow: hidden;
-      box-shadow: var(--shadow-xs);
-    }
-    .brand-mark.has-logo { background: transparent; border-radius: 0; box-shadow: none; }
-    .brand-mark img {
-      height: var(--logo-h);
-      width: auto;
-      max-width: 165px;
-      object-fit: contain;
-      display: block;
-      background: transparent;
-    }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.35px;
-      line-height: 1.15;
-    }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
       cursor: pointer;
+      overflow: hidden;
+    }
+
+    .header-logo-box img {
+      max-height: 32px;
+      max-width: 110px;
+      object-fit: contain;
+    }
+
+    .header-logo-placeholder {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .app-title h1 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 0.4px;
+    }
+
+    .app-title p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .promo-corner {
+      font-size: 10.5px;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 9px;
+      border-radius: 20px;
+      color: #e2e8f0;
       text-decoration: none;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
-    .btn-primary {
-      background: var(--brand);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-    }
-    .btn-primary:hover {
-      background: var(--accent);
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
-      transform: translateY(-1px);
-    }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { filter: brightness(0.93); }
-    .btn-outline {
-      background: #fff;
-      color: var(--ink-2);
-      border-color: var(--border);
-      box-shadow: var(--shadow-xs);
-    }
-    .btn-outline:hover {
-      background: var(--surface-soft);
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-    .btn-wa { background: var(--green); color: #fff; }
-    .btn-wa:hover { filter: brightness(0.93); }
-    .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
 
-    /* CORPORATE HERO BAND (AUTO-HIDES IF ALL FIELDS ARE BLANK IN SHEET) */
-    .hero-band {
-      position: relative;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.06), transparent 42%),
-        radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      border-bottom: 1px solid var(--border);
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1024px;
+      margin: 14px auto;
+      padding: 0 12px;
     }
-    .hero-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 36px 24px 32px;
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
-    }
-    .hero-copy { max-width: 680px; }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #dbeafe;
-      padding: 4px 11px;
-      border-radius: 999px;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-    .trust-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
-    }
-    .count-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-2);
-      background: var(--surface-soft);
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
       border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .hero-copy h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(26px, 3.2vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      line-height: 1.14;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-    .hero-copy p {
-      font-size: 15px;
-      color: var(--ink-2);
-      line-height: 1.6;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
     }
 
-    /* MAIN CONTENT AREA */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 24px 64px;
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29,111,165,0.15);
     }
 
-    /* CONTROLS BAR */
-    .controls {
+    /* Quick Action Bar */
+    .toolbar {
       display: flex;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 26px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-xs);
-    }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      padding: 7px 14px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .pill:hover { background: var(--surface-soft); color: var(--ink); }
-    .pill.active {
-      background: var(--brand);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
     }
 
-    .search-wrap { position: relative; width: 270px; max-width: 100%; }
-    .search-wrap input {
-      width: 100%;
-      padding: 8.5px 12px 8.5px 36px;
-      border-radius: 9px;
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
-      transition: all 0.16s ease;
-    }
-    .search-wrap input:focus {
       background: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
-    }
-    .search-wrap svg {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      width: 15px;
-      height: 15px;
+      color: var(--text);
+      cursor: pointer;
     }
 
-    /* CORPORATE APP CARDS + MULTI-SCREENSHOT CAROUSEL */
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px;
-    }
-    @keyframes cardFadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .app-card {
-      position: relative;
-      background: var(--surface);
+    .btn-sm.green { background: var(--yes-bg); color: var(--yes-tx); border-color: #86efac; }
+    .btn-sm.blue  { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .btn-sm.red   { background: var(--no-bg); color: var(--no-tx); border-color: #fca5a5; }
+    .btn-sm.gray  { background: var(--na-bg); color: var(--na-tx); border-color: #94a3b8; }
+
+    /* ================= CHECKLIST SECTIONS ================= */
+    .section-block {
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 10px;
+      margin-bottom: 12px;
       overflow: hidden;
+    }
+
+    .section-header {
+      background: #e2e8f0;
+      color: var(--navy-dark);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
       display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s ease;
-    }
-    .app-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 6;
-    }
-    .app-card:hover {
-      transform: translateY(-5px);
-      border-color: #93c5fd;
-      box-shadow: var(--shadow-lg);
-    }
-    .app-card:hover::before { transform: scaleX(1); }
-
-    .card-media {
-      position: relative;
-      height: 205px;
-      background: #0f172a;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
     }
 
-    /* Swipeable Horizontal Screenshot Track */
-    .card-slider-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x pan-y;
-    }
-    .card-slider-track::-webkit-scrollbar { display: none; }
-
-    .card-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      position: relative;
-      background: #0f172a;
-      cursor: zoom-in;
-      overflow: hidden;
-    }
-    .card-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .card-slide:hover img { transform: scale(1.03); }
-
-    /* Slider Arrows, Counter & Dots */
-    .slider-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      font-size: 16px;
-      line-height: 1;
+    .sec-title-wrap {
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0.85;
-      transition: opacity 0.16s, background 0.16s, transform 0.16s;
+      gap: 8px;
     }
-    .slider-arrow:hover {
-      opacity: 1;
-      background: rgba(15, 23, 42, 0.9);
-      transform: translateY(-50%) scale(1.06);
-    }
-    .slider-arrow.prev { left: 10px; }
-    .slider-arrow.next { right: 10px; }
 
-    .slider-counter {
-      position: absolute;
-      top: 11px;
-      left: 11px;
-      z-index: 4;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(6px);
-      color: #fff;
+    .section-badge {
       font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      pointer-events: none;
+      padding: 2px 7px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--navy);
     }
 
-    .slider-zoom-btn {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      z-index: 4;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 10.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .slider-zoom-btn:hover { background: rgba(15, 23, 42, 0.92); }
-
-    .slider-dots {
-      position: absolute;
-      bottom: 11px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
+    .sec-bulk-actions {
       display: flex;
       align-items: center;
       gap: 5px;
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(6px);
-      padding: 4px 8px;
-      border-radius: 999px;
-    }
-    .slider-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.2s ease;
-    }
-    .slider-dot.active {
-      width: 16px;
-      background: #ffffff;
+      flex-wrap: wrap;
     }
 
-    .card-placeholder {
-      width: 100%;
-      height: 100%;
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #fff;
-      cursor: pointer;
-      background:
-        radial-gradient(circle at 92% 8%, rgba(59, 130, 246, 0.34), transparent 52%),
-        linear-gradient(135deg, var(--brand) 0%, #1e293b 60%, #0f172a 100%);
-    }
-    .ph-top { display: flex; align-items: center; justify-content: space-between; }
-    .ph-dots { display: flex; gap: 5px; }
-    .ph-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); display: block; }
-    .ph-url {
-      font-size: 11px;
-      color: #cbd5e1;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, monospace;
-    }
-    .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; }
-    .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
-
-    .card-badge {
-      position: absolute;
-      top: 11px;
-      right: 11px;
-      z-index: 4;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3.5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-      pointer-events: none;
-    }
-
-    .card-body {
-      padding: 20px 22px 22px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-cat-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .card-cat {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--accent);
-    }
-    .card-cat::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .apk-pill {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--green);
-      background: var(--green-soft);
-      border: 1px solid #bbf7d0;
-      padding: 3px 9px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .apk-pill:hover { background: #dcfce7; }
-
-    .card-body h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.25px;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .card-desc {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-
-    /* LOGIN CREDENTIALS BOX */
-    .cred-box {
-      background: var(--bg);
-      border: 1px solid #dbeafe;
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 16px;
-      font-size: 12px;
-    }
-    .cred-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .cred-note { font-weight: 500; color: var(--muted); font-size: 11px; }
-    .cred-row { display: flex; flex-wrap: wrap; gap: 7px; }
-    .cred-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      color: var(--ink-2);
-    }
-    .cred-chip code { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--ink); }
-    .copy-mini {
-      border: none;
-      background: var(--accent-soft);
-      color: var(--accent);
+    .sec-bulk-label {
       font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
+      color: #475569;
+      margin-right: 2px;
+    }
+
+    .sec-bulk-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 5px;
+      border: 1px solid transparent;
       cursor: pointer;
+      line-height: 1.2;
     }
 
-    .price-strip {
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .price-box small { display: block; font-size: 11px; color: var(--muted); }
-    .price-box strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; }
+    .sec-bulk-btn.b-yes { background: var(--yes-bg); color: var(--yes-tx); border-color: #4ade80; }
+    .sec-bulk-btn.b-no  { background: var(--no-bg);  color: var(--no-tx);  border-color: #f87171; }
+    .sec-bulk-btn.b-na  { background: #ffffff;       color: var(--na-tx);  border-color: #94a3b8; }
+    .sec-bulk-btn:active { transform: scale(0.96); }
 
-    .card-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 10px;
-      padding-top: 4px;
+    .section-items {
+      padding: 4px 10px 8px;
     }
-    .card-actions .btn { flex: 1; padding: 10.5px 14px; font-size: 13.5px; }
-    .arrow-icon { display: inline-block; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-    .app-card:hover .arrow-icon { transform: translateX(4px); }
 
-    /* SCREENSHOT FULL-VIEW LIGHTBOX GALLERY */
-    .lightbox-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 140;
-      background: rgba(8, 13, 24, 0.92);
-      backdrop-filter: blur(8px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px;
-      color: #fff;
-    }
-    .lightbox-backdrop.open { display: flex; }
-    .lb-top {
-      width: 100%;
-      max-width: 1040px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .lb-meta h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; }
-    .lb-meta span { font-size: 12px; color: #94a3b8; }
-    .lb-actions { display: flex; align-items: center; gap: 10px; }
-    .lb-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .lb-close:hover { background: rgba(255, 255, 255, 0.2); }
-
-    .lb-stage {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      max-width: 1040px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 14px 0;
-      min-height: 0;
-    }
-    .lb-img {
-      max-width: 100%;
-      max-height: 74vh;
-      border-radius: 12px;
-      object-fit: contain;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      user-select: none;
-    }
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .lb-nav:hover { background: rgba(255, 255, 255, 0.2); }
-    .lb-nav.prev { left: 10px; }
-    .lb-nav.next { right: 10px; }
-
-    .lb-thumbs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 100%;
-      overflow-x: auto;
-      padding: 4px;
-    }
-    .lb-thumb {
-      width: 58px;
-      height: 40px;
-      border-radius: 7px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      opacity: 0.55;
-      cursor: pointer;
-      flex-shrink: 0;
-      background: #1e293b;
-      padding: 0;
-    }
-    .lb-thumb.active { border-color: #60a5fa; opacity: 1; }
-    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* FUTURE PRICING SECTION */
-    .models-bg {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .models-grid {
+    .check-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-      margin-top: 22px;
-    }
-    .model-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-    }
-    .model-card.highlight { background: #fff; border: 2px solid var(--brand); box-shadow: var(--shadow-sm); }
-    .model-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 6px; }
-    .model-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    .model-card > p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
-    .model-list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .model-list li { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; }
-    .model-list li::before { content: "✓"; color: var(--green); font-weight: 800; }
-
-    /* FOOTER */
-    .footer {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 24px 40px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: 28px 1fr auto 190px;
+      gap: 8px;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: 13px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .check-row:last-child { border-bottom: none; }
+
+    .check-num {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
+      text-align: center;
     }
 
-    /* FULL-SCREEN APP WORKSPACE (TRANSPARENT LOGO + ZERO-BLOCK SWITCHER) */
-    .workspace {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      z-index: 90;
-      background: #fff;
-      overflow: hidden;
+    .check-text {
+      font-size: 13px;
+      line-height: 1.35;
     }
-    .workspace.active { display: block; }
 
-    .ws-floating-logo {
-      position: fixed;
-      top: 10px;
-      left: 12px;
-      z-index: 105;
-      background: transparent;
-      border: none;
-      padding: 0;
-      margin: 0;
+    .status-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .st-btn {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      outline: none;
-      transition: transform 0.18s ease;
+      min-width: 44px;
+      text-align: center;
+      transition: 0.12s ease;
     }
-    .ws-floating-logo:hover { transform: scale(1.05); }
-    .ws-floating-logo img {
-      height: var(--logo-h);
-      width: auto;
-      max-width: 148px;
+
+    .st-btn.active-YES { background: var(--yes-bg); color: var(--yes-tx); border-color: #22c55e; }
+    .st-btn.active-NO  { background: var(--no-bg);  color: var(--no-tx);  border-color: #ef4444; }
+    .st-btn.active-NA  { background: var(--na-bg);  color: var(--na-tx);  border-color: #64748b; }
+
+    .remark-input {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 720px) {
+      .check-row {
+        grid-template-columns: 24px 1fr;
+        gap: 6px;
+      }
+      .status-group { grid-column: 2; }
+      .remark-input { grid-column: 2; }
+    }
+
+    /* ================= SINGLE SITE PHOTO ================= */
+    .photo-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .single-photo-preview {
+      position: relative;
+      max-width: 340px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+      display: none;
+    }
+
+    .single-photo-preview img {
+      width: 100%;
+      max-height: 220px;
       object-fit: contain;
       display: block;
-      background: transparent;
-    }
-    .ws-floating-logo .logo-fallback {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--brand);
-      background: transparent;
+      background: #f1f5f9;
     }
 
-    .switcher-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 108;
-      background: rgba(11, 18, 32, 0.14);
-      backdrop-filter: blur(1px);
-    }
-    .switcher-backdrop.open { display: block; }
-
-    .ws-switcher-wrap {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 112;
-      pointer-events: none;
-    }
-    .ws-switcher-fab {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--brand);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
+    .photo-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(185, 28, 28, 0.92);
+      color: #fff;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      opacity: 0.48;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .ws-switcher-fab:hover,
-    .ws-switcher-fab:focus-visible,
-    .ws-switcher-wrap.open .ws-switcher-fab {
-      opacity: 1;
-      background: rgba(255, 255, 255, 0.98);
-      border-color: var(--brand);
-      transform: translateY(-1px);
-    }
-    .ws-switcher-fab svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-    .ws-switcher-menu {
-      position: absolute;
-      bottom: 52px;
+    .manual-sign-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    /* ================= FLOATING EXPORT BAR ================= */
+    .export-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
       right: 0;
-      width: 285px;
-      max-width: calc(100vw - 32px);
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      box-shadow: 0 22px 48px rgba(11, 18, 32, 0.22);
-      overflow: hidden;
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(10px) scale(0.96);
-      transform-origin: bottom right;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
-    }
-    .ws-switcher-wrap.open .ws-switcher-menu {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
+      background: rgba(255,255,255,0.97);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 120;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
     }
 
-    .sw-head {
+    .export-bar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-export {
+      flex: 1;
+      max-width: 320px;
       padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--bg);
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
     }
-    .sw-head-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
+
+    .btn-pdf  { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+    .btn-jpeg { background: linear-gradient(135deg, #0e3a5d, #1d6fa5); }
+    .btn-export:disabled { opacity: 0.6; cursor: wait; }
+
+    /* ================= OFF-SCREEN STRICT 1-PAGE A4 PORTRAIT REPORT (794 × 1123 px) ================= */
+    #report-render-stage {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 794px;
+      background: #ffffff;
+      z-index: -1;
     }
-    .sw-home-link { border: none; background: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .sw-list { max-height: 270px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
-    .sw-item {
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 10px;
-      padding: 9px 10px;
+
+    .rpt-a4 {
+      width: 794px;
+      height: 1123px;
+      background: #ffffff;
+      padding: 10px 12px 8px 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header Banner */
+    .rpt-banner {
+      background: #0e3a5d;
+      color: #ffffff;
+      border-radius: 4px 4px 0 0;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      text-align: left;
-      cursor: pointer;
+      min-height: 36px;
+      flex-shrink: 0;
     }
-    .sw-item:hover { background: var(--surface-soft); }
-    .sw-item.active { background: var(--accent-soft); border-color: #bfdbfe; }
-    .sw-item-info { min-width: 0; }
-    .sw-item-name { display: block; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sw-item-cat { display: block; font-size: 11px; color: var(--muted); }
-    .sw-active-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-    .sw-foot { padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg); display: flex; flex-wrap: wrap; gap: 6px; }
-    .sw-util-btn {
-      flex: 1;
-      padding: 7px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink-2);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .sw-util-btn:hover { background: var(--surface-soft); color: var(--ink); }
 
-    .ws-cred-float {
-      display: none;
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      z-index: 105;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid #bfdbfe;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-      border-radius: 11px;
-      padding: 7px 11px;
+    .rpt-banner-left {
+      display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      max-width: calc(100vw - 125px);
-      font-size: 12px;
-    }
-    .ws-cred-float.show { display: flex; }
-    .ws-cred-items { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .ws-cred-close {
-      border: none;
-      background: var(--surface-soft);
-      color: var(--ink-2);
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      font-size: 14px;
-      cursor: pointer;
     }
 
-    .iframe-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #fff;
-      overflow: hidden;
-      -webkit-overflow-scrolling: touch;
+    .rpt-logo-wrap {
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 2px 6px;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .stage-loader {
-      position: absolute;
-      inset: 0;
-      background: #fff;
+
+    .rpt-logo-wrap img {
+      max-height: 21px;
+      max-width: 86px;
+      object-fit: contain;
+    }
+
+    .rpt-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+    }
+
+    .rpt-status-pill {
+      font-size: 8.8px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #0e3a5d;
+      white-space: nowrap;
+    }
+
+    .rpt-status-pill.st-GREEN  { background: #dcfce7; color: #166534; }
+    .rpt-status-pill.st-RED    { background: #fee2e2; color: #991b1b; }
+    .rpt-status-pill.st-YELLOW { background: #fef9c3; color: #854d0e; }
+
+    /* Compact Metadata Bar */
+    .rpt-meta-bar {
+      display: grid;
+      grid-template-columns: 1.05fr 1.65fr 1.3fr 0.85fr;
+      border: 1px solid #94a3b8;
+      border-top: none;
+      background: #f8fafc;
+      font-size: 8.6px;
+      flex-shrink: 0;
+    }
+
+    .rpt-meta-cell {
+      padding: 3.5px 6px;
+      border-right: 1px solid #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rpt-meta-cell:last-child { border-right: none; }
+    .rpt-meta-cell span { color: #64748b; font-weight: 600; }
+    .rpt-meta-cell strong { color: #0f172a; }
+
+    /* Main 2-Column Balanced Checklist Grid */
+    .rpt-body-wrap {
+      flex: 1;
+      overflow: hidden;
+      padding-top: 6px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 14px;
-      z-index: 5;
     }
-    .spinner {
-      width: 28px;
-      height: 28px;
-      border: 3px solid var(--border);
-      border-top-color: var(--brand);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .app-iframe { width: 100%; height: 100%; border: none; display: block; touch-action: auto; }
 
-    /* MODALS */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(11, 18, 32, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+    .rpt-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      height: 100%;
+      align-items: stretch;
+      transform-origin: top left;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 50px rgba(11, 18, 32, 0.22);
-      overflow: hidden;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
+
+    .rpt-left-col {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      justify-content: flex-start;
     }
-    .modal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17.5px; font-weight: 800; }
-    .modal-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-    .modal-close { border: none; background: var(--surface-soft); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
-    .modal-body { padding: 20px 22px 24px; }
-    .plan-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .plan-chip { padding: 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 12px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
-    .plan-chip.selected { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { margin-bottom: 10px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-strong); font-family: inherit; font-size: 13.5px; outline: none; }
-    .modal-success { text-align: center; padding: 14px 6px; display: none; }
-    .apk-steps { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 14px 0 18px; font-size: 13px; color: var(--ink-2); }
-    .apk-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
-    .skeleton-card {
-      height: 340px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: linear-gradient(90deg, #f8fafc 25%, #edf2f7 50%, #f8fafc 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.25s infinite;
+    .rpt-right-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: 100%;
     }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-    .empty-msg {
-      grid-column: 1 / -1;
+
+    /* Larger, Cleaner Table Typography */
+    .rpt-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .rpt-table th {
+      background: #0e3a5d;
+      color: #ffffff;
+      font-size: 8.4px;
+      font-weight: 700;
+      padding: 3.2px 4px;
+      text-align: left;
+      border: 1px solid #0e3a5d;
+    }
+
+    .rpt-table td {
+      border: 1px solid #cbd5e1;
+      padding: 2.1px 3.8px;
+      font-size: 8.3px;
+      line-height: 1.15;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    .rpt-sec-row td {
+      background: #dce7f2;
+      color: #0e3a5d;
+      font-weight: 800;
+      font-size: 8.5px;
       text-align: center;
-      padding: 48px 20px;
-      background: #fff;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      color: var(--muted);
+      padding: 2.6px 4px;
+      letter-spacing: 0.25px;
     }
 
-    @media (max-width: 640px) {
-      .nav-inner { padding: 0 14px; }
-      .hero-inner { padding: 26px 16px 22px; }
-      .container { padding: 20px 16px 44px; }
-      .app-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .ws-switcher-fab .fab-label { display: none; }
-      .ws-switcher-fab { width: 42px; padding: 0; justify-content: center; }
-      .ws-cred-float { max-width: calc(100vw - 82px); }
-      .lb-nav { width: 36px; height: 36px; font-size: 18px; }
+    .rpt-num { text-align: center; font-weight: 700; color: #334155; }
+    .rpt-st  { text-align: center; font-weight: 800; font-size: 8px; }
+    .rpt-st-YES { background: #dcfce7; color: #166534; }
+    .rpt-st-NO  { background: #fee2e2; color: #991b1b; }
+    .rpt-st-NA  { background: #f1f5f9; color: #475569; }
+    .rpt-rmk { font-size: 7.7px; color: #334155; }
+
+    /* Right-Column Summary + Single Large Photo Panel (Below Section 12) */
+    .rpt-summary-card {
+      margin-top: 6px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #f8fafc;
+      padding: 5px 8px;
+      flex-shrink: 0;
+    }
+
+    .rpt-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.3px;
+      font-weight: 800;
+      color: #0e3a5d;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .rpt-summary-remarks {
+      font-size: 8.2px;
+      line-height: 1.25;
+      color: #1e293b;
+      word-wrap: break-word;
+    }
+
+    .rpt-single-photo-card {
+      margin-top: 6px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 5px 6px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .rpt-photo-title {
+      font-size: 8.2px;
+      font-weight: 800;
+      color: #0e3a5d;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .rpt-photo-frame {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Native aspect-ratio preservation for html2canvas (prevents image stretching) */
+    .rpt-photo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .rpt-photo-empty {
+      font-size: 8.5px;
+      color: #94a3b8;
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* Manual Signature Strip (Bottom of A4 Page) */
+    .rpt-sign-strip {
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1.5px solid #0e3a5d;
+      padding-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .rpt-sign-box {
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+      padding: 4px 7px;
+      background: #ffffff;
+      height: 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rpt-sign-role {
+      font-size: 8px;
+      font-weight: 800;
+      color: #0e3a5d;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+    }
+
+    .rpt-manual-sign-space {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 2px;
+      font-size: 7.5px;
+      color: #64748b;
+    }
+
+    .rpt-sign-name {
+      font-size: 8px;
+      color: #1e293b;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rpt-footer {
+      border-top: 1px solid #cbd5e1;
+      margin-top: 4px;
+      padding-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Auto-compact fallback only if many long multi-line remarks are typed */
+    .rpt-a4.compact-mode .rpt-table td {
+      padding: 1.5px 3.2px;
+      font-size: 7.7px;
+      line-height: 1.12;
+    }
+    .rpt-a4.compact-mode .rpt-sec-row td {
+      padding: 2px 3.5px;
+      font-size: 8px;
+    }
+    .rpt-a4.compact-mode .rpt-sign-box {
+      height: 60px;
     }
   </style>
 </head>
 <body>
 
-  <!-- OPTIONAL ANNOUNCEMENT BAR -->
-  <div class="announce-bar" id="announceBar"></div>
-
-  <!-- EXECUTIVE NAVBAR (CONTROLLED FROM SHEET) -->
-  <header class="navbar" id="mainNavbar">
-    <div class="nav-inner">
-      <div class="brand" onclick="closeWorkspace(true)">
-        <div class="brand-mark" id="brandMark">FI</div>
-        <div class="brand-text" id="brandTextWrap">
-          <span class="brand-title" id="brandName">Field Incharge</span>
-          <span class="brand-sub" id="brandTagline"></span>
+  <!-- ================= APP HEADER ================= -->
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand-group">
+        <label class="header-logo-box" title="Click to upload company logo">
+          <input type="file" id="logoInput" accept="image/*" style="display:none;" />
+          <img id="headerLogoImg" style="display:none;" alt="Company Logo" />
+          <span id="headerLogoPlaceholder" class="header-logo-placeholder">+ ADD<br>LOGO</span>
+        </label>
+        <div class="app-title">
+          <h1>SCAFFOLDING INSPECTION CHECKLIST</h1>
+          <p>12 Sections (81 Points) • Balanced 1-Page A4 Portrait PDF &amp; Full-Res JPEG</p>
         </div>
       </div>
-
-      <div class="nav-right">
-        <a class="btn btn-outline btn-sm" id="navSupportLink" href="https://wa.me/918007389008" target="_blank" rel="noopener">Support</a>
-        <button class="btn btn-primary btn-sm pricing-only flex-item" onclick="openQuoteModal('General Inquiry', 'Subscription')">Get Pricing</button>
-      </div>
+      <!-- Appears on App UI only; excluded from exported PDF & JPEG reports -->
+      <a class="promo-corner" href="tel:+918007389008">Want This App For Your Company? Contact +91 80073 89008</a>
     </div>
   </header>
 
-  <!-- MAIN PORTAL HUB VIEW -->
-  <div id="portalView">
-    <!-- HERO HEADER (COMPLETELY REMOVABLE / EDITABLE FROM SHEET) -->
-    <section class="hero-band" id="heroBand" style="display:none;">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="hero-badges" id="heroBadges">
-            <div class="trust-pill" id="trustPill" style="display:none;">
-              <span class="trust-dot"></span>
-              <span id="trustBadge"></span>
-            </div>
-            <div class="count-pill" id="appCountPill" style="display:none;">
-              <span id="appCountText"></span>
-            </div>
-          </div>
-          <h1 id="heroHeading" style="display:none;"></h1>
-          <p id="heroSubtitle" style="display:none;"></p>
+  <!-- ================= MAIN FORM ================= -->
+  <main class="container">
+
+    <!-- Inspection Header Details -->
+    <section class="card">
+      <div class="card-title">
+        <span>Inspection Details</span>
+        <div class="toolbar">
+          <button type="button" class="btn-sm green" onclick="markAll('YES')">All YES</button>
+          <button type="button" class="btn-sm red" onclick="markAll('NO')">All NO</button>
+          <button type="button" class="btn-sm gray" onclick="markAll('NA')">All N/A</button>
+          <button type="button" class="btn-sm blue" onclick="document.getElementById('logoInput').click()">Logo</button>
+          <button type="button" class="btn-sm" onclick="resetForm()">Reset</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="inpDate">Inspection Date</label>
+          <input type="date" id="inpDate" />
+        </div>
+        <div class="field">
+          <label for="inpTag">Ref / Scaffold Tag No.</label>
+          <input type="text" id="inpTag" placeholder="e.g. SCF-042" />
+        </div>
+        <div class="field">
+          <label for="inpArea">Area / Unit / Location</label>
+          <input type="text" id="inpArea" placeholder="e.g. Boiler Unit #01, Elev +12m" />
+        </div>
+        <div class="field">
+          <label for="inpContractor">Contractor Name</label>
+          <input type="text" id="inpContractor" placeholder="Contractor company name" />
+        </div>
+        <div class="field">
+          <label for="inpStatus">Overall Tag Status</label>
+          <select id="inpStatus">
+            <option value="GREEN — SAFE FOR USE">GREEN — SAFE FOR USE</option>
+            <option value="RED — DO NOT USE / WIP">RED — DO NOT USE / WIP</option>
+            <option value="YELLOW — RESTRICTED USE">YELLOW — RESTRICTED USE</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inpGeneralRemarks">General Remarks / Action Notes</label>
+          <input type="text" id="inpGeneralRemarks" placeholder="Optional overall observation" />
         </div>
       </div>
     </section>
 
-    <main class="container">
-      <div class="controls" id="controlsBar">
-        <div class="filter-pills" id="categoryFilters">
-          <button class="pill active" onclick="setCategory('All', this)">All Apps</button>
-        </div>
-        <div class="search-wrap" id="searchWrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="searchInput" placeholder="Search applications..." oninput="renderApps()" />
-        </div>
+    <!-- Dynamic 12-Section Checklist Mount -->
+    <div id="checklistContainer"></div>
+
+    <!-- Single Site Photo (Camera / Gallery) -->
+    <section class="card">
+      <div class="card-title">
+        <span>Site Inspection Photo (1 Photo)</span>
+        <span style="font-size:11px; color:var(--muted); font-weight:600;">Large frame below Section 12</span>
       </div>
-
-      <section class="app-grid" id="appGrid">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </section>
-    </main>
-
-    <!-- FUTURE PRICING SECTION -->
-    <section class="models-bg pricing-only" id="pricingSection">
-      <div class="container" style="padding-top:46px;padding-bottom:52px;">
-        <h2 id="pricingHeading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;">Deployment Options</h2>
-        <p id="pricingSubtitle" style="font-size:14px;color:var(--muted);margin-top:4px;">Available on flexible subscription or complete company buyout.</p>
-        <div class="models-grid" id="pricingGrid"></div>
+      <div class="photo-controls">
+        <label class="btn-sm blue" style="cursor:pointer;">
+          📷 Take Photo (Camera)
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+        </label>
+        <label class="btn-sm" style="cursor:pointer;">
+          🖼️ Choose from Gallery
+          <input type="file" id="galleryInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+      <div id="singlePhotoPreview" class="single-photo-preview">
+        <img id="singlePhotoImg" alt="Site Inspection Photo" />
+        <button type="button" class="photo-remove" onclick="removePhoto()">× Remove</button>
       </div>
     </section>
 
-    <footer class="footer" id="mainFooter">
-      <div id="footerLeft">
-        <strong id="footerBrand" style="color:var(--ink);">Field Incharge</strong>
-        <span id="footerYearWrap">&copy; <span id="yearNow"></span></span>
-        <span id="footerDot"> · </span>
-        <span id="footerText"></span>
+    <!-- Signatory Names (Manual Pen Signature Boxes Rendered in Report) -->
+    <section class="card">
+      <div class="card-title">
+        <span>Sign-Off Details (Manual Signature Boxes on Report)</span>
+        <span style="font-size:11px; color:var(--muted); font-weight:600;">Bottom of A4 Sheet</span>
       </div>
-      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;" id="footerRight">
-        <a id="footerWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none;">WhatsApp: <span id="displayPhone"></span></a>
-        <a id="footerEmail" href="#" style="color:var(--ink-2);text-decoration:none;"></a>
-      </div>
-    </footer>
-  </div>
-
-  <!-- FULL-SCREEN APP VIEW -->
-  <section class="workspace" id="workspaceView">
-    <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to All Apps">
-      <span class="logo-fallback">FI</span>
-    </button>
-
-    <div class="switcher-backdrop" id="switcherBackdrop" onclick="toggleAppSwitcher(false)"></div>
-
-    <div class="ws-switcher-wrap" id="wsSwitcherWrap">
-      <div class="ws-switcher-menu" id="wsSwitcherMenu">
-        <div class="sw-head">
-          <span class="sw-head-title">Switch Application</span>
-          <button type="button" class="sw-home-link" onclick="closeWorkspace(true)">&larr; All Apps</button>
+      <p class="manual-sign-note">Enter names below or leave blank to write by hand. Blank boxes for manual pen signatures are placed at the bottom of the 1-page A4 report.</p>
+      <div class="grid-3">
+        <div class="field">
+          <label for="nameInspector">Inspected By (Certified Inspector)</label>
+          <input type="text" id="nameInspector" placeholder="Optional: Inspector Name" />
         </div>
-        <div class="sw-list" id="wsSwitcherList"></div>
-        <div class="sw-foot">
-          <button type="button" class="sw-util-btn" onclick="reloadWorkspace()">Reload</button>
-          <button type="button" class="sw-util-btn" id="swCredBtn" style="display:none;" onclick="showCredFloatFromMenu()">Login Info</button>
-          <button type="button" class="sw-util-btn" id="swApkBtn" style="display:none;color:var(--green);" onclick="openApkForActiveApp()">APK</button>
+        <div class="field">
+          <label for="nameSupervisor">Contractor Supervisor</label>
+          <input type="text" id="nameSupervisor" placeholder="Optional: Supervisor Name" />
+        </div>
+        <div class="field">
+          <label for="nameEngineer">Engineer / HOD</label>
+          <input type="text" id="nameEngineer" placeholder="Optional: Engineer / HOD Name" />
         </div>
       </div>
+    </section>
 
-      <button type="button" class="ws-switcher-fab" onclick="toggleAppSwitcher()" title="Switch Application">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="3" y="3" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="9.75" y="3" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="16.5" y="3" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="3" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="3" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
-        </svg>
-        <span class="fab-label">Apps</span>
+  </main>
+
+  <!-- ================= FLOATING EXPORT ACTION BAR ================= -->
+  <div class="export-bar">
+    <div class="export-bar-inner">
+      <button type="button" id="btnPdf" class="btn-export btn-pdf" onclick="exportSinglePagePDF()">
+        📄 Download PDF (1-Page A4)
+      </button>
+      <button type="button" id="btnJpeg" class="btn-export btn-jpeg" onclick="exportSinglePageJPEG()">
+        🖼️ Download JPEG (1-Page Full-Res)
       </button>
     </div>
-
-    <div class="ws-cred-float" id="wsCredFloat">
-      <div class="ws-cred-items" id="wsCredItems"></div>
-      <button type="button" class="ws-cred-close" onclick="document.getElementById('wsCredFloat').classList.remove('show')" title="Hide">&times;</button>
-    </div>
-
-    <div class="iframe-stage">
-      <div class="stage-loader" id="stageLoader">
-        <div class="spinner"></div>
-        <span id="stageLoaderText">Opening application...</span>
-      </div>
-      <iframe
-        id="appFrame"
-        class="app-iframe"
-        allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </section>
-
-  <!-- FULL-SCREEN SCREENSHOT LIGHTBOX GALLERY -->
-  <div class="lightbox-backdrop" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
-    <div class="lb-top">
-      <div class="lb-meta">
-        <h4 id="lbTitle">App Preview</h4>
-        <span id="lbCounter">1 / 1</span>
-      </div>
-      <div class="lb-actions">
-        <button type="button" class="btn btn-accent btn-sm" id="lbLaunchBtn" onclick="launchFromLightbox()">Launch App &rarr;</button>
-        <button type="button" class="lb-close" onclick="closeLightbox()" title="Close">&times;</button>
-      </div>
-    </div>
-
-    <div class="lb-stage" id="lbStage">
-      <button type="button" class="lb-nav prev" id="lbPrevBtn" onclick="stepLightbox(-1)">&#8249;</button>
-      <img class="lb-img" id="lbImg" src="" alt="Screenshot Preview" />
-      <button type="button" class="lb-nav next" id="lbNextBtn" onclick="stepLightbox(1)">&#8250;</button>
-    </div>
-
-    <div class="lb-thumbs" id="lbThumbs"></div>
   </div>
 
-  <!-- APK DOWNLOAD MODAL -->
-  <div class="modal-backdrop" id="apkModal" onclick="if(event.target===this) closeApkModal()">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <h3 id="apkModalTitle">Download Android App (APK)</h3>
-          <p>Direct Android package for field mobile use.</p>
-        </div>
-        <button class="modal-close" onclick="closeApkModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="apk-steps">
-          <strong>3-Step Android Installation:</strong>
-          <ol>
-            <li>Tap <strong>Download APK Now</strong> below.</li>
-            <li>Open the downloaded file and allow installation if prompted.</li>
-            <li>Tap <strong>Install</strong> to add the app to your home screen.</li>
-          </ol>
-        </div>
-        <a id="apkDownloadBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;padding:12px;margin-bottom:10px;">
-          Download APK Now &darr;
-        </a>
-        <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeApkModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FUTURE INQUIRY / QUOTE MODAL -->
-  <div class="modal-backdrop" id="quoteModal" onclick="if(event.target===this) closeQuoteModal()">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <h3>Request Pricing &amp; Setup</h3>
-          <p>Choose Subscription or Complete Ownership for your company.</p>
-        </div>
-        <button class="modal-close" onclick="closeQuoteModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <form id="quoteForm" onsubmit="submitLead(event)">
-          <div class="plan-toggle" id="planToggle">
-            <button type="button" class="plan-chip selected" data-plan="Subscription" onclick="selectPlan(this)">Subscription</button>
-            <button type="button" class="plan-chip" data-plan="Complete Buyout" onclick="selectPlan(this)">Complete Buyout</button>
-            <button type="button" class="plan-chip" data-plan="Custom Build" onclick="selectPlan(this)">Custom Build</button>
-          </div>
-          <input type="hidden" id="qPlan" value="Subscription" />
-          <div class="form-grid">
-            <div class="field full">
-              <label>Application</label>
-              <input type="text" id="qApp" readonly style="background:var(--bg);font-weight:600;" />
-            </div>
-            <div class="field">
-              <label>Your Name *</label>
-              <input type="text" id="qName" required placeholder="Full Name" />
-            </div>
-            <div class="field">
-              <label>WhatsApp / Mobile *</label>
-              <input type="tel" id="qPhone" required placeholder="+91 98XXXXXXXX" />
-            </div>
-            <div class="field">
-              <label>Company Name</label>
-              <input type="text" id="qCompany" placeholder="Optional" />
-            </div>
-            <div class="field">
-              <label>Team Size</label>
-              <select id="qTeam">
-                <option value="1-5 Users">1–5 Users</option>
-                <option value="5-20 Users">5–20 Users</option>
-                <option value="20+ Users">20+ Users</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label>Requirements (Optional)</label>
-              <textarea id="qNotes" rows="2" placeholder="Company logo, custom PDF format, APK..."></textarea>
-            </div>
-          </div>
-          <button type="submit" id="submitLeadBtn" class="btn btn-primary" style="width:100%;padding:11px;margin-top:4px;">Submit Request</button>
-        </form>
-        <div class="modal-success" id="modalSuccess">
-          <div style="width:46px;height:46px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 10px;font-size:20px;font-weight:800;">✓</div>
-          <h4 style="font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:6px;">Request Sent!</h4>
-          <p id="successMsg" style="font-size:13.5px;color:var(--ink-2);margin-bottom:16px;"></p>
-          <a id="waConfirmBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener" style="width:100%;padding:11px;margin-bottom:8px;">Connect on WhatsApp</a>
-          <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeQuoteModal()">Close</button>
-        </div>
-      </div>
-    </div>
+  <!-- ================= OFF-SCREEN STRICT 1-PAGE A4 PORTRAIT STAGE ================= -->
+  <div id="report-render-stage">
+    <div id="rptSingleA4" class="rpt-a4"></div>
   </div>
 
   <script>
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
+    /* =====================================================================
+       EASY CUSTOM LOGO SETUP:
+       Paste a direct logo image URL or Base64 data URI below to set a
+       permanent default logo for a client. Users can also click the logo
+       box in the app header to upload/replace it at any time.
+    ===================================================================== */
+    const DEFAULT_LOGO_URL = "";
 
-    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V5";
-    let PORTAL_SETTINGS = {};
-    let APPS_LIST = [];
-    let PRICING_PLANS = [];
-    let ACTIVE_CATEGORY = "All";
-    let ACTIVE_APP = null;
-
-    // Lightbox state
-    let LB_SLUG = "";
-    let LB_PHOTOS = [];
-    let LB_INDEX = 0;
-    let LB_TOUCH_X = 0;
-
-    document.getElementById("yearNow").textContent = new Date().getFullYear();
-
-    function hasKey(obj, key) {
-      return Boolean(obj && Object.prototype.hasOwnProperty.call(obj, key));
-    }
-
-    function isFlagOn(key, defaultVal) {
-      if (!hasKey(PORTAL_SETTINGS, key)) return defaultVal;
-      const v = String(PORTAL_SETTINGS[key] || "").trim().toLowerCase();
-      if (!v) return false;
-      return v === "yes" || v === "true" || v === "on" || v === "1";
-    }
-
-    function isPricingEnabled() {
-      return isFlagOn("SHOW_PRICING", false);
-    }
-
-    function resolvePhotoUrl(url) {
-      if (!url) return "";
-      const t = String(url).trim();
-      if (!t) return "";
-      const m = t.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}=w1200`;
-      return t;
-    }
-
-    function parsePhotoList(app) {
-      if (!app) return [];
-      if (Array.isArray(app.photos) && app.photos.length) {
-        return app.photos.map(resolvePhotoUrl).filter(Boolean);
+    /* =====================================================================
+       ALL 12 SECTIONS (81 CHECKPOINTS) — BALANCED FULL-HEIGHT A4 PORTRAIT
+       Left Column:  Sections 1 – 7 (48 items)
+       Right Column: Sections 8 – 12 (33 items) + Summary/Remarks + 1 Large Photo
+    ===================================================================== */
+    const CHECKLIST_SECTIONS = [
+      {
+        id: 1, col: 'left', title: '1. SCAFFOLD TAG SYSTEM',
+        items: [
+          'In Place',
+          'Near Access Point',
+          'Green Insert Filled in',
+          'Red Insert signed and updated (Work in progress — Do not use)'
+        ]
+      },
+      {
+        id: 2, col: 'left', title: '2. FOOTINGS',
+        items: [
+          'Firm & Level',
+          'Sole Boards Fitted',
+          'Base Plates Fitted',
+          'Clear of any excavation',
+          'Clear of manhole & escape hatches',
+          'Ties fitted on single lift Birdcage',
+          'Wheels Locked on Standards',
+          'Brakes on Wheels fitted & Locked',
+          'Foot Ties Fitted',
+          'Foot Ties close to Wheels',
+          'Base dimension no less than required height (can be lifted up to 4 times of the base dimension or provide extra supports)'
+        ]
+      },
+      {
+        id: 3, col: 'left', title: '3. STANDARDS',
+        items: [
+          'Plumb within 20mm in every 2.0m',
+          'Joints staggered',
+          'Correct distance apart',
+          'Free from defects',
+          'Not Floating',
+          'Correct couplers on joints'
+        ]
+      },
+      {
+        id: 4, col: 'left', title: '4. LEDGERS',
+        items: [
+          'Level',
+          'Joints staggered',
+          'Correct transverse spacing',
+          'Fixed to standards with Double Couplers',
+          'Secure',
+          'Free from defects',
+          'Check Fittings if applicable',
+          'Correct lift spacing'
+        ]
+      },
+      {
+        id: 5, col: 'left', title: '5. COUPLERS',
+        items: [
+          'Correct Type',
+          'Secure',
+          'Undamaged',
+          'Bolt in place'
+        ]
+      },
+      {
+        id: 6, col: 'left', title: '6. TIES',
+        items: [
+          'None missing',
+          'Fixed with Double Couplers',
+          'Correct Spacing in every 4 m',
+          'Free from defects',
+          'Reveal ties have timber packing',
+          'Plan braces not more than 6 bays'
+        ]
+      },
+      {
+        id: 7, col: 'left', title: '7. PLATFORMS',
+        items: [
+          'Boards overhang from last support not less than 150mm',
+          'Boards overhang from last support not exceeding 250mm',
+          'Boards not notched',
+          'Sufficient supports',
+          'Boards secured correctly',
+          'No Boards missing',
+          'No loose scaffolding equipment when complete',
+          'Boards free from defects',
+          'Excess Loading over standards if applicable'
+        ]
+      },
+      {
+        id: 8, col: 'right', title: '8. GUARD-RAILS & TOE BOARDS',
+        items: [
+          'Top Guard Rail height – 1m (900mm to 1150mm)',
+          'Mid-Rail at exact midway height between top guard rail and toe guard',
+          'Toe Guard / Toe Board correct height & gap clearance',
+          'Toe Boards cover all elevations',
+          'Guard-Rails & Toe Boards secure',
+          'Drop Gate provided',
+          'Drop Gate fixed correctly'
+        ]
+      },
+      {
+        id: 9, col: 'right', title: '9. BRACING',
+        items: [
+          'None Missing',
+          'Secure',
+          'Correct Couplers',
+          'Correct Length & Fixing',
+          'Not more than 300mm from node point',
+          'Correct spacing'
+        ]
+      },
+      {
+        id: 10, col: 'right', title: '10. LADDERS',
+        items: [
+          'Free from defects',
+          'Length above platform at least 1.0m',
+          'Tied and secure both top & bottom',
+          'Firm base',
+          'Correct slope 1:4 ratio (horizontal distance between feet and top support is 1/4 of working length; leaning at approx. 75 deg from ground)',
+          'Ladder Access Drop Gate fitted & functional'
+        ]
+      },
+      {
+        id: 11, col: 'right', title: '11. HANGERS',
+        items: [
+          'Must not be suspended from pipes or cable trays',
+          'Must not be more than 300mm from support structure',
+          'Must be plumb',
+          'Must be joined with ledgers & Double Couplers',
+          'Check Fitting fitted',
+          'Beam Clamps used in pairs',
+          'Correct spacing',
+          'No Putlog or Swivel Coupler to be used for suspension'
+        ]
+      },
+      {
+        id: 12, col: 'right', title: '12. TRANSOMS (AS PER DESIGN)',
+        items: [
+          'Correct spacing',
+          'Secure',
+          'Correct Length',
+          'Correct couplers used',
+          'Fixed couplers used',
+          'Free from defects'
+        ]
       }
-      const raw = String(app.photoUrl || "").trim();
-      if (!raw) return [];
-      return raw
-        .split(/\s*\|\s*|\r?\n+|,\s*(?=https?:\/\/)/)
-        .map(resolvePhotoUrl)
-        .filter(Boolean);
+    ];
+
+    /* ================= STATE ================= */
+    const state = {}; // "secId-itemIdx" -> { status: 'YES'|'NO'|'NA', remark: '' }
+    let uploadedPhoto = ''; // Single full-resolution photo DataURL
+    let logoDataUrl = DEFAULT_LOGO_URL || localStorage.getItem('scf_custom_logo') || '';
+
+    /* ================= INIT ================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('inpDate').value = new Date().toISOString().slice(0, 10);
+      applyLogoUI();
+      buildChecklistUI();
+      bindFileInputs();
+    });
+
+    function buildChecklistUI() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+
+      CHECKLIST_SECTIONS.forEach(sec => {
+        const block = document.createElement('div');
+        block.className = 'section-block';
+
+        const header = document.createElement('div');
+        header.className = 'section-header';
+        header.innerHTML = `
+          <div class="sec-title-wrap">
+            <span>${sec.title}</span>
+            <span class="section-badge">${sec.items.length}</span>
+          </div>
+          <div class="sec-bulk-actions">
+            <span class="sec-bulk-label">Mark All:</span>
+            <button type="button" class="sec-bulk-btn b-yes" onclick="markSection(${sec.id}, 'YES', event)">✓ YES</button>
+            <button type="button" class="sec-bulk-btn b-no"  onclick="markSection(${sec.id}, 'NO', event)">✗ NO</button>
+            <button type="button" class="sec-bulk-btn b-na"  onclick="markSection(${sec.id}, 'NA', event)">N/A</button>
+          </div>
+        `;
+
+        const itemsWrap = document.createElement('div');
+        itemsWrap.className = 'section-items';
+        itemsWrap.id = `sec-items-${sec.id}`;
+
+        header.addEventListener('click', () => {
+          itemsWrap.style.display = itemsWrap.style.display === 'none' ? 'block' : 'none';
+        });
+
+        sec.items.forEach((text, idx) => {
+          const key = `${sec.id}-${idx}`;
+          state[key] = { status: 'YES', remark: '' };
+
+          const row = document.createElement('div');
+          row.className = 'check-row';
+          row.innerHTML = `
+            <div class="check-num">${idx + 1}</div>
+            <div class="check-text">${escapeHtml(text)}</div>
+            <div class="status-group" data-key="${key}">
+              <button type="button" class="st-btn active-YES" onclick="setStatus('${key}','YES',this)">✓ YES</button>
+              <button type="button" class="st-btn" onclick="setStatus('${key}','NO',this)">✗ NO</button>
+              <button type="button" class="st-btn" onclick="setStatus('${key}','NA',this)">N/A</button>
+            </div>
+            <input type="text" class="remark-input" placeholder="Remarks..." oninput="setRemark('${key}', this.value)" />
+          `;
+          itemsWrap.appendChild(row);
+        });
+
+        block.appendChild(header);
+        block.appendChild(itemsWrap);
+        container.appendChild(block);
+      });
     }
 
-    function resolveApkUrl(url) {
-      if (!url) return "";
-      const t = String(url).trim();
-      const m = t.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
-      return t;
+    function setStatus(key, val, btnEl) {
+      state[key].status = val;
+      const group = btnEl.parentElement;
+      group.querySelectorAll('.st-btn').forEach(b => b.className = 'st-btn');
+      btnEl.classList.add('active-' + val);
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function setRemark(key, val) {
+      state[key].remark = val;
     }
 
-    function copyText(text, btn) {
-      const done = () => {
-        const prev = btn.textContent;
-        btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = prev; }, 1300);
+    function markSection(secId, val, event) {
+      if (event) event.stopPropagation();
+      const sec = CHECKLIST_SECTIONS.find(s => s.id === secId);
+      if (!sec) return;
+
+      sec.items.forEach((_, idx) => {
+        state[`${secId}-${idx}`].status = val;
+      });
+
+      const wrap = document.getElementById(`sec-items-${secId}`);
+      if (!wrap) return;
+      wrap.querySelectorAll('.status-group').forEach(group => {
+        const btns = group.querySelectorAll('.st-btn');
+        btns.forEach(b => b.className = 'st-btn');
+        if (val === 'YES') btns[0].classList.add('active-YES');
+        if (val === 'NO')  btns[1].classList.add('active-NO');
+        if (val === 'NA')  btns[2].classList.add('active-NA');
+      });
+    }
+
+    function markAll(val) {
+      Object.keys(state).forEach(k => state[k].status = val);
+      document.querySelectorAll('.status-group').forEach(group => {
+        const btns = group.querySelectorAll('.st-btn');
+        btns.forEach(b => b.className = 'st-btn');
+        if (val === 'YES') btns[0].classList.add('active-YES');
+        if (val === 'NO')  btns[1].classList.add('active-NO');
+        if (val === 'NA')  btns[2].classList.add('active-NA');
+      });
+    }
+
+    function resetForm() {
+      if (!confirm('Reset all checklist items, remarks, and site photo?')) return;
+      document.getElementById('inpTag').value = '';
+      document.getElementById('inpArea').value = '';
+      document.getElementById('inpContractor').value = '';
+      document.getElementById('inpGeneralRemarks').value = '';
+      document.getElementById('nameInspector').value = '';
+      document.getElementById('nameSupervisor').value = '';
+      document.getElementById('nameEngineer').value = '';
+      markAll('YES');
+      document.querySelectorAll('.remark-input').forEach(i => i.value = '');
+      Object.keys(state).forEach(k => state[k].remark = '');
+      removePhoto();
+    }
+
+    /* ================= LOGO & SINGLE SITE PHOTO ================= */
+    function bindFileInputs() {
+      document.getElementById('logoInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          logoDataUrl = ev.target.result;
+          try { localStorage.setItem('scf_custom_logo', logoDataUrl); } catch (_) {}
+          applyLogoUI();
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      const handleSinglePhoto = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          uploadedPhoto = ev.target.result;
+          renderPhotoPreview();
+        };
+        reader.readAsDataURL(file);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+
+      document.getElementById('cameraInput').addEventListener('change', (e) => {
+        handleSinglePhoto(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      document.getElementById('galleryInput').addEventListener('change', (e) => {
+        handleSinglePhoto(e.target.files[0]);
+        e.target.value = '';
+      });
+    }
+
+    function applyLogoUI() {
+      const img = document.getElementById('headerLogoImg');
+      const ph  = document.getElementById('headerLogoPlaceholder');
+      if (logoDataUrl) {
+        img.src = logoDataUrl;
+        img.style.display = 'block';
+        ph.style.display = 'none';
       } else {
-        fallbackCopy(text, done);
+        img.style.display = 'none';
+        ph.style.display = 'block';
       }
     }
 
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      cb();
-    }
-
-    function getCurrentSlugFromPath() {
-      const clean = window.location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
-      if (!clean || clean === "index.html" || clean === "home") return "";
-      return clean.split("/")[0];
-    }
-
-    function updateHeroVisibility() {
-      const showHeroFlag = isFlagOn("SHOW_HERO_SECTION", true);
-      const heading = String(PORTAL_SETTINGS.HERO_HEADING || "").trim();
-      const subtitle = String(PORTAL_SETTINGS.HERO_SUBTITLE || "").trim();
-      const trust = hasKey(PORTAL_SETTINGS, "TRUST_BADGE")
-        ? String(PORTAL_SETTINGS.TRUST_BADGE || "").trim()
-        : String(PORTAL_SETTINGS.MSME_BADGE || "").trim();
-      const showCount = isFlagOn("SHOW_APP_COUNT", true) && APPS_LIST.length > 0;
-
-      const hEl = document.getElementById("heroHeading");
-      const sEl = document.getElementById("heroSubtitle");
-      const tPill = document.getElementById("trustPill");
-      const cPill = document.getElementById("appCountPill");
-      const badgesWrap = document.getElementById("heroBadges");
-      const heroBand = document.getElementById("heroBand");
-
-      if (heading) { hEl.textContent = heading; hEl.style.display = "block"; }
-      else { hEl.textContent = ""; hEl.style.display = "none"; }
-
-      if (subtitle) { sEl.textContent = subtitle; sEl.style.display = "block"; }
-      else { sEl.textContent = ""; sEl.style.display = "none"; }
-
-      if (trust) { document.getElementById("trustBadge").textContent = trust; tPill.style.display = "inline-flex"; }
-      else { tPill.style.display = "none"; }
-
-      if (showCount) {
-        document.getElementById("appCountText").textContent = `${APPS_LIST.length} Active ${APPS_LIST.length === 1 ? 'App' : 'Apps'}`;
-        cPill.style.display = "inline-flex";
+    function renderPhotoPreview() {
+      const wrap = document.getElementById('singlePhotoPreview');
+      const img  = document.getElementById('singlePhotoImg');
+      if (uploadedPhoto) {
+        img.src = uploadedPhoto;
+        wrap.style.display = 'block';
       } else {
-        cPill.style.display = "none";
+        img.src = '';
+        wrap.style.display = 'none';
       }
-
-      const hasBadges = Boolean(trust || showCount);
-      badgesWrap.style.display = hasBadges ? "flex" : "none";
-
-      const hasAnyHeroContent = Boolean(heading || subtitle || hasBadges);
-      heroBand.style.display = (showHeroFlag && hasAnyHeroContent) ? "block" : "none";
     }
 
-    function applySettings(s) {
-      if (!s) return;
-      PORTAL_SETTINGS = { ...s };
-      const root = document.documentElement;
-
-      document.body.classList.toggle("pricing-enabled", isPricingEnabled());
-
-      // Theme Colors & Logo Height
-      if (s.PRIMARY_COLOR) root.style.setProperty("--brand", s.PRIMARY_COLOR);
-      if (s.ACCENT_COLOR) root.style.setProperty("--accent", s.ACCENT_COLOR);
-      if (s.BG_COLOR) root.style.setProperty("--bg", s.BG_COLOR);
-      if (s.LOGO_HEIGHT_PX && !isNaN(Number(s.LOGO_HEIGHT_PX))) {
-        root.style.setProperty("--logo-h", Math.min(56, Math.max(24, Number(s.LOGO_HEIGHT_PX))) + "px");
-      }
-
-      // Browser Tab Title
-      const brandName = String(s.BRAND_NAME || "").trim();
-      const brandTag = String(s.BRAND_TAGLINE || "").trim();
-      if (!ACTIVE_APP) {
-        const customTitle = String(s.PAGE_TITLE || "").trim();
-        document.title = customTitle || (brandName ? (brandTag ? `${brandName} | ${brandTag}` : brandName) : "Applications");
-      }
-
-      // Announcement Bar (Blank = Hidden)
-      const bar = document.getElementById("announceBar");
-      const annText = String(s.ANNOUNCEMENT_BAR || "").trim();
-      bar.textContent = annText;
-      bar.style.display = annText ? "block" : "none";
-
-      // Navbar (SHOW_NAVBAR = No hides entire navbar)
-      const navbar = document.getElementById("mainNavbar");
-      navbar.style.display = isFlagOn("SHOW_NAVBAR", true) ? "block" : "none";
-
-      const nameEl = document.getElementById("brandName");
-      const tagEl = document.getElementById("brandTagline");
-      nameEl.textContent = brandName;
-      nameEl.style.display = brandName ? "block" : "none";
-      tagEl.textContent = brandTag;
-      tagEl.style.display = brandTag ? "block" : "none";
-      document.getElementById("brandTextWrap").style.display = (brandName || brandTag) ? "flex" : "none";
-
-      // Logo & Floating Logo
-      const mark = document.getElementById("brandMark");
-      const floatLogo = document.getElementById("wsFloatingLogo");
-      const logoUrl = String(s.LOGO_URL || "").trim();
-      if (logoUrl) {
-        const logoSrc = resolvePhotoUrl(logoUrl);
-        mark.style.display = "flex";
-        mark.classList.add("has-logo");
-        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(brandName || 'Logo')}" />`;
-        floatLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Back to All Apps" />`;
-      } else if (brandName) {
-        const initials = brandName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-        mark.style.display = "flex";
-        mark.classList.remove("has-logo");
-        mark.textContent = initials;
-        floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials)}</span>`;
-      } else {
-        mark.style.display = "none";
-        floatLogo.innerHTML = `<span class="logo-fallback">Home</span>`;
-      }
-      floatLogo.style.display = isFlagOn("SHOW_FLOATING_LOGO", true) ? "inline-flex" : "none";
-      document.getElementById("wsSwitcherWrap").style.display = isFlagOn("SHOW_APP_SWITCHER", true) ? "block" : "none";
-
-      const favUrl = resolvePhotoUrl(s.FAVICON_URL || s.LOGO_URL || "");
-      if (favUrl) document.getElementById("dynamicFavicon").href = favUrl;
-
-      // Support Button (Blank SUPPORT_BTN_TEXT or blank WHATSAPP_NUMBER hides it)
-      const waDigits = String(s.WHATSAPP_NUMBER || "").replace(/\D/g, "");
-      const supportBtn = document.getElementById("navSupportLink");
-      const supportText = hasKey(s, "SUPPORT_BTN_TEXT") ? String(s.SUPPORT_BTN_TEXT || "").trim() : "Support";
-      if (waDigits && supportText) {
-        supportBtn.href = "https://wa.me/" + waDigits;
-        supportBtn.textContent = supportText;
-        supportBtn.style.display = "inline-flex";
-      } else {
-        supportBtn.style.display = "none";
-      }
-
-      // Filters & Search Bar Controls
-      const showFilters = isFlagOn("SHOW_FILTERS", true);
-      const showSearch = isFlagOn("SHOW_SEARCH", true);
-      document.getElementById("categoryFilters").style.display = showFilters ? "flex" : "none";
-      document.getElementById("searchWrap").style.display = showSearch ? "block" : "none";
-      document.getElementById("controlsBar").style.display = (showFilters || showSearch) ? "flex" : "none";
-      if (s.SEARCH_PLACEHOLDER) {
-        document.getElementById("searchInput").placeholder = s.SEARCH_PLACEHOLDER;
-      }
-
-      // Pricing Headings
-      if (s.PRICING_HEADING) document.getElementById("pricingHeading").textContent = s.PRICING_HEADING;
-      if (s.PRICING_SUBTITLE) document.getElementById("pricingSubtitle").textContent = s.PRICING_SUBTITLE;
-
-      // Footer (SHOW_FOOTER = No hides entire footer; blank individual items auto-hide)
-      const footerEl = document.getElementById("mainFooter");
-      const footerBrandEl = document.getElementById("footerBrand");
-      const footerYearEl = document.getElementById("footerYearWrap");
-      const footerDotEl = document.getElementById("footerDot");
-      const footerTextEl = document.getElementById("footerText");
-      const footerWaEl = document.getElementById("footerWaLink");
-      const footerEmailEl = document.getElementById("footerEmail");
-
-      const footerText = String(s.FOOTER_TEXT || "").trim();
-      const displayPhone = String(s.DISPLAY_PHONE || "").trim();
-      const contactEmail = String(s.CONTACT_EMAIL || "").trim();
-
-      footerBrandEl.textContent = brandName;
-      footerBrandEl.style.display = brandName ? "inline" : "none";
-      footerYearEl.style.display = brandName ? "inline" : "none";
-      footerTextEl.textContent = footerText;
-      footerTextEl.style.display = footerText ? "inline" : "none";
-      footerDotEl.style.display = (brandName && footerText) ? "inline" : "none";
-
-      if (waDigits && displayPhone) {
-        footerWaEl.href = "https://wa.me/" + waDigits;
-        document.getElementById("displayPhone").textContent = displayPhone;
-        footerWaEl.style.display = "inline";
-      } else {
-        footerWaEl.style.display = "none";
-      }
-
-      if (contactEmail) {
-        footerEmailEl.textContent = contactEmail;
-        footerEmailEl.href = "mailto:" + contactEmail;
-        footerEmailEl.style.display = "inline";
-      } else {
-        footerEmailEl.style.display = "none";
-      }
-
-      const hasFooterContent = Boolean(brandName || footerText || (waDigits && displayPhone) || contactEmail);
-      footerEl.style.display = (isFlagOn("SHOW_FOOTER", true) && hasFooterContent) ? "flex" : "none";
-
-      updateHeroVisibility();
+    function removePhoto() {
+      uploadedPhoto = '';
+      renderPhotoPreview();
     }
 
-    function renderCategoryFilters() {
-      const categories = ["All", ...new Set(APPS_LIST.map(a => a.category).filter(Boolean))];
-      document.getElementById("categoryFilters").innerHTML = categories.map(cat => `
-        <button class="pill ${cat === ACTIVE_CATEGORY ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}', this)">
-          ${cat === 'All' ? 'All Apps' : escapeHtml(cat)}
-        </button>
-      `).join("");
-      updateHeroVisibility();
-    }
+    /* ================= BUILD STRICT 1-PAGE A4 PORTRAIT REPORT ================= */
+    function buildColumnTableHtml(sections) {
+      let rows = '';
+      sections.forEach(sec => {
+        rows += `<tr class="rpt-sec-row"><td colspan="4">${escapeHtml(sec.title)}</td></tr>`;
+        sec.items.forEach((text, idx) => {
+          const item = state[`${sec.id}-${idx}`] || { status: 'YES', remark: '' };
+          const stLabel = item.status === 'NA' ? 'N/A' : item.status;
+          rows += `
+            <tr>
+              <td class="rpt-num">${idx + 1}</td>
+              <td>${escapeHtml(text)}</td>
+              <td class="rpt-st rpt-st-${item.status}">${stLabel}</td>
+              <td class="rpt-rmk">${escapeHtml(item.remark)}</td>
+            </tr>
+          `;
+        });
+      });
 
-    function setCategory(cat, btn) {
-      ACTIVE_CATEGORY = cat;
-      document.querySelectorAll("#categoryFilters .pill").forEach(p => p.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderApps();
-    }
-
-    function fallbackPreview(slug, title, tagline) {
       return `
-        <div class="card-placeholder" onclick="launchApp('${escapeHtml(slug)}', true)">
-          <div class="ph-top">
-            <div class="ph-dots"><i></i><i></i><i></i></div>
-            <span class="ph-url">fieldincharge.in/${escapeHtml(slug)}</span>
-          </div>
-          <div>
-            <div class="ph-title">${escapeHtml(title)}</div>
-            <div class="ph-sub">${escapeHtml(tagline || "Click to open application")}</div>
-          </div>
-        </div>
+        <table class="rpt-table">
+          <colgroup>
+            <col style="width: 19px;" />
+            <col style="width: 66%;" />
+            <col style="width: 35px;" />
+            <col style="width: auto;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th style="text-align:center;">#</th>
+              <th>Scaffolding Inspection Criteria</th>
+              <th style="text-align:center;">Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
       `;
     }
 
-    function handleSlideImgError(img) {
-      const slide = img.parentElement;
-      if (slide) {
-        slide.innerHTML = fallbackPreview(img.dataset.slug || "", img.dataset.title || "", img.dataset.tagline || "");
-      }
-    }
+    function renderSingleA4Report() {
+      const pageEl = document.getElementById('rptSingleA4');
+      pageEl.classList.remove('compact-mode');
 
-    // ================= CARD SCREENSHOT SLIDER CONTROLS =================
-    function slideCard(slug, delta, event) {
-      if (event) event.stopPropagation();
-      const track = document.getElementById(`track-${slug}`);
-      if (!track) return;
-      const total = track.children.length;
-      if (total <= 1) return;
-      const current = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-      const next = (current + delta + total) % total;
-      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
-    }
+      const dateVal = document.getElementById('inpDate').value || new Date().toISOString().slice(0, 10);
+      const tagVal  = document.getElementById('inpTag').value.trim() || 'N/A';
+      const areaVal = document.getElementById('inpArea').value.trim() || '-';
+      const contractorVal = document.getElementById('inpContractor').value.trim() || '-';
+      const overallStatus = document.getElementById('inpStatus').value;
+      const generalRemarks = document.getElementById('inpGeneralRemarks').value.trim() || 'None';
 
-    function jumpCardSlide(slug, idx, event) {
-      if (event) event.stopPropagation();
-      const track = document.getElementById(`track-${slug}`);
-      if (!track) return;
-      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
-    }
+      const statusKey = overallStatus.startsWith('GREEN')
+        ? 'GREEN'
+        : overallStatus.startsWith('RED')
+          ? 'RED'
+          : 'YELLOW';
 
-    function onCardTrackScroll(slug) {
-      const track = document.getElementById(`track-${slug}`);
-      if (!track) return;
-      const total = track.children.length;
-      const idx = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
-      const counter = document.getElementById(`counter-${slug}`);
-      if (counter) counter.textContent = `${idx + 1} / ${total}`;
-      const dotsWrap = document.getElementById(`dots-${slug}`);
-      if (dotsWrap) {
-        Array.from(dotsWrap.children).forEach((dot, i) => dot.classList.toggle("active", i === idx));
-      }
-    }
+      const logoHtml = logoDataUrl
+        ? `<div class="rpt-logo-wrap"><img src="${logoDataUrl}" alt="Logo" /></div>`
+        : '';
 
-    function renderApps() {
-      const grid = document.getElementById("appGrid");
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const showPricing = isPricingEnabled();
-      const launchLabel = hasKey(PORTAL_SETTINGS, "LAUNCH_BTN_TEXT")
-        ? (String(PORTAL_SETTINGS.LAUNCH_BTN_TEXT || "").trim() || "Launch App")
-        : "Launch App";
-
-      const filtered = APPS_LIST.filter(app => {
-        const matchCat = ACTIVE_CATEGORY === "All" || app.category === ACTIVE_CATEGORY;
-        const matchQ = !q ||
-          app.title.toLowerCase().includes(q) ||
-          app.description.toLowerCase().includes(q) ||
-          app.category.toLowerCase().includes(q) ||
-          app.slug.toLowerCase().includes(q);
-        return matchCat && matchQ;
+      let yesCnt = 0, noCnt = 0, naCnt = 0;
+      Object.values(state).forEach(v => {
+        if (v.status === 'YES') yesCnt++;
+        else if (v.status === 'NO') noCnt++;
+        else naCnt++;
       });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-msg">No applications found. Try clearing your search.</div>`;
-        return;
-      }
+      const leftSecs  = CHECKLIST_SECTIONS.filter(s => s.col === 'left');
+      const rightSecs = CHECKLIST_SECTIONS.filter(s => s.col === 'right');
 
-      grid.innerHTML = filtered.map((app, index) => {
-        const photos = parsePhotoList(app);
-        let mediaHtml = "";
+      const photoFrameContent = uploadedPhoto
+        ? `<img id="rptSitePhotoImg" src="${uploadedPhoto}" alt="Site Photo" />`
+        : `<div class="rpt-photo-empty">No Site Photo Attached</div>`;
 
-        if (photos.length > 0) {
-          const isMulti = photos.length > 1;
-          const slides = photos.map((src, i) => `
-            <div class="card-slide" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', ${i})">
-              <img src="${escapeHtml(src)}" alt="${escapeHtml(app.title)} screenshot ${i + 1}" loading="lazy"
-                   data-slug="${escapeHtml(app.slug)}"
-                   data-title="${escapeHtml(app.title)}"
-                   data-tagline="${escapeHtml(app.tagline)}"
-                   onerror="handleSlideImgError(this)" />
-            </div>
-          `).join("");
+      const name1 = document.getElementById('nameInspector').value.trim() || '_____________________';
+      const name2 = document.getElementById('nameSupervisor').value.trim() || '_____________________';
+      const name3 = document.getElementById('nameEngineer').value.trim() || '_____________________';
 
-          const dots = isMulti ? `
-            <div class="slider-dots" id="dots-${escapeHtml(app.slug)}">
-              ${photos.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="jumpCardSlide('${escapeHtml(app.slug)}', ${i}, event)" aria-label="Slide ${i + 1}"></button>`).join("")}
-            </div>
-          ` : "";
-
-          mediaHtml = `
-            <div class="card-slider-track" id="track-${escapeHtml(app.slug)}" onscroll="onCardTrackScroll('${escapeHtml(app.slug)}')">
-              ${slides}
-            </div>
-            ${isMulti ? `<span class="slider-counter" id="counter-${escapeHtml(app.slug)}">1 / ${photos.length}</span>` : ""}
-            ${isMulti ? `<button type="button" class="slider-arrow prev" onclick="slideCard('${escapeHtml(app.slug)}', -1, event)" aria-label="Previous">&#8249;</button>` : ""}
-            ${isMulti ? `<button type="button" class="slider-arrow next" onclick="slideCard('${escapeHtml(app.slug)}', 1, event)" aria-label="Next">&#8250;</button>` : ""}
-            ${dots}
-            <button type="button" class="slider-zoom-btn" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', 0, event)">
-              &#128269; ${isMulti ? `View ${photos.length}` : 'Preview'}
-            </button>
-          `;
-        } else {
-          mediaHtml = fallbackPreview(app.slug, app.title, app.tagline);
-        }
-
-        const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
-        const credHtml = hasCreds ? `
-          <div class="cred-box">
-            <div class="cred-head">
-              <span>Login Credentials</span>
-              ${app.demoLoginNote ? `<span class="cred-note">${escapeHtml(app.demoLoginNote)}</span>` : ""}
-            </div>
-            <div class="cred-row">
-              ${app.demoLoginId ? `
-                <span class="cred-chip">
-                  ID: <code>${escapeHtml(app.demoLoginId)}</code>
-                  <button type="button" class="copy-mini" data-copy="${escapeHtml(app.demoLoginId)}" onclick="copyText(this.dataset.copy, this)">Copy</button>
-                </span>` : ""}
-              ${app.demoPassword ? `
-                <span class="cred-chip">
-                  Pass: <code>${escapeHtml(app.demoPassword)}</code>
-                  <button type="button" class="copy-mini" data-copy="${escapeHtml(app.demoPassword)}" onclick="copyText(this.dataset.copy, this)">Copy</button>
-                </span>` : ""}
-            </div>
+      pageEl.innerHTML = `
+        <div class="rpt-banner">
+          <div class="rpt-banner-left">
+            ${logoHtml}
+            <div class="rpt-title">SCAFFOLDING INSPECTION CHECKLIST</div>
           </div>
-        ` : "";
-
-        const apkBadge = app.apkUrl
-          ? `<button type="button" class="apk-pill" onclick="openApkBySlug('${escapeHtml(app.slug)}')">Android APK &darr;</button>`
-          : "";
-
-        const priceHtml = (showPricing && (app.subscriptionPrice || app.fullBuyPrice)) ? `
-          <div class="price-strip pricing-only grid-item">
-            <div class="price-box"><small>Subscription</small><strong>${escapeHtml(app.subscriptionPrice || "Custom")}</strong></div>
-            <div class="price-box"><small>Complete Buyout</small><strong>${escapeHtml(app.fullBuyPrice || "Custom")}</strong></div>
-          </div>
-        ` : "";
-
-        const buyBtnHtml = showPricing
-          ? `<button class="btn btn-outline pricing-only flex-item" onclick="openQuoteBySlug('${escapeHtml(app.slug)}')">Buy / Subscribe</button>`
-          : "";
-
-        return `
-          <article class="app-card" style="animation-delay:${Math.min(index * 55, 330)}ms;">
-            <div class="card-media">
-              ${mediaHtml}
-              ${app.badge ? `<span class="card-badge">${escapeHtml(app.badge)}</span>` : ""}
-            </div>
-            <div class="card-body">
-              <div class="card-cat-row">
-                <span class="card-cat">${escapeHtml(app.category)}</span>
-                ${apkBadge}
-              </div>
-              <h3>${escapeHtml(app.title)}</h3>
-              <p class="card-desc">${escapeHtml(app.description)}</p>
-              ${credHtml}
-              ${priceHtml}
-              <div class="card-actions">
-                <button class="btn btn-primary" onclick="launchApp('${escapeHtml(app.slug)}', true)">
-                  <span>${escapeHtml(launchLabel)}</span>
-                  <span class="arrow-icon">&rarr;</span>
-                </button>
-                ${buyBtnHtml}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    // ================= FULL-SCREEN SCREENSHOT LIGHTBOX =================
-    function openLightboxBySlug(slug, startIndex, event) {
-      if (event) event.stopPropagation();
-      const app = APPS_LIST.find(a => a.slug === slug);
-      if (!app) return;
-      const photos = parsePhotoList(app);
-      if (!photos.length) return;
-
-      LB_SLUG = slug;
-      LB_PHOTOS = photos;
-      LB_INDEX = Math.min(photos.length - 1, Math.max(0, startIndex || 0));
-
-      document.getElementById("lbTitle").textContent = app.title;
-      const isMulti = photos.length > 1;
-      document.getElementById("lbPrevBtn").style.display = isMulti ? "flex" : "none";
-      document.getElementById("lbNextBtn").style.display = isMulti ? "flex" : "none";
-
-      const thumbsEl = document.getElementById("lbThumbs");
-      thumbsEl.style.display = isMulti ? "flex" : "none";
-      thumbsEl.innerHTML = photos.map((src, i) => `
-        <button type="button" class="lb-thumb ${i === LB_INDEX ? 'active' : ''}" onclick="setLightboxSlide(${i})">
-          <img src="${escapeHtml(src)}" alt="Thumb ${i + 1}" />
-        </button>
-      `).join("");
-
-      updateLightboxView();
-      document.getElementById("lightboxModal").classList.add("open");
-    }
-
-    function updateLightboxView() {
-      if (!LB_PHOTOS.length) return;
-      document.getElementById("lbImg").src = LB_PHOTOS[LB_INDEX];
-      document.getElementById("lbCounter").textContent = `Screenshot ${LB_INDEX + 1} of ${LB_PHOTOS.length}`;
-      Array.from(document.getElementById("lbThumbs").children).forEach((el, i) => {
-        el.classList.toggle("active", i === LB_INDEX);
-      });
-    }
-
-    function setLightboxSlide(idx) {
-      LB_INDEX = idx;
-      updateLightboxView();
-    }
-
-    function stepLightbox(delta) {
-      if (LB_PHOTOS.length <= 1) return;
-      LB_INDEX = (LB_INDEX + delta + LB_PHOTOS.length) % LB_PHOTOS.length;
-      updateLightboxView();
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightboxModal").classList.remove("open");
-    }
-
-    function launchFromLightbox() {
-      const slug = LB_SLUG;
-      closeLightbox();
-      if (slug) launchApp(slug, true);
-    }
-
-    // Touch swipe inside lightbox
-    const lbStage = document.getElementById("lbStage");
-    lbStage.addEventListener("touchstart", (e) => {
-      LB_TOUCH_X = e.changedTouches[0].screenX;
-    }, { passive: true });
-    lbStage.addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].screenX - LB_TOUCH_X;
-      if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
-    }, { passive: true });
-
-    function renderPricingPlans() {
-      const grid = document.getElementById("pricingGrid");
-      if (!PRICING_PLANS.length) return;
-      grid.innerHTML = PRICING_PLANS.map(p => `
-        <div class="model-card ${p.highlight ? 'highlight' : ''}">
-          <span class="model-kicker">${escapeHtml(p.kicker)}</span>
-          <h3>${escapeHtml(p.title)}</h3>
-          <p>${escapeHtml(p.description)}</p>
-          <ul class="model-list">
-            ${(p.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("")}
-          </ul>
-          <button class="btn ${p.highlight ? 'btn-primary' : 'btn-outline'}"
-                  data-title="${escapeHtml(p.title)}"
-                  data-plan="${escapeHtml(p.planType)}"
-                  onclick="openQuoteModal(this.dataset.title, this.dataset.plan)">
-            ${escapeHtml(p.buttonText)}
-          </button>
+          <div class="rpt-status-pill st-${statusKey}">${escapeHtml(overallStatus)}</div>
         </div>
-      `).join("");
-    }
 
-    // ================= FULL-SCREEN APP WORKSPACE & UNOBTRUSIVE SWITCHER =================
-    function renderWorkspaceSwitcher() {
-      const listEl = document.getElementById("wsSwitcherList");
-      if (!listEl) return;
-      listEl.innerHTML = APPS_LIST.map(a => {
-        const isCurrent = ACTIVE_APP && a.slug === ACTIVE_APP.slug;
-        return `
-          <button type="button" class="sw-item ${isCurrent ? 'active' : ''}" onclick="switchFromMenu('${escapeHtml(a.slug)}')">
-            <div class="sw-item-info">
-              <span class="sw-item-name">${escapeHtml(a.title)}</span>
-              <span class="sw-item-cat">${escapeHtml(a.category)}</span>
+        <div class="rpt-meta-bar">
+          <div class="rpt-meta-cell"><span>Ref/Tag:</span> <strong>${escapeHtml(tagVal)}</strong></div>
+          <div class="rpt-meta-cell"><span>Area/Unit:</span> <strong>${escapeHtml(areaVal)}</strong></div>
+          <div class="rpt-meta-cell"><span>Contractor:</span> <strong>${escapeHtml(contractorVal)}</strong></div>
+          <div class="rpt-meta-cell"><span>Date:</span> <strong>${escapeHtml(dateVal)}</strong></div>
+        </div>
+
+        <div id="rptBodyWrap" class="rpt-body-wrap">
+          <div id="rptColumns" class="rpt-columns">
+            <div id="rptLeftCol" class="rpt-left-col">
+              ${buildColumnTableHtml(leftSecs)}
             </div>
-            ${isCurrent ? '<span class="sw-active-dot" title="Active"></span>' : '<span style="color:var(--muted);font-size:12px;">&rarr;</span>'}
-          </button>
-        `;
-      }).join("");
+            <div id="rptRightCol" class="rpt-right-col">
+              ${buildColumnTableHtml(rightSecs)}
+
+              <div id="rptSummaryCard" class="rpt-summary-card">
+                <div class="rpt-summary-top">
+                  <span>INSPECTION SUMMARY</span>
+                  <span>YES: ${yesCnt} &nbsp;|&nbsp; NO: ${noCnt} &nbsp;|&nbsp; N/A: ${naCnt} &nbsp;|&nbsp; Total: ${yesCnt + noCnt + naCnt}</span>
+                </div>
+                <div class="rpt-summary-remarks"><strong>General Remarks:</strong> ${escapeHtml(generalRemarks)}</div>
+              </div>
+
+              <div id="rptPhotoCard" class="rpt-single-photo-card">
+                <div class="rpt-photo-title">
+                  <span>SITE INSPECTION PHOTO</span>
+                  <span>${uploadedPhoto ? '1 Attached' : 'Optional'}</span>
+                </div>
+                <div id="rptPhotoFrame" class="rpt-photo-frame">
+                  ${photoFrameContent}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rpt-sign-strip">
+          <div class="rpt-sign-box">
+            <div class="rpt-sign-role">Inspected By (Certified Inspector)</div>
+            <div class="rpt-manual-sign-space"><span>Sign:</span><span>Date/Time: __________</span></div>
+            <div class="rpt-sign-name">Name: ${escapeHtml(name1)}</div>
+          </div>
+          <div class="rpt-sign-box">
+            <div class="rpt-sign-role">Contractor Supervisor</div>
+            <div class="rpt-manual-sign-space"><span>Sign:</span><span>Date/Time: __________</span></div>
+            <div class="rpt-sign-name">Name: ${escapeHtml(name2)}</div>
+          </div>
+          <div class="rpt-sign-box">
+            <div class="rpt-sign-role">Engineer / HOD</div>
+            <div class="rpt-manual-sign-space"><span>Sign:</span><span>Date/Time: __________</span></div>
+            <div class="rpt-sign-name">Name: ${escapeHtml(name3)}</div>
+          </div>
+        </div>
+
+        <div class="rpt-footer">
+          <span>Scaffolding Inspection Checklist (12 Sections / 81 Points) &nbsp;|&nbsp; Ref/Tag: ${escapeHtml(tagVal)}</span>
+          <span>Page 1 of 1 (A4 Portrait)</span>
+        </div>
+      `;
+
+      autoFitToSingleA4(pageEl);
     }
 
-    function toggleAppSwitcher(forceState) {
-      const wrap = document.getElementById("wsSwitcherWrap");
-      const backdrop = document.getElementById("switcherBackdrop");
-      const shouldOpen = typeof forceState === "boolean" ? forceState : !wrap.classList.contains("open");
-      wrap.classList.toggle("open", shouldOpen);
-      backdrop.classList.toggle("open", shouldOpen);
-    }
+    function autoFitToSingleA4(pageEl) {
+      const bodyWrap  = document.getElementById('rptBodyWrap');
+      const colsEl    = document.getElementById('rptColumns');
+      const leftCol   = document.getElementById('rptLeftCol');
+      const rightCol  = document.getElementById('rptRightCol');
+      const photoCard = document.getElementById('rptPhotoCard');
+      const photoFrame = document.getElementById('rptPhotoFrame');
+      if (!bodyWrap || !colsEl || !leftCol || !rightCol) return;
 
-    function switchFromMenu(slug) {
-      toggleAppSwitcher(false);
-      if (ACTIVE_APP && ACTIVE_APP.slug === slug) return;
-      launchApp(slug, true);
-    }
+      colsEl.style.transform = '';
 
-    function showCredFloatFromMenu() {
-      toggleAppSwitcher(false);
-      document.getElementById("wsCredFloat").classList.add("show");
-    }
-
-    function reloadWorkspace() {
-      toggleAppSwitcher(false);
-      if (!ACTIVE_APP) return;
-      document.getElementById("stageLoader").style.display = "flex";
-      document.getElementById("appFrame").src = ACTIVE_APP.liveUrl;
-    }
-
-    function launchApp(slug, pushUrl) {
-      const app = APPS_LIST.find(a => a.slug === slug);
-      if (!app || !app.liveUrl) return;
-
-      if (app.viewMode === "NewTab") {
-        window.open(app.liveUrl, "_blank", "noopener");
-        return;
+      // 1. Check if the 48-row Left Column exceeds the available body height
+      const leftTable = leftCol.querySelector('.rpt-table');
+      if (leftTable && leftTable.scrollHeight > bodyWrap.clientHeight - 4) {
+        pageEl.classList.add('compact-mode');
       }
 
-      ACTIVE_APP = app;
-      toggleAppSwitcher(false);
-
-      if (pushUrl) {
-        try { history.pushState({ slug: app.slug }, app.title, "/" + app.slug); } catch (e) {}
-      }
-
-      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim();
-      document.title = brand ? `${app.title} | ${brand}` : app.title;
-      document.body.classList.add("app-open");
-      document.getElementById("portalView").style.display = "none";
-      document.getElementById("workspaceView").classList.add("active");
-
-      renderWorkspaceSwitcher();
-
-      const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
-      const credFloat = document.getElementById("wsCredFloat");
-      const credItems = document.getElementById("wsCredItems");
-      document.getElementById("swCredBtn").style.display = hasCreds ? "inline-block" : "none";
-      document.getElementById("swApkBtn").style.display = app.apkUrl ? "inline-block" : "none";
-
-      if (hasCreds) {
-        credItems.innerHTML = `
-          <strong style="color:var(--ink);">Login:</strong>
-          ${app.demoLoginId ? `
-            <span class="cred-chip">
-              ID: <code>${escapeHtml(app.demoLoginId)}</code>
-              <button type="button" class="copy-mini" data-copy="${escapeHtml(app.demoLoginId)}" onclick="copyText(this.dataset.copy, this)">Copy</button>
-            </span>` : ""}
-          ${app.demoPassword ? `
-            <span class="cred-chip">
-              Pass: <code>${escapeHtml(app.demoPassword)}</code>
-              <button type="button" class="copy-mini" data-copy="${escapeHtml(app.demoPassword)}" onclick="copyText(this.dataset.copy, this)">Copy</button>
-            </span>` : ""}
-        `;
-        credFloat.classList.add("show");
+      // 2. If heavy multi-line remarks still push Left Column past available height, gently scale left column
+      const availH = bodyWrap.clientHeight - 6;
+      const leftH = leftTable ? leftTable.scrollHeight : availH;
+      if (leftH > availH && availH > 120) {
+        const scale = Math.max(0.78, availH / leftH);
+        leftCol.style.transformOrigin = 'top left';
+        leftCol.style.transform = `scaleY(${scale})`;
       } else {
-        credFloat.classList.remove("show");
+        leftCol.style.transform = '';
       }
 
-      document.getElementById("stageLoaderText").textContent = "Opening " + app.title + "...";
-      document.getElementById("stageLoader").style.display = "flex";
-      document.getElementById("appFrame").src = app.liveUrl;
-      window.scrollTo(0, 0);
-    }
+      // 3. Size the Right-Column Photo Frame explicitly so it aligns flush with the bottom of the Left Column
+      //    and keeps exact native photo aspect ratio in html2canvas
+      const rightTable  = rightCol.querySelector('.rpt-table');
+      const summaryCard = document.getElementById('rptSummaryCard');
+      if (rightTable && summaryCard && photoCard && photoFrame) {
+        const targetColH = Math.min(availH, Math.max(leftH, availH - 4));
+        const usedRightH = rightTable.offsetHeight + summaryCard.offsetHeight + 12; // margins
+        const photoCardH = Math.max(115, targetColH - usedRightH);
+        photoCard.style.flex = 'none';
+        photoCard.style.height = photoCardH + 'px';
 
-    function onFrameLoaded() {
-      const frame = document.getElementById("appFrame");
-      if (frame && frame.src && frame.src !== "about:blank") {
-        document.getElementById("stageLoader").style.display = "none";
-      }
-    }
-
-    function closeWorkspace(pushUrl) {
-      ACTIVE_APP = null;
-      toggleAppSwitcher(false);
-      document.body.classList.remove("app-open");
-      document.getElementById("workspaceView").classList.remove("active");
-      document.getElementById("wsCredFloat").classList.remove("show");
-      document.getElementById("appFrame").src = "about:blank";
-      document.getElementById("portalView").style.display = "block";
-
-      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim();
-      const tag = String(PORTAL_SETTINGS.BRAND_TAGLINE || "").trim();
-      const customTitle = String(PORTAL_SETTINGS.PAGE_TITLE || "").trim();
-      document.title = customTitle || (brand ? (tag ? `${brand} | ${tag}` : brand) : "Applications");
-
-      if (pushUrl) {
-        try { history.pushState({}, "", "/"); } catch (e) {}
+        // Give the inner frame a concrete pixel height so max-height:100% resolves cleanly
+        const titleEl = photoCard.querySelector('.rpt-photo-title');
+        const innerH = Math.max(85, photoCardH - (titleEl ? titleEl.offsetHeight : 16) - 16);
+        photoFrame.style.height = innerH + 'px';
       }
     }
 
-    window.addEventListener("popstate", () => {
-      const slug = getCurrentSlugFromPath();
-      if (slug) launchApp(slug, false);
-      else closeWorkspace(false);
-    });
+    /* ================= CAPTURE HELPER ================= */
+    async function captureSingleA4Canvas(scaleFactor) {
+      renderSingleA4Report();
+      await new Promise(r => setTimeout(r, 180));
 
-    window.addEventListener("keydown", (e) => {
-      if (document.getElementById("lightboxModal").classList.contains("open")) {
-        if (e.key === "ArrowRight") stepLightbox(1);
-        else if (e.key === "ArrowLeft") stepLightbox(-1);
-        else if (e.key === "Escape") closeLightbox();
-        return;
-      }
-      if (e.key === "Escape") {
-        toggleAppSwitcher(false);
-        closeApkModal();
-        closeQuoteModal();
-      }
-    });
-
-    // ================= APK & QUOTE MODALS =================
-    function openApkBySlug(slug) {
-      const app = APPS_LIST.find(a => a.slug === slug);
-      if (!app || !app.apkUrl) return;
-      document.getElementById("apkModalTitle").textContent = app.title + " — Android APK";
-      document.getElementById("apkDownloadBtn").href = resolveApkUrl(app.apkUrl);
-      document.getElementById("apkModal").classList.add("open");
-    }
-    function openApkForActiveApp() {
-      toggleAppSwitcher(false);
-      if (ACTIVE_APP) openApkBySlug(ACTIVE_APP.slug);
-    }
-    function closeApkModal() { document.getElementById("apkModal").classList.remove("open"); }
-
-    function openQuoteBySlug(slug) {
-      const app = APPS_LIST.find(a => a.slug === slug);
-      openQuoteModal(app ? app.title : "Application", "Subscription");
-    }
-    function openQuoteModal(appName, defaultPlan) {
-      document.getElementById("quoteForm").style.display = "block";
-      document.getElementById("modalSuccess").style.display = "none";
-      document.getElementById("qApp").value = appName || "Application";
-      const targetPlan = defaultPlan || "Subscription";
-      document.getElementById("qPlan").value = targetPlan;
-      document.querySelectorAll("#planToggle .plan-chip").forEach(btn => {
-        btn.classList.toggle("selected", btn.dataset.plan === targetPlan);
+      return await html2canvas(document.getElementById('rptSingleA4'), {
+        scale: scaleFactor,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false,
+        imageTimeout: 0,
+        windowWidth: 794
       });
-      document.getElementById("quoteModal").classList.add("open");
-    }
-    function selectPlan(btn) {
-      document.querySelectorAll("#planToggle .plan-chip").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      document.getElementById("qPlan").value = btn.dataset.plan;
-    }
-    function closeQuoteModal() { document.getElementById("quoteModal").classList.remove("open"); }
-
-    async function submitLead(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitLeadBtn");
-      btn.disabled = true; btn.textContent = "Submitting...";
-      const payload = {
-        appName: document.getElementById("qApp").value.trim(),
-        planType: document.getElementById("qPlan").value.trim(),
-        clientName: document.getElementById("qName").value.trim(),
-        phone: document.getElementById("qPhone").value.trim(),
-        companyName: document.getElementById("qCompany").value.trim(),
-        teamSize: document.getElementById("qTeam").value,
-        requirements: document.getElementById("qNotes").value.trim()
-      };
-      let leadId = "";
-      try {
-        const res = await fetch(GAS_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data && data.leadId) leadId = data.leadId;
-      } catch (err) {}
-
-      const waNum = String(PORTAL_SETTINGS.WHATSAPP_NUMBER || "918007389008").replace(/\D/g, "");
-      const waMsg = [
-        `Hello ${PORTAL_SETTINGS.BRAND_NAME || 'Team'},`,
-        `Inquiry for *${payload.appName}* (${payload.planType})`,
-        `Name: ${payload.clientName}`,
-        payload.companyName ? `Company: ${payload.companyName}` : "",
-        `Phone: ${payload.phone}`,
-        leadId ? `Ref: ${leadId}` : ""
-      ].filter(Boolean).join("\n");
-      document.getElementById("waConfirmBtn").href = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
-      document.getElementById("successMsg").textContent = leadId ? `Ref ID ${leadId} saved.` : "Request received.";
-      document.getElementById("quoteForm").style.display = "none";
-      document.getElementById("modalSuccess").style.display = "block";
-      document.getElementById("quoteForm").reset();
-      btn.disabled = false; btn.textContent = "Submit Request";
     }
 
-    // ================= DATA BOOTSTRAP =================
-    function hydratePortal(data, checkRoute) {
-      if (!data || !data.ok) return;
-      APPS_LIST = data.apps || [];
-      PRICING_PLANS = data.pricingPlans || [];
-      applySettings(data.settings || {});
-      renderCategoryFilters();
-      renderApps();
-      renderPricingPlans();
-      if (ACTIVE_APP) renderWorkspaceSwitcher();
-
-      if (checkRoute) {
-        const slug = getCurrentSlugFromPath();
-        if (slug && APPS_LIST.some(a => a.slug === slug)) {
-          launchApp(slug, false);
-        }
-      }
+    function getCleanFileBase() {
+      const tag = (document.getElementById('inpTag').value.trim() || 'Report').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const dt  = (document.getElementById('inpDate').value || new Date().toISOString().slice(0, 10));
+      return `Scaffolding_Inspection_A4_${tag}_${dt}`;
     }
 
-    async function initPortal() {
-      let openedFromCache = false;
-      const forceRefresh = new URLSearchParams(window.location.search).get("refresh") === "1";
-
-      if (!forceRefresh) {
-        try {
-          const cachedRaw = localStorage.getItem(LOCAL_CACHE_KEY);
-          if (cachedRaw) {
-            hydratePortal(JSON.parse(cachedRaw), true);
-            openedFromCache = Boolean(ACTIVE_APP);
-          }
-        } catch (e) {}
-      }
+    /* ================= EXPORT 1: STRICT 1-PAGE A4 PORTRAIT PDF ================= */
+    async function exportSinglePagePDF() {
+      const btn = document.getElementById('btnPdf');
+      const prevText = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = 'Generating 1-Page A4 PDF...';
 
       try {
-        const apiUrl = forceRefresh ? `${GAS_API_URL}?refresh=1` : GAS_API_URL;
-        const res = await fetch(apiUrl);
-        const fresh = await res.json();
-        if (fresh && fresh.ok) {
-          localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(fresh));
-          hydratePortal(fresh, !openedFromCache);
-        }
+        const canvas = await captureSingleA4Canvas(3.0);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.97), 'JPEG', 0, 0, 210, 297);
+        pdf.save(`${getCleanFileBase()}.pdf`);
       } catch (err) {
-        if (!APPS_LIST.length) {
-          document.getElementById("appGrid").innerHTML = `<div class="empty-msg">Unable to connect to Google Sheet right now. Please refresh.</div>`;
-        }
+        console.error('PDF Export Error:', err);
+        alert('Could not generate PDF. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = prevText;
       }
     }
 
-    const appFrameEl = document.getElementById("appFrame");
-    if (appFrameEl) appFrameEl.addEventListener("load", onFrameLoaded);
-    initPortal();
+    /* ================= EXPORT 2: SINGLE-FILE FULL-RES A4 PORTRAIT JPEG ================= */
+    async function exportSinglePageJPEG() {
+      const btn = document.getElementById('btnJpeg');
+      const prevText = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = 'Generating Full-Res JPEG...';
+
+      try {
+        // 794×3.5 x 1123×3.5 = 2779 × 3930 px (~335 DPI sharp text & crisp photo)
+        const canvas = await captureSingleA4Canvas(3.5);
+
+        await new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => {
+            if (!blob) return reject(new Error('Blob creation failed'));
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${getCleanFileBase()}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => {
+              URL.revokeObjectURL(url);
+              resolve();
+            }, 600);
+          }, 'image/jpeg', 0.98);
+        });
+      } catch (err) {
+        console.error('JPEG Export Error:', err);
+        alert('Could not generate JPEG. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = prevText;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
   </script>
 </body>
 </html>
