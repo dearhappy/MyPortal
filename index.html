@@ -41,7 +41,10 @@
     }
 
     /* Full-screen app mode hides freeze header completely */
-    body.app-open { overflow: hidden; }
+    body.app-open {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
     body.app-open .navbar,
     body.app-open .announce-bar { display: none !important; }
 
@@ -338,7 +341,6 @@
         box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.24s ease;
     }
-    /* Animated Corporate Accent Bar on Top Edge */
     .app-card::before {
       content: "";
       position: absolute;
@@ -591,7 +593,7 @@
     }
 
     /* =====================================================================
-       FULL-SCREEN APP VIEW: TRANSPARENT LOGO + UNOBTRUSIVE APP SWITCHER
+       FULL-SCREEN APP VIEW: TRANSPARENT LOGO + ZERO-BLOCK APP SWITCHER
        ===================================================================== */
     .workspace {
       display: none;
@@ -602,6 +604,7 @@
       height: 100dvh;
       z-index: 90;
       background: #fff;
+      overflow: hidden;
     }
     .workspace.active { display: block; }
 
@@ -640,7 +643,7 @@
       letter-spacing: -0.3px;
     }
 
-    /* Unobtrusive Floating App Switcher Dock (Bottom-Right) */
+    /* Backdrop only appears when switcher is explicitly opened */
     .switcher-backdrop {
       display: none;
       position: fixed;
@@ -651,17 +654,16 @@
     }
     .switcher-backdrop.open { display: block; }
 
+    /* Zero-blocking container: touches pass straight through to the app */
     .ws-switcher-wrap {
       position: fixed;
       bottom: 16px;
       right: 16px;
       z-index: 112;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
+      pointer-events: none;
     }
     .ws-switcher-fab {
+      pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -691,8 +693,11 @@
     }
     .ws-switcher-fab svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-    /* Popover App Switcher Card */
+    /* Popover sits outside layout flow so it NEVER blocks center scrolling when closed */
     .ws-switcher-menu {
+      position: absolute;
+      bottom: 52px;
+      right: 0;
       width: 285px;
       max-width: calc(100vw - 32px);
       background: rgba(255, 255, 255, 0.97);
@@ -702,13 +707,15 @@
       border-radius: 15px;
       box-shadow: 0 22px 48px rgba(11, 18, 32, 0.22);
       overflow: hidden;
+      visibility: hidden;
       opacity: 0;
       transform: translateY(10px) scale(0.96);
       transform-origin: bottom right;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
     }
     .ws-switcher-wrap.open .ws-switcher-menu {
+      visibility: visible;
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
@@ -813,7 +820,7 @@
     }
     .sw-util-btn:hover { background: var(--surface-soft); color: var(--ink); border-color: var(--border-strong); }
 
-    /* FLOATING LOGIN CREDENTIALS PILL (BOTTOM-LEFT SO IT NEVER OVERLAPS SWITCHER) */
+    /* FLOATING LOGIN CREDENTIALS PILL */
     .ws-cred-float {
       display: none;
       position: fixed;
@@ -846,7 +853,14 @@
       line-height: 1;
     }
 
-    .iframe-stage { position: relative; width: 100%; height: 100%; background: #fff; }
+    .iframe-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      overflow: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
     .stage-loader {
       position: absolute;
       inset: 0;
@@ -869,7 +883,13 @@
       animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .app-iframe { width: 100%; height: 100%; border: none; display: block; }
+    .app-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      touch-action: auto;
+    }
 
     /* MODALS */
     .modal-backdrop {
@@ -1071,7 +1091,7 @@
     </footer>
   </div>
 
-  <!-- FULL-SCREEN APP VIEW: TRANSPARENT LOGO + UNOBTRUSIVE APP SWITCHER -->
+  <!-- FULL-SCREEN APP VIEW: TRANSPARENT LOGO + ZERO-BLOCK APP SWITCHER -->
   <section class="workspace" id="workspaceView">
     <!-- Top-Left Transparent Brand Logo (Returns Home) -->
     <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to All Apps">
@@ -1081,7 +1101,7 @@
     <!-- Backdrop for closing switcher cleanly over iframe -->
     <div class="switcher-backdrop" id="switcherBackdrop" onclick="toggleAppSwitcher(false)"></div>
 
-    <!-- Bottom-Right Unobtrusive Floating App Switcher -->
+    <!-- Bottom-Right Zero-Block Floating App Switcher -->
     <div class="ws-switcher-wrap" id="wsSwitcherWrap">
       <div class="ws-switcher-menu" id="wsSwitcherMenu">
         <div class="sw-head">
@@ -1221,7 +1241,6 @@
   </div>
 
   <script>
-    // Connected Google Apps Script Web App URL
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
 
     const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V4";
