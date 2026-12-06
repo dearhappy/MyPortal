@@ -40,7 +40,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Full-screen app mode hides freeze header completely */
     body.app-open {
       overflow: hidden;
       overscroll-behavior: none;
@@ -129,7 +128,6 @@
       line-height: 1.15;
     }
     .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-
     .nav-right { display: flex; align-items: center; gap: 10px; }
 
     .btn {
@@ -175,7 +173,7 @@
     .btn-wa:hover { filter: brightness(0.93); }
     .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
 
-    /* CORPORATE ARCHITECTURAL HERO BAND */
+    /* CORPORATE HERO BAND (AUTO-HIDES IF ALL FIELDS ARE BLANK IN SHEET) */
     .hero-band {
       position: relative;
       background-color: #ffffff;
@@ -188,7 +186,7 @@
     .hero-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 40px 24px 36px;
+      padding: 36px 24px 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -201,7 +199,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .trust-pill {
       display: inline-flex;
@@ -241,7 +239,7 @@
       letter-spacing: -0.8px;
       line-height: 1.14;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .hero-copy p {
       font-size: 15px;
@@ -316,7 +314,7 @@
       height: 15px;
     }
 
-    /* CORPORATE APP CARDS WITH REFINED HOVER EFFECTS */
+    /* CORPORATE APP CARDS + MULTI-SCREENSHOT CAROUSEL */
     .app-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -352,7 +350,7 @@
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 4;
+      z-index: 6;
     }
     .app-card:hover {
       transform: translateY(-5px);
@@ -363,20 +361,142 @@
 
     .card-media {
       position: relative;
-      height: 178px;
-      background: linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
+      height: 205px;
+      background: #0f172a;
       border-bottom: 1px solid var(--border);
       overflow: hidden;
-      cursor: pointer;
     }
-    .card-media img {
+
+    /* Swipeable Horizontal Screenshot Track */
+    .card-slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    .card-slider-track::-webkit-scrollbar { display: none; }
+
+    .card-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      background: #0f172a;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .card-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .app-card:hover .card-media img { transform: scale(1.05); }
+    .card-slide:hover img { transform: scale(1.03); }
+
+    /* Slider Arrows, Counter & Dots */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.16s, background 0.16s, transform 0.16s;
+    }
+    .slider-arrow:hover {
+      opacity: 1;
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .slider-arrow.prev { left: 10px; }
+    .slider-arrow.next { right: 10px; }
+
+    .slider-counter {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      z-index: 4;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    .slider-zoom-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 4;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .slider-zoom-btn:hover { background: rgba(15, 23, 42, 0.92); }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .slider-dot.active {
+      width: 16px;
+      background: #ffffff;
+    }
 
     .card-placeholder {
       width: 100%;
@@ -386,12 +506,11 @@
       flex-direction: column;
       justify-content: space-between;
       color: #fff;
+      cursor: pointer;
       background:
         radial-gradient(circle at 92% 8%, rgba(59, 130, 246, 0.34), transparent 52%),
         linear-gradient(135deg, var(--brand) 0%, #1e293b 60%, #0f172a 100%);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .app-card:hover .card-placeholder { transform: scale(1.02); }
     .ph-top { display: flex; align-items: center; justify-content: space-between; }
     .ph-dots { display: flex; gap: 5px; }
     .ph-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); display: block; }
@@ -404,22 +523,24 @@
       border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
-    .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -0.2px; }
+    .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; }
     .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
 
     .card-badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 11px;
+      right: 11px;
+      z-index: 4;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       color: var(--ink);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3.5px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      pointer-events: none;
     }
 
     .card-body {
@@ -461,7 +582,6 @@
       padding: 3px 9px;
       border-radius: 7px;
       cursor: pointer;
-      transition: background 0.15s;
     }
     .apk-pill:hover { background: #dcfce7; }
 
@@ -521,9 +641,7 @@
       border-radius: 4px;
       cursor: pointer;
     }
-    .copy-mini:hover { background: #dbeafe; }
 
-    /* FUTURE PRICING STRIP (HIDDEN BY DEFAULT) */
     .price-strip {
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -543,11 +661,108 @@
       padding-top: 4px;
     }
     .card-actions .btn { flex: 1; padding: 10.5px 14px; font-size: 13.5px; }
-    .arrow-icon {
-      display: inline-block;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .arrow-icon { display: inline-block; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     .app-card:hover .arrow-icon { transform: translateX(4px); }
+
+    /* SCREENSHOT FULL-VIEW LIGHTBOX GALLERY */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(8, 13, 24, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      color: #fff;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lb-top {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lb-meta h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; }
+    .lb-meta span { font-size: 12px; color: #94a3b8; }
+    .lb-actions { display: flex; align-items: center; gap: 10px; }
+    .lb-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      min-height: 0;
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: rgba(255, 255, 255, 0.2); }
+    .lb-nav.prev { left: 10px; }
+    .lb-nav.next { right: 10px; }
+
+    .lb-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 4px;
+    }
+    .lb-thumb {
+      width: 58px;
+      height: 40px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #1e293b;
+      padding: 0;
+    }
+    .lb-thumb.active { border-color: #60a5fa; opacity: 1; }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* FUTURE PRICING SECTION */
     .models-bg {
@@ -592,9 +807,7 @@
       color: var(--muted);
     }
 
-    /* =====================================================================
-       FULL-SCREEN APP VIEW: TRANSPARENT LOGO + ZERO-BLOCK APP SWITCHER
-       ===================================================================== */
+    /* FULL-SCREEN APP WORKSPACE (TRANSPARENT LOGO + ZERO-BLOCK SWITCHER) */
     .workspace {
       display: none;
       position: fixed;
@@ -608,7 +821,6 @@
     }
     .workspace.active { display: block; }
 
-    /* Transparent Brand Logo (Top-Left, Zero Background) */
     .ws-floating-logo {
       position: fixed;
       top: 10px;
@@ -623,7 +835,7 @@
       align-items: center;
       justify-content: center;
       outline: none;
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.18s ease;
     }
     .ws-floating-logo:hover { transform: scale(1.05); }
     .ws-floating-logo img {
@@ -640,10 +852,8 @@
       font-size: 16px;
       color: var(--brand);
       background: transparent;
-      letter-spacing: -0.3px;
     }
 
-    /* Backdrop only appears when switcher is explicitly opened */
     .switcher-backdrop {
       display: none;
       position: fixed;
@@ -654,7 +864,6 @@
     }
     .switcher-backdrop.open { display: block; }
 
-    /* Zero-blocking container: touches pass straight through to the app */
     .ws-switcher-wrap {
       position: fixed;
       bottom: 16px;
@@ -693,7 +902,6 @@
     }
     .ws-switcher-fab svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-    /* Popover sits outside layout flow so it NEVER blocks center scrolling when closed */
     .ws-switcher-menu {
       position: absolute;
       bottom: 52px;
@@ -737,24 +945,8 @@
       letter-spacing: 0.6px;
       color: var(--muted);
     }
-    .sw-home-link {
-      border: none;
-      background: none;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sw-home-link:hover { text-decoration: underline; }
-
-    .sw-list {
-      max-height: 270px;
-      overflow-y: auto;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .sw-home-link { border: none; background: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sw-list { max-height: 270px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
     .sw-item {
       width: 100%;
       border: 1px solid transparent;
@@ -767,44 +959,14 @@
       gap: 10px;
       text-align: left;
       cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
     }
     .sw-item:hover { background: var(--surface-soft); }
-    .sw-item.active {
-      background: var(--accent-soft);
-      border-color: #bfdbfe;
-    }
+    .sw-item.active { background: var(--accent-soft); border-color: #bfdbfe; }
     .sw-item-info { min-width: 0; }
-    .sw-item-name {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sw-item-cat {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .sw-active-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      flex-shrink: 0;
-    }
-
-    .sw-foot {
-      padding: 8px 10px;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .sw-item-name { display: block; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sw-item-cat { display: block; font-size: 11px; color: var(--muted); }
+    .sw-active-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .sw-foot { padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg); display: flex; flex-wrap: wrap; gap: 6px; }
     .sw-util-btn {
       flex: 1;
       padding: 7px 8px;
@@ -815,12 +977,9 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.14s ease;
     }
-    .sw-util-btn:hover { background: var(--surface-soft); color: var(--ink); border-color: var(--border-strong); }
+    .sw-util-btn:hover { background: var(--surface-soft); color: var(--ink); }
 
-    /* FLOATING LOGIN CREDENTIALS PILL */
     .ws-cred-float {
       display: none;
       position: fixed;
@@ -850,7 +1009,6 @@
       border-radius: 6px;
       font-size: 14px;
       cursor: pointer;
-      line-height: 1;
     }
 
     .iframe-stage {
@@ -883,13 +1041,7 @@
       animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .app-iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-      touch-action: auto;
-    }
+    .app-iframe { width: 100%; height: 100%; border: none; display: block; touch-action: auto; }
 
     /* MODALS */
     .modal-backdrop {
@@ -925,57 +1077,22 @@
     }
     .modal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17.5px; font-weight: 800; }
     .modal-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-    .modal-close {
-      border: none;
-      background: var(--surface-soft);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-    }
+    .modal-close { border: none; background: var(--surface-soft); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
     .modal-body { padding: 20px 22px 24px; }
-
     .plan-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .plan-chip {
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-2);
-      cursor: pointer;
-    }
+    .plan-chip { padding: 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 12px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
     .plan-chip.selected { background: var(--brand); border-color: var(--brand); color: #fff; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { margin-bottom: 10px; }
     .field.full { grid-column: 1 / -1; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
-    }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-strong); font-family: inherit; font-size: 13.5px; outline: none; }
     .modal-success { text-align: center; padding: 14px 6px; display: none; }
-
-    .apk-steps {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 14px 0 18px;
-      font-size: 13px;
-      color: var(--ink-2);
-    }
+    .apk-steps { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 14px 0 18px; font-size: 13px; color: var(--ink-2); }
     .apk-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
     .skeleton-card {
-      height: 330px;
+      height: 340px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: linear-gradient(90deg, #f8fafc 25%, #edf2f7 50%, #f8fafc 75%);
@@ -995,13 +1112,14 @@
 
     @media (max-width: 640px) {
       .nav-inner { padding: 0 14px; }
-      .hero-inner { padding: 28px 16px 24px; }
+      .hero-inner { padding: 26px 16px 22px; }
       .container { padding: 20px 16px 44px; }
       .app-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .ws-switcher-fab .fab-label { display: none; }
       .ws-switcher-fab { width: 42px; padding: 0; justify-content: center; }
       .ws-cred-float { max-width: calc(100vw - 82px); }
+      .lb-nav { width: 36px; height: 36px; font-size: 18px; }
     }
   </style>
 </head>
@@ -1010,14 +1128,14 @@
   <!-- OPTIONAL ANNOUNCEMENT BAR -->
   <div class="announce-bar" id="announceBar"></div>
 
-  <!-- EXECUTIVE NAVBAR (HOMEPAGE ONLY) -->
-  <header class="navbar">
+  <!-- EXECUTIVE NAVBAR (CONTROLLED FROM SHEET) -->
+  <header class="navbar" id="mainNavbar">
     <div class="nav-inner">
       <div class="brand" onclick="closeWorkspace(true)">
         <div class="brand-mark" id="brandMark">FI</div>
-        <div class="brand-text">
+        <div class="brand-text" id="brandTextWrap">
           <span class="brand-title" id="brandName">Field Incharge</span>
-          <span class="brand-sub" id="brandTagline">Industrial Site Applications</span>
+          <span class="brand-sub" id="brandTagline"></span>
         </div>
       </div>
 
@@ -1030,32 +1148,31 @@
 
   <!-- MAIN PORTAL HUB VIEW -->
   <div id="portalView">
-    <section class="hero-band">
+    <!-- HERO HEADER (COMPLETELY REMOVABLE / EDITABLE FROM SHEET) -->
+    <section class="hero-band" id="heroBand" style="display:none;">
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="hero-badges">
-            <div class="trust-pill" id="trustPill">
+          <div class="hero-badges" id="heroBadges">
+            <div class="trust-pill" id="trustPill" style="display:none;">
               <span class="trust-dot"></span>
-              <span id="trustBadge">Udyam MSME &amp; GeM Registered</span>
+              <span id="trustBadge"></span>
             </div>
             <div class="count-pill" id="appCountPill" style="display:none;">
-              <span id="appCountText">0 Applications</span>
+              <span id="appCountText"></span>
             </div>
           </div>
-          <h1 id="heroHeading">Industrial Site Applications</h1>
-          <p id="heroSubtitle">
-            Fast, mobile-ready web tools for scaffolding operations, safety inspections, training, and daily site reporting. Select any app below to start.
-          </p>
+          <h1 id="heroHeading" style="display:none;"></h1>
+          <p id="heroSubtitle" style="display:none;"></p>
         </div>
       </div>
     </section>
 
     <main class="container">
-      <div class="controls">
+      <div class="controls" id="controlsBar">
         <div class="filter-pills" id="categoryFilters">
           <button class="pill active" onclick="setCategory('All', this)">All Apps</button>
         </div>
-        <div class="search-wrap">
+        <div class="search-wrap" id="searchWrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
@@ -1070,38 +1187,37 @@
       </section>
     </main>
 
-    <!-- FUTURE PRICING SECTION (HIDDEN WHEN SHOW_PRICING = No) -->
+    <!-- FUTURE PRICING SECTION -->
     <section class="models-bg pricing-only" id="pricingSection">
       <div class="container" style="padding-top:46px;padding-bottom:52px;">
-        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;">Deployment Options</h2>
-        <p style="font-size:14px;color:var(--muted);margin-top:4px;">Available on flexible subscription or complete company buyout.</p>
+        <h2 id="pricingHeading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;">Deployment Options</h2>
+        <p id="pricingSubtitle" style="font-size:14px;color:var(--muted);margin-top:4px;">Available on flexible subscription or complete company buyout.</p>
         <div class="models-grid" id="pricingGrid"></div>
       </div>
     </section>
 
-    <footer class="footer">
-      <div>
-        <strong id="footerBrand" style="color:var(--ink);">Field Incharge</strong> &copy; <span id="yearNow"></span> ·
-        <span id="footerText">Industrial Scaffolding &amp; Site Operations Tools</span>
+    <footer class="footer" id="mainFooter">
+      <div id="footerLeft">
+        <strong id="footerBrand" style="color:var(--ink);">Field Incharge</strong>
+        <span id="footerYearWrap">&copy; <span id="yearNow"></span></span>
+        <span id="footerDot"> · </span>
+        <span id="footerText"></span>
       </div>
-      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-        <a id="footerWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none;">WhatsApp: <span id="displayPhone">+91 80073 89008</span></a>
-        <a id="footerEmail" href="mailto:contact@fieldincharge.in" style="color:var(--ink-2);text-decoration:none;">contact@fieldincharge.in</a>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;" id="footerRight">
+        <a id="footerWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none;">WhatsApp: <span id="displayPhone"></span></a>
+        <a id="footerEmail" href="#" style="color:var(--ink-2);text-decoration:none;"></a>
       </div>
     </footer>
   </div>
 
-  <!-- FULL-SCREEN APP VIEW: TRANSPARENT LOGO + ZERO-BLOCK APP SWITCHER -->
+  <!-- FULL-SCREEN APP VIEW -->
   <section class="workspace" id="workspaceView">
-    <!-- Top-Left Transparent Brand Logo (Returns Home) -->
     <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to All Apps">
       <span class="logo-fallback">FI</span>
     </button>
 
-    <!-- Backdrop for closing switcher cleanly over iframe -->
     <div class="switcher-backdrop" id="switcherBackdrop" onclick="toggleAppSwitcher(false)"></div>
 
-    <!-- Bottom-Right Zero-Block Floating App Switcher -->
     <div class="ws-switcher-wrap" id="wsSwitcherWrap">
       <div class="ws-switcher-menu" id="wsSwitcherMenu">
         <div class="sw-head">
@@ -1132,7 +1248,6 @@
       </button>
     </div>
 
-    <!-- Floating Bottom-Left Login Pill (Shown only if app has credentials) -->
     <div class="ws-cred-float" id="wsCredFloat">
       <div class="ws-cred-items" id="wsCredItems"></div>
       <button type="button" class="ws-cred-close" onclick="document.getElementById('wsCredFloat').classList.remove('show')" title="Hide">&times;</button>
@@ -1151,6 +1266,28 @@
       </iframe>
     </div>
   </section>
+
+  <!-- FULL-SCREEN SCREENSHOT LIGHTBOX GALLERY -->
+  <div class="lightbox-backdrop" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-top">
+      <div class="lb-meta">
+        <h4 id="lbTitle">App Preview</h4>
+        <span id="lbCounter">1 / 1</span>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="btn btn-accent btn-sm" id="lbLaunchBtn" onclick="launchFromLightbox()">Launch App &rarr;</button>
+        <button type="button" class="lb-close" onclick="closeLightbox()" title="Close">&times;</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-nav prev" id="lbPrevBtn" onclick="stepLightbox(-1)">&#8249;</button>
+      <img class="lb-img" id="lbImg" src="" alt="Screenshot Preview" />
+      <button type="button" class="lb-nav next" id="lbNextBtn" onclick="stepLightbox(1)">&#8250;</button>
+    </div>
+
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </div>
 
   <!-- APK DOWNLOAD MODAL -->
   <div class="modal-backdrop" id="apkModal" onclick="if(event.target===this) closeApkModal()">
@@ -1243,38 +1380,61 @@
   <script>
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
 
-    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V4";
-    let PORTAL_SETTINGS = {
-      SHOW_PRICING: "No",
-      BRAND_NAME: "Field Incharge",
-      BRAND_TAGLINE: "Industrial Site Applications",
-      WHATSAPP_NUMBER: "918007389008",
-      DISPLAY_PHONE: "+91 80073 89008",
-      CONTACT_EMAIL: "contact@fieldincharge.in"
-    };
+    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V5";
+    let PORTAL_SETTINGS = {};
     let APPS_LIST = [];
     let PRICING_PLANS = [];
     let ACTIVE_CATEGORY = "All";
     let ACTIVE_APP = null;
 
+    // Lightbox state
+    let LB_SLUG = "";
+    let LB_PHOTOS = [];
+    let LB_INDEX = 0;
+    let LB_TOUCH_X = 0;
+
     document.getElementById("yearNow").textContent = new Date().getFullYear();
 
+    function hasKey(obj, key) {
+      return Boolean(obj && Object.prototype.hasOwnProperty.call(obj, key));
+    }
+
+    function isFlagOn(key, defaultVal) {
+      if (!hasKey(PORTAL_SETTINGS, key)) return defaultVal;
+      const v = String(PORTAL_SETTINGS[key] || "").trim().toLowerCase();
+      if (!v) return false;
+      return v === "yes" || v === "true" || v === "on" || v === "1";
+    }
+
     function isPricingEnabled() {
-      const val = String(PORTAL_SETTINGS.SHOW_PRICING || "no").trim().toLowerCase();
-      return val === "yes" || val === "true" || val === "on";
+      return isFlagOn("SHOW_PRICING", false);
     }
 
     function resolvePhotoUrl(url) {
       if (!url) return "";
-      const t = url.trim();
+      const t = String(url).trim();
+      if (!t) return "";
       const m = t.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}=w1000`;
+      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}=w1200`;
       return t;
+    }
+
+    function parsePhotoList(app) {
+      if (!app) return [];
+      if (Array.isArray(app.photos) && app.photos.length) {
+        return app.photos.map(resolvePhotoUrl).filter(Boolean);
+      }
+      const raw = String(app.photoUrl || "").trim();
+      if (!raw) return [];
+      return raw
+        .split(/\s*\|\s*|\r?\n+|,\s*(?=https?:\/\/)/)
+        .map(resolvePhotoUrl)
+        .filter(Boolean);
     }
 
     function resolveApkUrl(url) {
       if (!url) return "";
-      const t = url.trim();
+      const t = String(url).trim();
       const m = t.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || t.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (m && m[1]) return `https://drive.google.com/uc?export=download&id=${m[1]}`;
       return t;
@@ -1320,77 +1480,178 @@
       return clean.split("/")[0];
     }
 
+    function updateHeroVisibility() {
+      const showHeroFlag = isFlagOn("SHOW_HERO_SECTION", true);
+      const heading = String(PORTAL_SETTINGS.HERO_HEADING || "").trim();
+      const subtitle = String(PORTAL_SETTINGS.HERO_SUBTITLE || "").trim();
+      const trust = hasKey(PORTAL_SETTINGS, "TRUST_BADGE")
+        ? String(PORTAL_SETTINGS.TRUST_BADGE || "").trim()
+        : String(PORTAL_SETTINGS.MSME_BADGE || "").trim();
+      const showCount = isFlagOn("SHOW_APP_COUNT", true) && APPS_LIST.length > 0;
+
+      const hEl = document.getElementById("heroHeading");
+      const sEl = document.getElementById("heroSubtitle");
+      const tPill = document.getElementById("trustPill");
+      const cPill = document.getElementById("appCountPill");
+      const badgesWrap = document.getElementById("heroBadges");
+      const heroBand = document.getElementById("heroBand");
+
+      if (heading) { hEl.textContent = heading; hEl.style.display = "block"; }
+      else { hEl.textContent = ""; hEl.style.display = "none"; }
+
+      if (subtitle) { sEl.textContent = subtitle; sEl.style.display = "block"; }
+      else { sEl.textContent = ""; sEl.style.display = "none"; }
+
+      if (trust) { document.getElementById("trustBadge").textContent = trust; tPill.style.display = "inline-flex"; }
+      else { tPill.style.display = "none"; }
+
+      if (showCount) {
+        document.getElementById("appCountText").textContent = `${APPS_LIST.length} Active ${APPS_LIST.length === 1 ? 'App' : 'Apps'}`;
+        cPill.style.display = "inline-flex";
+      } else {
+        cPill.style.display = "none";
+      }
+
+      const hasBadges = Boolean(trust || showCount);
+      badgesWrap.style.display = hasBadges ? "flex" : "none";
+
+      const hasAnyHeroContent = Boolean(heading || subtitle || hasBadges);
+      heroBand.style.display = (showHeroFlag && hasAnyHeroContent) ? "block" : "none";
+    }
+
     function applySettings(s) {
       if (!s) return;
-      PORTAL_SETTINGS = { ...PORTAL_SETTINGS, ...s };
+      PORTAL_SETTINGS = { ...s };
       const root = document.documentElement;
 
       document.body.classList.toggle("pricing-enabled", isPricingEnabled());
 
+      // Theme Colors & Logo Height
       if (s.PRIMARY_COLOR) root.style.setProperty("--brand", s.PRIMARY_COLOR);
       if (s.ACCENT_COLOR) root.style.setProperty("--accent", s.ACCENT_COLOR);
+      if (s.BG_COLOR) root.style.setProperty("--bg", s.BG_COLOR);
       if (s.LOGO_HEIGHT_PX && !isNaN(Number(s.LOGO_HEIGHT_PX))) {
-        root.style.setProperty("--logo-h", Math.min(52, Math.max(28, Number(s.LOGO_HEIGHT_PX))) + "px");
+        root.style.setProperty("--logo-h", Math.min(56, Math.max(24, Number(s.LOGO_HEIGHT_PX))) + "px");
       }
 
-      if (s.BRAND_NAME) {
-        document.getElementById("brandName").textContent = s.BRAND_NAME;
-        document.getElementById("footerBrand").textContent = s.BRAND_NAME;
-      }
-      if (s.BRAND_TAGLINE) document.getElementById("brandTagline").textContent = s.BRAND_TAGLINE;
-      if (s.HERO_HEADING) document.getElementById("heroHeading").textContent = s.HERO_HEADING;
-      if (s.HERO_SUBTITLE) document.getElementById("heroSubtitle").textContent = s.HERO_SUBTITLE;
-      if (s.FOOTER_TEXT) document.getElementById("footerText").textContent = s.FOOTER_TEXT;
-      if (s.DISPLAY_PHONE) document.getElementById("displayPhone").textContent = s.DISPLAY_PHONE;
-
-      const trustText = s.TRUST_BADGE !== undefined ? s.TRUST_BADGE : (s.MSME_BADGE || "");
-      const trustPill = document.getElementById("trustPill");
-      if (trustText) {
-        document.getElementById("trustBadge").textContent = trustText;
-        trustPill.style.display = "inline-flex";
-      } else {
-        trustPill.style.display = "none";
+      // Browser Tab Title
+      const brandName = String(s.BRAND_NAME || "").trim();
+      const brandTag = String(s.BRAND_TAGLINE || "").trim();
+      if (!ACTIVE_APP) {
+        const customTitle = String(s.PAGE_TITLE || "").trim();
+        document.title = customTitle || (brandName ? (brandTag ? `${brandName} | ${brandTag}` : brandName) : "Applications");
       }
 
+      // Announcement Bar (Blank = Hidden)
       const bar = document.getElementById("announceBar");
-      if (s.ANNOUNCEMENT_BAR) {
-        bar.textContent = s.ANNOUNCEMENT_BAR;
-        bar.style.display = "block";
-      } else {
-        bar.style.display = "none";
-      }
+      const annText = String(s.ANNOUNCEMENT_BAR || "").trim();
+      bar.textContent = annText;
+      bar.style.display = annText ? "block" : "none";
 
-      if (s.WHATSAPP_NUMBER) {
-        const waUrl = "https://wa.me/" + s.WHATSAPP_NUMBER.replace(/\D/g, "");
-        document.getElementById("footerWaLink").href = waUrl;
-        document.getElementById("navSupportLink").href = waUrl;
-      }
-      if (s.CONTACT_EMAIL) {
-        const el = document.getElementById("footerEmail");
-        el.textContent = s.CONTACT_EMAIL;
-        el.href = "mailto:" + s.CONTACT_EMAIL;
-      }
+      // Navbar (SHOW_NAVBAR = No hides entire navbar)
+      const navbar = document.getElementById("mainNavbar");
+      navbar.style.display = isFlagOn("SHOW_NAVBAR", true) ? "block" : "none";
 
+      const nameEl = document.getElementById("brandName");
+      const tagEl = document.getElementById("brandTagline");
+      nameEl.textContent = brandName;
+      nameEl.style.display = brandName ? "block" : "none";
+      tagEl.textContent = brandTag;
+      tagEl.style.display = brandTag ? "block" : "none";
+      document.getElementById("brandTextWrap").style.display = (brandName || brandTag) ? "flex" : "none";
+
+      // Logo & Floating Logo
       const mark = document.getElementById("brandMark");
       const floatLogo = document.getElementById("wsFloatingLogo");
-      if (s.LOGO_URL) {
-        const logoSrc = resolvePhotoUrl(s.LOGO_URL);
+      const logoUrl = String(s.LOGO_URL || "").trim();
+      if (logoUrl) {
+        const logoSrc = resolvePhotoUrl(logoUrl);
+        mark.style.display = "flex";
         mark.classList.add("has-logo");
-        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Logo" />`;
-        if (floatLogo) {
-          floatLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Back to All Apps" />`;
-        }
-      } else {
+        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(brandName || 'Logo')}" />`;
+        floatLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Back to All Apps" />`;
+      } else if (brandName) {
+        const initials = brandName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        mark.style.display = "flex";
         mark.classList.remove("has-logo");
-        const initials = (s.BRAND_NAME || "FI").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-        mark.textContent = initials || "FI";
-        if (floatLogo) {
-          floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials || "FI")}</span>`;
-        }
+        mark.textContent = initials;
+        floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials)}</span>`;
+      } else {
+        mark.style.display = "none";
+        floatLogo.innerHTML = `<span class="logo-fallback">Home</span>`;
       }
+      floatLogo.style.display = isFlagOn("SHOW_FLOATING_LOGO", true) ? "inline-flex" : "none";
+      document.getElementById("wsSwitcherWrap").style.display = isFlagOn("SHOW_APP_SWITCHER", true) ? "block" : "none";
 
       const favUrl = resolvePhotoUrl(s.FAVICON_URL || s.LOGO_URL || "");
       if (favUrl) document.getElementById("dynamicFavicon").href = favUrl;
+
+      // Support Button (Blank SUPPORT_BTN_TEXT or blank WHATSAPP_NUMBER hides it)
+      const waDigits = String(s.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+      const supportBtn = document.getElementById("navSupportLink");
+      const supportText = hasKey(s, "SUPPORT_BTN_TEXT") ? String(s.SUPPORT_BTN_TEXT || "").trim() : "Support";
+      if (waDigits && supportText) {
+        supportBtn.href = "https://wa.me/" + waDigits;
+        supportBtn.textContent = supportText;
+        supportBtn.style.display = "inline-flex";
+      } else {
+        supportBtn.style.display = "none";
+      }
+
+      // Filters & Search Bar Controls
+      const showFilters = isFlagOn("SHOW_FILTERS", true);
+      const showSearch = isFlagOn("SHOW_SEARCH", true);
+      document.getElementById("categoryFilters").style.display = showFilters ? "flex" : "none";
+      document.getElementById("searchWrap").style.display = showSearch ? "block" : "none";
+      document.getElementById("controlsBar").style.display = (showFilters || showSearch) ? "flex" : "none";
+      if (s.SEARCH_PLACEHOLDER) {
+        document.getElementById("searchInput").placeholder = s.SEARCH_PLACEHOLDER;
+      }
+
+      // Pricing Headings
+      if (s.PRICING_HEADING) document.getElementById("pricingHeading").textContent = s.PRICING_HEADING;
+      if (s.PRICING_SUBTITLE) document.getElementById("pricingSubtitle").textContent = s.PRICING_SUBTITLE;
+
+      // Footer (SHOW_FOOTER = No hides entire footer; blank individual items auto-hide)
+      const footerEl = document.getElementById("mainFooter");
+      const footerBrandEl = document.getElementById("footerBrand");
+      const footerYearEl = document.getElementById("footerYearWrap");
+      const footerDotEl = document.getElementById("footerDot");
+      const footerTextEl = document.getElementById("footerText");
+      const footerWaEl = document.getElementById("footerWaLink");
+      const footerEmailEl = document.getElementById("footerEmail");
+
+      const footerText = String(s.FOOTER_TEXT || "").trim();
+      const displayPhone = String(s.DISPLAY_PHONE || "").trim();
+      const contactEmail = String(s.CONTACT_EMAIL || "").trim();
+
+      footerBrandEl.textContent = brandName;
+      footerBrandEl.style.display = brandName ? "inline" : "none";
+      footerYearEl.style.display = brandName ? "inline" : "none";
+      footerTextEl.textContent = footerText;
+      footerTextEl.style.display = footerText ? "inline" : "none";
+      footerDotEl.style.display = (brandName && footerText) ? "inline" : "none";
+
+      if (waDigits && displayPhone) {
+        footerWaEl.href = "https://wa.me/" + waDigits;
+        document.getElementById("displayPhone").textContent = displayPhone;
+        footerWaEl.style.display = "inline";
+      } else {
+        footerWaEl.style.display = "none";
+      }
+
+      if (contactEmail) {
+        footerEmailEl.textContent = contactEmail;
+        footerEmailEl.href = "mailto:" + contactEmail;
+        footerEmailEl.style.display = "inline";
+      } else {
+        footerEmailEl.style.display = "none";
+      }
+
+      const hasFooterContent = Boolean(brandName || footerText || (waDigits && displayPhone) || contactEmail);
+      footerEl.style.display = (isFlagOn("SHOW_FOOTER", true) && hasFooterContent) ? "flex" : "none";
+
+      updateHeroVisibility();
     }
 
     function renderCategoryFilters() {
@@ -1400,14 +1661,7 @@
           ${cat === 'All' ? 'All Apps' : escapeHtml(cat)}
         </button>
       `).join("");
-
-      const countPill = document.getElementById("appCountPill");
-      if (APPS_LIST.length) {
-        document.getElementById("appCountText").textContent = `${APPS_LIST.length} Active ${APPS_LIST.length === 1 ? 'App' : 'Apps'}`;
-        countPill.style.display = "inline-flex";
-      } else {
-        countPill.style.display = "none";
-      }
+      updateHeroVisibility();
     }
 
     function setCategory(cat, btn) {
@@ -1419,7 +1673,7 @@
 
     function fallbackPreview(slug, title, tagline) {
       return `
-        <div class="card-placeholder">
+        <div class="card-placeholder" onclick="launchApp('${escapeHtml(slug)}', true)">
           <div class="ph-top">
             <div class="ph-dots"><i></i><i></i><i></i></div>
             <span class="ph-url">fieldincharge.in/${escapeHtml(slug)}</span>
@@ -1432,14 +1686,52 @@
       `;
     }
 
-    function handleCardImgError(img) {
-      img.outerHTML = fallbackPreview(img.dataset.slug || "", img.dataset.title || "", img.dataset.tagline || "");
+    function handleSlideImgError(img) {
+      const slide = img.parentElement;
+      if (slide) {
+        slide.innerHTML = fallbackPreview(img.dataset.slug || "", img.dataset.title || "", img.dataset.tagline || "");
+      }
+    }
+
+    // ================= CARD SCREENSHOT SLIDER CONTROLS =================
+    function slideCard(slug, delta, event) {
+      if (event) event.stopPropagation();
+      const track = document.getElementById(`track-${slug}`);
+      if (!track) return;
+      const total = track.children.length;
+      if (total <= 1) return;
+      const current = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      const next = (current + delta + total) % total;
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+    }
+
+    function jumpCardSlide(slug, idx, event) {
+      if (event) event.stopPropagation();
+      const track = document.getElementById(`track-${slug}`);
+      if (!track) return;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+    }
+
+    function onCardTrackScroll(slug) {
+      const track = document.getElementById(`track-${slug}`);
+      if (!track) return;
+      const total = track.children.length;
+      const idx = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      const counter = document.getElementById(`counter-${slug}`);
+      if (counter) counter.textContent = `${idx + 1} / ${total}`;
+      const dotsWrap = document.getElementById(`dots-${slug}`);
+      if (dotsWrap) {
+        Array.from(dotsWrap.children).forEach((dot, i) => dot.classList.toggle("active", i === idx));
+      }
     }
 
     function renderApps() {
       const grid = document.getElementById("appGrid");
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const showPricing = isPricingEnabled();
+      const launchLabel = hasKey(PORTAL_SETTINGS, "LAUNCH_BTN_TEXT")
+        ? (String(PORTAL_SETTINGS.LAUNCH_BTN_TEXT || "").trim() || "Launch App")
+        : "Launch App";
 
       const filtered = APPS_LIST.filter(app => {
         const matchCat = ACTIVE_CATEGORY === "All" || app.category === ACTIVE_CATEGORY;
@@ -1457,14 +1749,42 @@
       }
 
       grid.innerHTML = filtered.map((app, index) => {
-        const imgUrl = resolvePhotoUrl(app.photoUrl);
-        const mediaHtml = imgUrl
-          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(app.title)}" loading="lazy"
-               data-slug="${escapeHtml(app.slug)}"
-               data-title="${escapeHtml(app.title)}"
-               data-tagline="${escapeHtml(app.tagline)}"
-               onerror="handleCardImgError(this)" />`
-          : fallbackPreview(app.slug, app.title, app.tagline);
+        const photos = parsePhotoList(app);
+        let mediaHtml = "";
+
+        if (photos.length > 0) {
+          const isMulti = photos.length > 1;
+          const slides = photos.map((src, i) => `
+            <div class="card-slide" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', ${i})">
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(app.title)} screenshot ${i + 1}" loading="lazy"
+                   data-slug="${escapeHtml(app.slug)}"
+                   data-title="${escapeHtml(app.title)}"
+                   data-tagline="${escapeHtml(app.tagline)}"
+                   onerror="handleSlideImgError(this)" />
+            </div>
+          `).join("");
+
+          const dots = isMulti ? `
+            <div class="slider-dots" id="dots-${escapeHtml(app.slug)}">
+              ${photos.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="jumpCardSlide('${escapeHtml(app.slug)}', ${i}, event)" aria-label="Slide ${i + 1}"></button>`).join("")}
+            </div>
+          ` : "";
+
+          mediaHtml = `
+            <div class="card-slider-track" id="track-${escapeHtml(app.slug)}" onscroll="onCardTrackScroll('${escapeHtml(app.slug)}')">
+              ${slides}
+            </div>
+            ${isMulti ? `<span class="slider-counter" id="counter-${escapeHtml(app.slug)}">1 / ${photos.length}</span>` : ""}
+            ${isMulti ? `<button type="button" class="slider-arrow prev" onclick="slideCard('${escapeHtml(app.slug)}', -1, event)" aria-label="Previous">&#8249;</button>` : ""}
+            ${isMulti ? `<button type="button" class="slider-arrow next" onclick="slideCard('${escapeHtml(app.slug)}', 1, event)" aria-label="Next">&#8250;</button>` : ""}
+            ${dots}
+            <button type="button" class="slider-zoom-btn" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', 0, event)">
+              &#128269; ${isMulti ? `View ${photos.length}` : 'Preview'}
+            </button>
+          `;
+        } else {
+          mediaHtml = fallbackPreview(app.slug, app.title, app.tagline);
+        }
 
         const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
         const credHtml = hasCreds ? `
@@ -1505,7 +1825,7 @@
 
         return `
           <article class="app-card" style="animation-delay:${Math.min(index * 55, 330)}ms;">
-            <div class="card-media" onclick="launchApp('${escapeHtml(app.slug)}', true)">
+            <div class="card-media">
               ${mediaHtml}
               ${app.badge ? `<span class="card-badge">${escapeHtml(app.badge)}</span>` : ""}
             </div>
@@ -1520,7 +1840,7 @@
               ${priceHtml}
               <div class="card-actions">
                 <button class="btn btn-primary" onclick="launchApp('${escapeHtml(app.slug)}', true)">
-                  <span>Launch App</span>
+                  <span>${escapeHtml(launchLabel)}</span>
                   <span class="arrow-icon">&rarr;</span>
                 </button>
                 ${buyBtnHtml}
@@ -1530,6 +1850,75 @@
         `;
       }).join("");
     }
+
+    // ================= FULL-SCREEN SCREENSHOT LIGHTBOX =================
+    function openLightboxBySlug(slug, startIndex, event) {
+      if (event) event.stopPropagation();
+      const app = APPS_LIST.find(a => a.slug === slug);
+      if (!app) return;
+      const photos = parsePhotoList(app);
+      if (!photos.length) return;
+
+      LB_SLUG = slug;
+      LB_PHOTOS = photos;
+      LB_INDEX = Math.min(photos.length - 1, Math.max(0, startIndex || 0));
+
+      document.getElementById("lbTitle").textContent = app.title;
+      const isMulti = photos.length > 1;
+      document.getElementById("lbPrevBtn").style.display = isMulti ? "flex" : "none";
+      document.getElementById("lbNextBtn").style.display = isMulti ? "flex" : "none";
+
+      const thumbsEl = document.getElementById("lbThumbs");
+      thumbsEl.style.display = isMulti ? "flex" : "none";
+      thumbsEl.innerHTML = photos.map((src, i) => `
+        <button type="button" class="lb-thumb ${i === LB_INDEX ? 'active' : ''}" onclick="setLightboxSlide(${i})">
+          <img src="${escapeHtml(src)}" alt="Thumb ${i + 1}" />
+        </button>
+      `).join("");
+
+      updateLightboxView();
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function updateLightboxView() {
+      if (!LB_PHOTOS.length) return;
+      document.getElementById("lbImg").src = LB_PHOTOS[LB_INDEX];
+      document.getElementById("lbCounter").textContent = `Screenshot ${LB_INDEX + 1} of ${LB_PHOTOS.length}`;
+      Array.from(document.getElementById("lbThumbs").children).forEach((el, i) => {
+        el.classList.toggle("active", i === LB_INDEX);
+      });
+    }
+
+    function setLightboxSlide(idx) {
+      LB_INDEX = idx;
+      updateLightboxView();
+    }
+
+    function stepLightbox(delta) {
+      if (LB_PHOTOS.length <= 1) return;
+      LB_INDEX = (LB_INDEX + delta + LB_PHOTOS.length) % LB_PHOTOS.length;
+      updateLightboxView();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function launchFromLightbox() {
+      const slug = LB_SLUG;
+      closeLightbox();
+      if (slug) launchApp(slug, true);
+    }
+
+    // Touch swipe inside lightbox
+    const lbStage = document.getElementById("lbStage");
+    lbStage.addEventListener("touchstart", (e) => {
+      LB_TOUCH_X = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - LB_TOUCH_X;
+      if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
 
     function renderPricingPlans() {
       const grid = document.getElementById("pricingGrid");
@@ -1612,7 +2001,8 @@
         try { history.pushState({ slug: app.slug }, app.title, "/" + app.slug); } catch (e) {}
       }
 
-      document.title = `${app.title} | ${PORTAL_SETTINGS.BRAND_NAME}`;
+      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim();
+      document.title = brand ? `${app.title} | ${brand}` : app.title;
       document.body.classList.add("app-open");
       document.getElementById("portalView").style.display = "none";
       document.getElementById("workspaceView").classList.add("active");
@@ -1665,7 +2055,12 @@
       document.getElementById("wsCredFloat").classList.remove("show");
       document.getElementById("appFrame").src = "about:blank";
       document.getElementById("portalView").style.display = "block";
-      document.title = `${PORTAL_SETTINGS.BRAND_NAME} | Industrial Site Applications`;
+
+      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim();
+      const tag = String(PORTAL_SETTINGS.BRAND_TAGLINE || "").trim();
+      const customTitle = String(PORTAL_SETTINGS.PAGE_TITLE || "").trim();
+      document.title = customTitle || (brand ? (tag ? `${brand} | ${tag}` : brand) : "Applications");
+
       if (pushUrl) {
         try { history.pushState({}, "", "/"); } catch (e) {}
       }
@@ -1678,6 +2073,12 @@
     });
 
     window.addEventListener("keydown", (e) => {
+      if (document.getElementById("lightboxModal").classList.contains("open")) {
+        if (e.key === "ArrowRight") stepLightbox(1);
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "Escape") closeLightbox();
+        return;
+      }
       if (e.key === "Escape") {
         toggleAppSwitcher(false);
         closeApkModal();
@@ -1685,7 +2086,7 @@
       }
     });
 
-    // ================= APK MODAL =================
+    // ================= APK & QUOTE MODALS =================
     function openApkBySlug(slug) {
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app || !app.apkUrl) return;
@@ -1699,7 +2100,6 @@
     }
     function closeApkModal() { document.getElementById("apkModal").classList.remove("open"); }
 
-    // ================= FUTURE QUOTE MODAL =================
     function openQuoteBySlug(slug) {
       const app = APPS_LIST.find(a => a.slug === slug);
       openQuoteModal(app ? app.title : "Application", "Subscription");
@@ -1736,20 +2136,19 @@
         requirements: document.getElementById("qNotes").value.trim()
       };
       let leadId = "";
-      if (GAS_API_URL && !GAS_API_URL.includes("PASTE_YOUR")) {
-        try {
-          const res = await fetch(GAS_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data && data.leadId) leadId = data.leadId;
-        } catch (err) {}
-      }
-      const waNum = (PORTAL_SETTINGS.WHATSAPP_NUMBER || "918007389008").replace(/\D/g, "");
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.leadId) leadId = data.leadId;
+      } catch (err) {}
+
+      const waNum = String(PORTAL_SETTINGS.WHATSAPP_NUMBER || "918007389008").replace(/\D/g, "");
       const waMsg = [
-        `Hello ${PORTAL_SETTINGS.BRAND_NAME},`,
+        `Hello ${PORTAL_SETTINGS.BRAND_NAME || 'Team'},`,
         `Inquiry for *${payload.appName}* (${payload.planType})`,
         `Name: ${payload.clientName}`,
         payload.companyName ? `Company: ${payload.companyName}` : "",
@@ -1767,9 +2166,9 @@
     // ================= DATA BOOTSTRAP =================
     function hydratePortal(data, checkRoute) {
       if (!data || !data.ok) return;
-      applySettings(data.settings);
       APPS_LIST = data.apps || [];
       PRICING_PLANS = data.pricingPlans || [];
+      applySettings(data.settings || {});
       renderCategoryFilters();
       renderApps();
       renderPricingPlans();
