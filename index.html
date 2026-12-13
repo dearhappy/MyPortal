@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --navy: #0b1e3b;
+      --navy-2: #122b52;
+      --navy-3: #1b3b6f;
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-soft: #f1f5f9;
@@ -18,36 +21,56 @@
       --ink: #0b1220;
       --ink-2: #334155;
       --muted: #64748b;
-      --brand: #0f172a;
+      --brand: #0b1e3b;
       --accent: #1d4ed8;
+      --accent-light: #3b82f6;
       --accent-soft: #eff6ff;
       --green: #16a34a;
       --green-soft: #f0fdf4;
       --amber: #d97706;
       --amber-soft: #fffbeb;
-      --logo-h: 38px;
+      --logo-h: 36px;
       --radius: 16px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 18px 38px -10px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+      --shadow-xs: 0 1px 2px rgba(11, 30, 59, 0.05);
+      --shadow-sm: 0 4px 14px rgba(11, 30, 59, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(11, 30, 59, 0.1);
+      --shadow-lg: 0 20px 42px -10px rgba(11, 30, 59, 0.16), 0 6px 16px -4px rgba(11, 30, 59, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
+    #portalView {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    section[id] { scroll-margin-top: 72px; }
+
+    /* Full-screen app mode hides corporate header & mobile drawer cleanly */
     body.app-open {
       overflow: hidden;
       overscroll-behavior: none;
     }
     body.app-open .navbar,
-    body.app-open .announce-bar { display: none !important; }
+    body.app-open .announce-bar,
+    body.app-open .mobile-drawer { display: none !important; }
 
     /* Master Pricing Switch (Hidden until SETTINGS -> SHOW_PRICING = Yes) */
     .pricing-only { display: none !important; }
@@ -55,31 +78,54 @@
     body.pricing-enabled .pricing-only.flex-item { display: inline-flex !important; }
     body.pricing-enabled .pricing-only.grid-item { display: grid !important; }
 
-    /* OPTIONAL ANNOUNCEMENT BAR */
+    /* SCROLL-REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* OPTIONAL TOP ANNOUNCEMENT BAR */
     .announce-bar {
       display: none;
-      background: var(--brand);
-      color: #f8fafc;
+      width: 100%;
+      background: #071429;
+      color: #e2e8f0;
       text-align: center;
       font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.1px;
+      letter-spacing: 0.15px;
       padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* EXECUTIVE NAVBAR */
+    /* =====================================================================
+       CORPORATE NAVY BLUE STICKY NAVBAR
+       ===================================================================== */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 60;
-      height: 68px;
-      background: rgba(255, 255, 255, 0.88);
+      z-index: 70;
+      width: 100%;
+      max-width: 100%;
+      height: 70px;
+      background: rgba(11, 30, 59, 0.97);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(9, 24, 48, 0.98);
+      box-shadow: 0 10px 30px rgba(4, 12, 26, 0.26);
     }
     .nav-inner {
-      max-width: 1200px;
+      width: 100%;
+      max-width: 1220px;
       height: 100%;
       margin: 0 auto;
       padding: 0 24px;
@@ -88,19 +134,22 @@
       justify-content: space-between;
       gap: 16px;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
       text-decoration: none;
-      color: var(--ink);
+      color: #ffffff;
+      min-width: 0;
+      flex: 0 1 auto;
     }
     .brand-mark {
-      height: var(--logo-h);
-      min-width: var(--logo-h);
+      height: calc(var(--logo-h) + 6px);
+      min-width: calc(var(--logo-h) + 6px);
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand) 0%, #1e293b 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%);
       color: #fff;
       display: flex;
       align-items: center;
@@ -108,30 +157,180 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 14px;
-      letter-spacing: -0.2px;
       overflow: hidden;
-      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
-    .brand-mark.has-logo { background: transparent; border-radius: 0; box-shadow: none; }
+    .brand-mark.has-logo {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
     .brand-mark img {
       height: var(--logo-h);
       width: auto;
-      max-width: 165px;
+      max-width: 145px;
       object-fit: contain;
       display: block;
-      background: transparent;
     }
-    .brand-text { display: flex; flex-direction: column; }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
     .brand-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: -0.35px;
+      letter-spacing: -0.3px;
+      color: #ffffff;
       line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      position: relative;
+      padding: 8px 13px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(59, 130, 246, 0.22);
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 99px;
+      background: #60a5fa;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn-nav-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-nav-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .btn-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent-light);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav-toggle svg { width: 20px; height: 20px; }
+
+    /* Mobile Slide-Down Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      z-index: 68;
+      background: #0a1b36;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 40px rgba(4, 12, 26, 0.45);
+      padding: 12px 16px 18px;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 11px 14px;
+      border-radius: 9px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #ffffff;
+    }
+    .mobile-drawer a.mobile-support-btn {
+      margin-top: 6px;
+      background: var(--green);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* SHARED BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -140,7 +339,7 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 10.5px 18px;
       border-radius: 10px;
       border: 1px solid transparent;
       cursor: pointer;
@@ -149,22 +348,34 @@
       white-space: nowrap;
     }
     .btn-primary {
-      background: var(--brand);
+      background: var(--navy);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 3px 10px rgba(11, 30, 59, 0.18);
     }
     .btn-primary:hover {
       background: var(--accent);
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.26);
       transform: translateY(-1px);
     }
-    .btn-primary:disabled {
-      opacity: 0.7;
-      cursor: wait;
-      transform: none;
-    }
+    .btn-primary:disabled { opacity: 0.7; cursor: wait; transform: none; }
     .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { filter: brightness(0.93); }
+    .btn-accent:hover { filter: brightness(0.94); transform: translateY(-1px); }
+    .btn-hero-primary {
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .btn-hero-primary:hover { background: #eff6ff; transform: translateY(-2px); }
+    .btn-hero-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-hero-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
     .btn-outline {
       background: #fff;
       color: var(--ink-2);
@@ -177,90 +388,240 @@
       color: var(--ink);
     }
     .btn-wa { background: var(--green); color: #fff; }
-    .btn-wa:hover { filter: brightness(0.93); }
+    .btn-wa:hover { filter: brightness(0.93); transform: translateY(-1px); }
     .btn-sm { padding: 7px 13px; font-size: 12.5px; border-radius: 9px; }
 
-    /* CORPORATE HERO BAND */
+    /* =====================================================================
+       SECTION 1: EXECUTIVE NAVY HERO (#home)
+       ===================================================================== */
     .hero-band {
       position: relative;
-      background-color: #ffffff;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(29, 78, 216, 0.22), transparent 42%),
+        linear-gradient(135deg, #09172e 0%, #0e2447 52%, #153463 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background-image:
-        radial-gradient(circle at 88% 12%, rgba(29, 78, 216, 0.06), transparent 42%),
-        radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
-      border-bottom: 1px solid var(--border);
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 38px 38px;
+      pointer-events: none;
     }
     .hero-inner {
-      max-width: 1200px;
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 36px 24px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
+      padding: 64px 24px 68px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 44px;
     }
-    .hero-copy { max-width: 680px; }
     .hero-badges {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
     .trust-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #dbeafe;
-      padding: 4px 11px;
+      color: #dbeafe;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 5px 13px;
       border-radius: 999px;
+      max-width: 100%;
     }
     .trust-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+      flex-shrink: 0;
     }
     .count-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--ink-2);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 4px 11px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 13px;
       border-radius: 999px;
     }
     .hero-copy h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(26px, 3.2vw, 38px);
+      font-size: clamp(28px, 3.8vw, 46px);
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.9px;
       line-height: 1.14;
-      color: var(--ink);
-      margin-bottom: 8px;
+      color: #ffffff;
+      margin-bottom: 16px;
     }
-    .hero-copy p { font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+    .hero-copy p {
+      font-size: 15.5px;
+      color: #cbd5e1;
+      line-height: 1.65;
+      max-width: 590px;
+      margin-bottom: 26px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* MAIN CONTENT AREA */
-    .container { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(4, 12, 26, 0.34);
+    }
+    .hero-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-panel-head span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #93c5fd;
+    }
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #86efac;
+    }
+    .hero-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .metric-tile {
+      background: rgba(9, 23, 46, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .metric-tile:hover { transform: translateY(-2px); border-color: rgba(147, 197, 253, 0.4); }
+    .metric-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-lbl { font-size: 12px; color: #94a3b8; line-height: 1.4; }
 
-    /* CONTROLS BAR */
+    /* =====================================================================
+       SHARED SECTION STYLING
+       ===================================================================== */
+    .section-band { width: 100%; padding: 72px 24px; }
+    .section-band.white { background: #ffffff; border-bottom: 1px solid var(--border); }
+    .section-band.slate { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .section-inner { width: 100%; max-width: 1220px; margin: 0 auto; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-kicker::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+    .section-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(23px, 2.8vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .section-head p { font-size: 15px; color: var(--ink-2); }
+
+    /* =====================================================================
+       SECTION 2: WHAT WE DO (#what-we-do)
+       ===================================================================== */
+    .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .service-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: #93c5fd; box-shadow: var(--shadow-md); }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 14px rgba(11, 30, 59, 0.16);
+    }
+    .service-icon svg { width: 22px; height: 22px; }
+    .service-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .service-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+
+    /* =====================================================================
+       SECTION 3: OUR PRODUCTS (#products) + APP CARDS + SLIDER
+       ===================================================================== */
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 26px;
+      gap: 12px;
+      margin-bottom: 24px;
       padding: 10px 12px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -269,7 +630,7 @@
     }
     .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
-      padding: 7px 14px;
+      padding: 7.5px 14px;
       border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
@@ -279,13 +640,13 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
-    .pill:hover { background: var(--surface-soft); color: var(--ink); }
-    .pill.active { background: var(--brand); color: #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+    .pill:hover { background: var(--surface-soft); color: var(--navy); }
+    .pill.active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(11, 30, 59, 0.22); }
 
-    .search-wrap { position: relative; width: 270px; max-width: 100%; }
+    .search-wrap { position: relative; width: 280px; max-width: 100%; }
     .search-wrap input {
       width: 100%;
-      padding: 8.5px 12px 8.5px 36px;
+      padding: 9px 12px 9px 36px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -309,18 +670,15 @@
       height: 15px;
     }
 
-    /* APP CARDS + MULTI-SCREENSHOT CAROUSEL */
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px;
-    }
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
     @keyframes cardFadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .app-card {
       position: relative;
+      width: 100%;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -335,8 +693,8 @@
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--accent-light) 100%);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -347,8 +705,9 @@
 
     .card-media {
       position: relative;
+      width: 100%;
       height: 205px;
-      background: #0f172a;
+      background: var(--navy);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
@@ -372,7 +731,7 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
       position: relative;
-      background: #0f172a;
+      background: var(--navy);
       cursor: zoom-in;
       overflow: hidden;
     }
@@ -394,7 +753,7 @@
       height: 30px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(11, 30, 59, 0.72);
       backdrop-filter: blur(6px);
       color: #fff;
       font-size: 16px;
@@ -403,10 +762,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      opacity: 0.85;
+      opacity: 0.88;
       transition: opacity 0.16s, background 0.16s, transform 0.16s;
     }
-    .slider-arrow:hover { opacity: 1; background: rgba(15, 23, 42, 0.9); transform: translateY(-50%) scale(1.06); }
+    .slider-arrow:hover { opacity: 1; background: rgba(11, 30, 59, 0.95); transform: translateY(-50%) scale(1.06); }
     .slider-arrow.prev { left: 10px; }
     .slider-arrow.next { right: 10px; }
 
@@ -414,7 +773,7 @@
       position: absolute;
       top: 11px; left: 11px;
       z-index: 4;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(11, 30, 59, 0.74);
       backdrop-filter: blur(6px);
       color: #fff;
       font-size: 10.5px;
@@ -428,7 +787,7 @@
       position: absolute;
       bottom: 10px; right: 10px;
       z-index: 4;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(11, 30, 59, 0.76);
       backdrop-filter: blur(6px);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -441,7 +800,7 @@
       gap: 4px;
       cursor: pointer;
     }
-    .slider-zoom-btn:hover { background: rgba(15, 23, 42, 0.92); }
+    .slider-zoom-btn:hover { background: rgba(11, 30, 59, 0.95); }
     .slider-dots {
       position: absolute;
       bottom: 11px;
@@ -451,7 +810,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(11, 30, 59, 0.55);
       backdrop-filter: blur(6px);
       padding: 4px 8px;
       border-radius: 999px;
@@ -478,10 +837,10 @@
       color: #fff;
       cursor: pointer;
       background:
-        radial-gradient(circle at 92% 8%, rgba(59, 130, 246, 0.34), transparent 52%),
-        linear-gradient(135deg, var(--brand) 0%, #1e293b 60%, #0f172a 100%);
+        radial-gradient(circle at 92% 8%, rgba(59, 130, 246, 0.36), transparent 52%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #09172e 100%);
     }
-    .ph-top { display: flex; align-items: center; justify-content: space-between; }
+    .ph-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .ph-dots { display: flex; gap: 5px; }
     .ph-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); display: block; }
     .ph-url {
@@ -492,6 +851,10 @@
       padding: 3px 9px;
       border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
     }
     .ph-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.25; }
     .ph-sub { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
@@ -500,45 +863,215 @@
       position: absolute;
       top: 11px; right: 11px;
       z-index: 4;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
-      color: var(--ink);
+      color: var(--navy);
       font-size: 11px;
       font-weight: 700;
       padding: 3.5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 2px 8px rgba(11, 30, 59, 0.16);
       pointer-events: none;
     }
 
-    .card-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
-    .card-cat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .card-cat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .card-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); }
     .card-cat::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .apk-pill { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); border: 1px solid #bbf7d0; padding: 3px 9px; border-radius: 7px; cursor: pointer; }
     .apk-pill:hover { background: #dcfce7; }
-    .card-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.25px; color: var(--ink); margin-bottom: 6px; }
-    .card-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; line-height: 1.55; }
+    .card-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.25px; color: var(--navy); margin-bottom: 6px; line-height: 1.3; word-wrap: break-word; }
+    .card-desc { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; line-height: 1.55; word-wrap: break-word; }
 
-    /* LOGIN CREDENTIALS BOX */
     .cred-box { background: var(--bg); border: 1px solid #dbeafe; border-left: 3px solid var(--accent); border-radius: 10px; padding: 9px 11px; margin-bottom: 16px; font-size: 12px; }
-    .cred-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .cred-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
     .cred-note { font-weight: 500; color: var(--muted); font-size: 11px; }
     .cred-row { display: flex; flex-wrap: wrap; gap: 7px; }
-    .cred-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--ink-2); }
-    .cred-chip code { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--ink); }
-    .copy-mini { border: none; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
+    .cred-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--ink-2); max-width: 100%; }
+    .cred-chip code { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--ink); word-break: break-all; }
+    .copy-mini { border: none; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; cursor: pointer; flex-shrink: 0; }
     .copy-mini:hover { background: #dbeafe; }
 
     .price-strip { grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 14px; }
     .price-box small { display: block; font-size: 11px; color: var(--muted); }
     .price-box strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; }
 
-    .card-actions { margin-top: auto; display: flex; gap: 10px; padding-top: 4px; }
+    .card-actions { margin-top: auto; display: flex; gap: 10px; padding-top: 4px; flex-wrap: wrap; }
     .card-actions .btn { flex: 1; padding: 10.5px 14px; font-size: 13.5px; }
     .arrow-icon { display: inline-block; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     .app-card:hover .arrow-icon { transform: translateX(4px); }
+
+    /* =====================================================================
+       SECTION 4: ABOUT US (#about)
+       ===================================================================== */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 42px; align-items: center; }
+    .about-copy p { font-size: 15px; color: var(--ink-2); margin-bottom: 14px; line-height: 1.7; }
+    .about-highlights { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .about-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid #dbeafe;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .about-chip span { color: var(--accent); }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .pillar-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .pillar-card:hover { background: #ffffff; border-color: #93c5fd; transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .pillar-num {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .pillar-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .pillar-card p { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+    /* =====================================================================
+       SECTION 5: CONTACT US (#contact)
+       ===================================================================== */
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); gap: 28px; align-items: stretch; }
+    .contact-info-card {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-info-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .contact-info-card > div > p { font-size: 14px; color: #cbd5e1; line-height: 1.6; }
+    .contact-list { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .contact-row:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(147, 197, 253, 0.45); }
+    .contact-row.wa-cta-card {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .contact-row.wa-cta-card:hover {
+      background: rgba(22, 163, 74, 0.34);
+      border-color: rgba(134, 239, 172, 0.7);
+      transform: translateY(-1px);
+    }
+    .contact-row-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-row.wa-cta-card .contact-row-icon {
+      background: rgba(22, 163, 74, 0.35);
+      color: #86efac;
+    }
+    .contact-row-icon svg { width: 18px; height: 18px; }
+    .contact-row small { display: block; font-size: 11px; color: #94a3b8; }
+    .contact-row strong { font-size: 14px; font-weight: 600; color: #ffffff; word-break: break-word; }
+
+    .contact-meta { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 12.5px; color: #94a3b8; }
+
+    .contact-form-card { background: #ffffff; border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; box-shadow: var(--shadow-sm); }
+    .contact-form-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .contact-form-card > p { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+
+    /* FUTURE PRICING SECTION */
+    .models-bg { background: #ffffff; border-bottom: 1px solid var(--border); }
+    .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 22px; }
+    .model-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
+    .model-card.highlight { background: #fff; border: 2px solid var(--navy); box-shadow: var(--shadow-sm); }
+    .model-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 6px; }
+    .model-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .model-card > p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
+    .model-list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .model-list li { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; }
+    .model-list li::before { content: "✓"; color: var(--green); font-weight: 800; }
+
+    /* =====================================================================
+       CORPORATE NAVY BLUE FOOTER
+       ===================================================================== */
+    .footer-wrap { width: 100%; background: #08152b; color: #cbd5e1; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .footer { max-width: 1220px; margin: 0 auto; padding: 46px 24px 36px; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr);
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-col h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .footer-brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 8px; display: block; }
+    .footer-desc { font-size: 13.5px; color: #94a3b8; max-width: 360px; line-height: 1.65; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; transition: color 0.15s ease; }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--green);
+      color: #ffffff !important;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      width: fit-content;
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+    .footer-wa-btn:hover { filter: brightness(0.93); transform: translateY(-1px); }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
 
     /* SCREENSHOT LIGHTBOX */
     .lightbox-backdrop {
@@ -556,13 +1089,14 @@
     }
     .lightbox-backdrop.open { display: flex; }
     .lb-top { width: 100%; max-width: 1040px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .lb-meta h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; }
+    .lb-meta { min-width: 0; }
+    .lb-meta h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lb-meta span { font-size: 12px; color: #94a3b8; }
-    .lb-actions { display: flex; align-items: center; gap: 10px; }
+    .lb-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .lb-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 20px; cursor: pointer; }
     .lb-stage { position: relative; flex: 1; width: 100%; max-width: 1040px; display: flex; align-items: center; justify-content: center; margin: 14px 0; min-height: 0; }
     .lb-img { max-width: 100%; max-height: 74vh; border-radius: 12px; object-fit: contain; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); user-select: none; }
-    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(11, 30, 59, 0.78); color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .lb-nav.prev { left: 10px; }
     .lb-nav.next { right: 10px; }
     .lb-thumbs { display: flex; align-items: center; gap: 8px; max-width: 100%; overflow-x: auto; padding: 4px; }
@@ -570,104 +1104,58 @@
     .lb-thumb.active { border-color: #60a5fa; opacity: 1; }
     .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* PRICING SECTION */
-    .models-bg { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 22px; }
-    .model-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; }
-    .model-card.highlight { background: #fff; border: 2px solid var(--brand); box-shadow: var(--shadow-sm); }
-    .model-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); margin-bottom: 6px; }
-    .model-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    .model-card > p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 16px; }
-    .model-list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .model-list li { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; }
-    .model-list li::before { content: "✓"; color: var(--green); font-weight: 800; }
-
-    /* FOOTER */
-    .footer { max-width: 1200px; margin: 0 auto; padding: 24px 24px 40px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--muted); }
-
-    /* FULL-SCREEN APP WORKSPACE */
+    /* =====================================================================
+       FULL-SCREEN APP WORKSPACE (COMPACT TOP-CENTER LOGO + HOME ONLY)
+       ===================================================================== */
     .workspace { display: none; position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; z-index: 90; background: #fff; overflow: hidden; }
     .workspace.active { display: block; }
 
     .ws-floating-logo {
       position: fixed;
-      top: 10px; left: 12px;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 105;
       background: transparent;
       border: none;
-      padding: 0;
+      padding: 2px 6px;
+      margin: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      outline: none;
-      transition: transform 0.18s ease;
-    }
-    .ws-floating-logo:hover { transform: scale(1.05); }
-    .ws-floating-logo img { height: var(--logo-h); width: auto; max-width: 148px; object-fit: contain; display: block; background: transparent; }
-    .ws-floating-logo .logo-fallback { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; color: var(--brand); }
-
-    .switcher-backdrop { display: none; position: fixed; inset: 0; z-index: 108; background: rgba(11, 18, 32, 0.14); backdrop-filter: blur(1px); }
-    .switcher-backdrop.open { display: block; }
-
-    .ws-switcher-wrap { position: fixed; bottom: 16px; right: 16px; z-index: 112; pointer-events: none; }
-    .ws-switcher-fab {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
+      justify-content: center;
       gap: 7px;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--brand);
+      white-space: nowrap;
+      outline: none;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .ws-floating-logo:hover { transform: translateX(-50%) scale(1.05); }
+    .ws-floating-logo img {
+      height: 26px;
+      width: auto;
+      max-width: 105px;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+      filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.85));
+    }
+    .ws-floating-logo .logo-fallback {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--navy);
+      background: transparent;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(255, 255, 255, 0.95);
+    }
+    .ws-home-text {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      opacity: 0.48;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.15px;
+      line-height: 1;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.96), 0 1px 3px rgba(255, 255, 255, 0.96);
     }
-    .ws-switcher-fab:hover,
-    .ws-switcher-fab:focus-visible,
-    .ws-switcher-wrap.open .ws-switcher-fab { opacity: 1; background: rgba(255, 255, 255, 0.98); border-color: var(--brand); transform: translateY(-1px); }
-    .ws-switcher-fab svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-    .ws-switcher-menu {
-      position: absolute;
-      bottom: 52px; right: 0;
-      width: 285px;
-      max-width: calc(100vw - 32px);
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      box-shadow: 0 22px 48px rgba(11, 18, 32, 0.22);
-      overflow: hidden;
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(10px) scale(0.96);
-      transform-origin: bottom right;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
-    }
-    .ws-switcher-wrap.open .ws-switcher-menu { visibility: visible; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-    .sw-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
-    .sw-head-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
-    .sw-home-link { border: none; background: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .sw-list { max-height: 270px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
-    .sw-item { width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer; }
-    .sw-item:hover { background: var(--surface-soft); }
-    .sw-item.active { background: var(--accent-soft); border-color: #bfdbfe; }
-    .sw-item-info { min-width: 0; }
-    .sw-item-name { display: block; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sw-item-cat { display: block; font-size: 11px; color: var(--muted); }
-    .sw-active-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-    .sw-foot { padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg); display: flex; flex-wrap: wrap; gap: 6px; }
-    .sw-util-btn { flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--ink-2); font-size: 11.5px; font-weight: 600; cursor: pointer; }
 
     .ws-cred-float {
       display: none;
@@ -683,7 +1171,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      max-width: calc(100vw - 125px);
+      max-width: calc(100vw - 32px);
       font-size: 12px;
     }
     .ws-cred-float.show { display: flex; }
@@ -692,42 +1180,35 @@
 
     .iframe-stage { position: relative; width: 100%; height: 100%; background: #fff; overflow: hidden; -webkit-overflow-scrolling: touch; }
     .stage-loader { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-size: 14px; z-index: 5; }
-    .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--brand); border-radius: 50%; animation: spin 0.7s linear infinite; }
+    .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--navy); border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .app-iframe { width: 100%; height: 100%; border: none; display: block; touch-action: auto; }
 
     /* =====================================================================
-       MOVABLE "BUY ME A COFFEE" BUTTON (DRAG ANYWHERE — IFRAME-SAFE)
+       MOVABLE "BUY ME A COFFEE" BUTTON (IFRAME-SAFE DRAGGING)
        ===================================================================== */
-    .drag-shield {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 114;
-      background: transparent;
-      cursor: grabbing;
-    }
+    .drag-shield { display: none; position: fixed; inset: 0; z-index: 114; background: transparent; cursor: grabbing; }
     .drag-shield.active { display: block; }
 
     .coffee-fab {
       display: none;
       position: fixed;
       right: 16px;
-      bottom: 70px;
+      bottom: 18px;
       z-index: 116;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
+      gap: 7px;
+      padding: 8px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(217, 119, 6, 0.32);
-      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(217, 119, 6, 0.34);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: var(--ink);
+      color: var(--navy);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 24px rgba(11, 30, 59, 0.16);
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
@@ -738,121 +1219,122 @@
     .coffee-fab.visible { display: inline-flex; }
     body.app-open .coffee-fab { opacity: 0.65; }
     .coffee-fab:hover,
-    .coffee-fab.dragging {
-      opacity: 1 !important;
-      border-color: var(--amber);
-      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.24);
-    }
+    .coffee-fab.dragging { opacity: 1 !important; border-color: var(--amber); box-shadow: 0 12px 28px rgba(217, 119, 6, 0.26); }
     .coffee-fab.dragging { cursor: grabbing; }
-    .coffee-fab.icon-only { width: 44px; height: 44px; padding: 0; justify-content: center; }
-    .coffee-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--amber-soft);
-      color: var(--amber);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .coffee-icon svg { width: 15px; height: 15px; }
+    .coffee-fab.icon-only { width: 42px; height: 42px; padding: 0; justify-content: center; }
+    .coffee-icon { width: 22px; height: 22px; border-radius: 50%; background: var(--amber-soft); color: var(--amber); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .coffee-icon svg { width: 14px; height: 14px; }
     .coffee-grip { display: inline-flex; flex-direction: column; gap: 2px; opacity: 0.35; margin-left: 2px; }
-    .coffee-grip i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink); display: block; }
+    .coffee-grip i { width: 3px; height: 3px; border-radius: 50%; background: var(--navy); display: block; }
 
-    /* QR POPUP MODAL */
-    .qr-card-frame {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 14px 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .qr-card-frame img {
-      width: 100%;
-      max-width: 250px;
-      height: auto;
-      border-radius: 10px;
-      display: block;
-      object-fit: contain;
-    }
+    .qr-card-frame { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+    .qr-card-frame img { width: 100%; max-width: 250px; height: auto; border-radius: 10px; display: block; object-fit: contain; }
     .qr-missing { font-size: 13px; color: var(--muted); text-align: center; padding: 24px 12px; }
-    .upi-copy-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-    }
+    .upi-copy-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 12.5px; }
     .upi-copy-bar.show { display: flex; }
     .upi-copy-bar code { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: var(--ink); word-break: break-all; }
     .qr-tip { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 14px; line-height: 1.5; }
 
-    /* MODALS */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 130;
-      background: rgba(11, 18, 32, 0.56);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
+    /* MODALS & FORMS */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 130; background: rgba(9, 23, 46, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 50px rgba(11, 18, 32, 0.24);
-      overflow: hidden;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
+    .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 24px 50px rgba(9, 23, 46, 0.28); overflow: hidden; max-height: 92vh; overflow-y: auto; }
     .modal-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .modal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17.5px; font-weight: 800; }
+    .modal-head h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17.5px; font-weight: 800; color: var(--navy); }
     .modal-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .modal-close { border: none; background: var(--surface-soft); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
     .modal-body { padding: 18px 22px 22px; }
     .plan-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .plan-chip { padding: 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 12px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
-    .plan-chip.selected { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .plan-chip.selected { background: var(--navy); border-color: var(--navy); color: #fff; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { margin-bottom: 10px; }
+    .field { margin-bottom: 12px; }
     .field.full { grid-column: 1 / -1; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border-strong); font-family: inherit; font-size: 13.5px; outline: none; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
     .modal-success { text-align: center; padding: 14px 6px; display: none; }
     .apk-steps { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 14px 0 18px; font-size: 13px; color: var(--ink-2); }
     .apk-steps ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 
-    .skeleton-card { height: 340px; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(90deg, #f8fafc 25%, #edf2f7 50%, #f8fafc 75%); background-size: 200% 100%; animation: shimmer 1.25s infinite; }
+    .skeleton-card { height: 320px; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(90deg, #f8fafc 25%, #edf2f7 50%, #f8fafc 75%); background-size: 200% 100%; animation: shimmer 1.25s infinite; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
     .empty-msg { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #fff; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); }
 
+    /* =====================================================================
+       RESPONSIVE MOBILE & TABLET FIXES
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr); padding: 48px 24px 52px; gap: 30px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      /* Override inline JS display so Support never overflows mobile navbar (available inside drawer) */
+      .btn-nav-ghost { display: none !important; }
+    }
     @media (max-width: 640px) {
-      .nav-inner { padding: 0 14px; }
-      .hero-inner { padding: 26px 16px 22px; }
-      .container { padding: 20px 16px 44px; }
-      .app-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .ws-switcher-fab .fab-label { display: none; }
-      .ws-switcher-fab { width: 42px; padding: 0; justify-content: center; }
-      .ws-cred-float { max-width: calc(100vw - 82px); }
+      .navbar { height: 62px; }
+      .mobile-drawer { top: 62px; }
+      section[id] { scroll-margin-top: 64px; }
+      .nav-inner { padding: 0 14px; gap: 10px; }
+      .brand { gap: 9px; flex: 1 1 auto; min-width: 0; }
+      .brand-mark { height: 38px; min-width: 38px; border-radius: 9px; }
+      .brand-mark.has-logo { padding: 3px 7px; border-radius: 8px; }
+      .brand-mark img { height: 28px; max-width: 94px; }
+      .brand-title { font-size: 14.5px; }
+      .brand-sub { font-size: 10.5px; }
+      .nav-toggle { width: 38px; height: 38px; }
+
+      .section-band { padding: 44px 14px; }
+      .hero-inner { padding: 34px 14px 38px; gap: 24px; }
+      .hero-panel { padding: 18px 16px; }
+      .hero-actions .btn { flex: 1 1 140px; }
+
+      .controls { padding: 10px; gap: 10px; }
+      .search-wrap { width: 100%; }
+
+      .services-grid,
+      .pillars-grid,
+      .app-grid,
+      .models-grid,
+      .form-grid,
+      .footer-top { grid-template-columns: minmax(0, 1fr); }
+
+      .card-media { height: auto; aspect-ratio: 16 / 10; }
+      .card-body { padding: 16px 16px 18px; }
+      .card-body h3 { font-size: 17px; }
+
+      .contact-info-card,
+      .contact-form-card { padding: 22px 18px; }
+
+      .footer { padding: 38px 16px 70px; }
+      .coffee-fab { padding: 7px 11px; font-size: 11.5px; right: 12px; bottom: 14px; }
+      .ws-cred-float { bottom: 64px; left: 12px; max-width: calc(100vw - 24px); }
       .lb-nav { width: 36px; height: 36px; font-size: 18px; }
+    }
+    @media (max-width: 360px) {
+      .hero-metrics { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -861,124 +1343,411 @@
   <!-- OPTIONAL ANNOUNCEMENT BAR -->
   <div class="announce-bar" id="announceBar"></div>
 
-  <!-- EXECUTIVE NAVBAR (CONTROLLED FROM SHEET) -->
+  <!-- CORPORATE NAVY BLUE HEADER -->
   <header class="navbar" id="mainNavbar">
     <div class="nav-inner">
-      <div class="brand" onclick="closeWorkspace(true)">
+      <div class="brand" onclick="goHomeTop()">
         <div class="brand-mark" id="brandMark">FI</div>
         <div class="brand-text" id="brandTextWrap">
           <span class="brand-title" id="brandName">Field Incharge</span>
-          <span class="brand-sub" id="brandTagline"></span>
+          <span class="brand-sub" id="brandTagline">Industrial Site Solutions</span>
         </div>
       </div>
 
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#what-we-do" class="nav-link" data-nav="what-we-do">What We Do</a>
+        <a href="#products" class="nav-link" data-nav="products">Our Products</a>
+        <a href="#about" class="nav-link" data-nav="about">About Us</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
       <div class="nav-right">
-        <a class="btn btn-outline btn-sm" id="navSupportLink" href="https://wa.me/918007389008" target="_blank" rel="noopener">Support</a>
-        <button class="btn btn-primary btn-sm pricing-only flex-item" onclick="openQuoteModal('General Inquiry', 'Subscription')">Get Pricing</button>
+        <a class="btn-nav-ghost" id="navSupportLink" href="https://wa.me/918007389008" target="_blank" rel="noopener">Support</a>
+        <button class="btn-nav-cta pricing-only flex-item" onclick="openQuoteModal('General Inquiry', 'Subscription')">Get Pricing</button>
+        <button type="button" class="nav-toggle" id="navToggleBtn" onclick="toggleMobileDrawer()" aria-label="Toggle Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN PORTAL HUB VIEW -->
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#home" data-nav="home" onclick="closeMobileDrawer()">Home</a>
+    <a href="#what-we-do" data-nav="what-we-do" onclick="closeMobileDrawer()">What We Do</a>
+    <a href="#products" data-nav="products" onclick="closeMobileDrawer()">Our Products</a>
+    <a href="#about" data-nav="about" onclick="closeMobileDrawer()">About Us</a>
+    <a href="#contact" data-nav="contact" onclick="closeMobileDrawer()">Contact</a>
+    <a class="mobile-support-btn" id="mobileSupportLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" onclick="closeMobileDrawer()">Chat on WhatsApp</a>
+  </div>
+
+  <!-- MAIN CORPORATE WEBSITE VIEW -->
   <div id="portalView">
-    <section class="hero-band" id="heroBand" style="display:none;">
+
+    <!-- 1. HOME / EXECUTIVE HERO -->
+    <section class="hero-band" id="home">
       <div class="hero-inner">
         <div class="hero-copy">
           <div class="hero-badges" id="heroBadges">
-            <div class="trust-pill" id="trustPill" style="display:none;">
+            <div class="trust-pill" id="trustPill">
               <span class="trust-dot"></span>
-              <span id="trustBadge"></span>
+              <span id="trustBadge">Udyam MSME &amp; GeM Registered</span>
             </div>
             <div class="count-pill" id="appCountPill" style="display:none;">
               <span id="appCountText"></span>
             </div>
           </div>
-          <h1 id="heroHeading" style="display:none;"></h1>
-          <p id="heroSubtitle" style="display:none;"></p>
+          <h1 id="heroHeading">Digital Operations &amp; Field Applications</h1>
+          <p id="heroSubtitle">
+            Practical, mobile-ready software engineered for industrial scaffolding, safety compliance, workforce training, and daily site execution.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-hero-primary">Explore Our Products &darr;</a>
+            <a href="#contact" class="btn btn-hero-outline">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-head">
+            <span>Platform Overview</span>
+            <span class="status-live"><i class="trust-dot"></i> Systems Operational</span>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-tile">
+              <div class="metric-val" id="heroLiveCount">--</div>
+              <div class="metric-lbl">Active Live Web Applications</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-val">Web + APK</div>
+              <div class="metric-lbl">Instant Mobile &amp; Desktop Access</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-val">Field-First</div>
+              <div class="metric-lbl">Built for Industrial Site Workflows</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-val">Cloud Sync</div>
+              <div class="metric-lbl">Real-Time Records &amp; Reporting</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <main class="container">
-      <div class="controls" id="controlsBar">
-        <div class="filter-pills" id="categoryFilters">
-          <button class="pill active" onclick="setCategory('All', this)">All Apps</button>
+    <!-- 2. WHAT WE DO -->
+    <section class="section-band white" id="what-we-do">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <span class="section-kicker">What We Do</span>
+          <h2>Purpose-Built Digital Systems for Industrial Sites</h2>
+          <p>We replace slow paperwork and fragmented spreadsheets with fast, structured web tools designed specifically for site managers, supervisors, and safety teams.</p>
         </div>
-        <div class="search-wrap" id="searchWrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="searchInput" placeholder="Search applications..." oninput="renderApps()" />
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M3 9h18"></path>
+                <path d="M9 21V9"></path>
+              </svg>
+            </div>
+            <h3>Daily Site Operations &amp; DPR</h3>
+            <p>Standardized daily progress reporting, volume calculations, and manpower attendance tracking with clean audit trails.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>HSE &amp; Safety Inspections</h3>
+            <p>Digital checklists, scaffolding inspection workflows, and structured compliance logs built to maintain high site safety standards.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h3>Workforce Training &amp; Testing</h3>
+            <p>Trade-specific training modules, technical assessments, and skill readiness tools for scaffolding crews and industrial staff.</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Custom Contractor Apps &amp; APKs</h3>
+            <p>Lightweight cloud web apps and ready-to-install Android APKs tailored to contractor workflows, branding, and site requirements.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <section class="app-grid" id="appGrid">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </section>
-    </main>
+    <!-- 3. OUR PRODUCTS (LIVE SHEET-CONNECTED APP HUB) -->
+    <section class="section-band slate" id="products">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <span class="section-kicker">Our Products</span>
+          <h2>Live Applications &amp; Field Tools</h2>
+          <p>Preview app interfaces by sliding through screenshots or launch any module directly in full-screen workspace mode.</p>
+        </div>
 
-    <!-- FUTURE PRICING SECTION -->
-    <section class="models-bg pricing-only" id="pricingSection">
-      <div class="container" style="padding-top:46px;padding-bottom:52px;">
-        <h2 id="pricingHeading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;">Deployment Options</h2>
-        <p id="pricingSubtitle" style="font-size:14px;color:var(--muted);margin-top:4px;">Available on flexible subscription or complete company buyout.</p>
+        <div class="controls" id="controlsBar">
+          <div class="filter-pills" id="categoryFilters">
+            <button class="pill active" onclick="setCategory('All', this)">All Apps</button>
+          </div>
+          <div class="search-wrap" id="searchWrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search applications..." oninput="renderApps()" />
+          </div>
+        </div>
+
+        <section class="app-grid" id="appGrid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- OPTIONAL PRICING SECTION (HIDDEN WHEN SHOW_PRICING = No) -->
+    <section class="section-band models-bg pricing-only" id="pricingSection">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-kicker">Deployment Models</span>
+          <h2 id="pricingHeading">Deployment Options</h2>
+          <p id="pricingSubtitle">Available on flexible subscription or complete company buyout.</p>
+        </div>
         <div class="models-grid" id="pricingGrid"></div>
       </div>
     </section>
 
-    <footer class="footer" id="mainFooter">
-      <div id="footerLeft">
-        <strong id="footerBrand" style="color:var(--ink);">Field Incharge</strong>
-        <span id="footerYearWrap">&copy; <span id="yearNow"></span></span>
-        <span id="footerDot"> · </span>
-        <span id="footerText"></span>
+    <!-- 4. ABOUT US -->
+    <section class="section-band white" id="about">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <div class="section-head" style="margin-bottom:20px;">
+              <span class="section-kicker">About Us</span>
+              <h2>Engineered From Real Industrial Site Experience</h2>
+            </div>
+            <p>
+              <strong id="aboutBrandName">Field Incharge</strong> is an industrial digital solutions initiative focused on solving day-to-day operational bottlenecks in scaffolding, plant maintenance, and contracting projects.
+            </p>
+            <p>
+              Instead of complex enterprise software that slows down field teams, we build focused, fast-loading applications that supervisors and engineers can use right from their mobile phones—ensuring accurate reporting, stronger safety discipline, and better workforce readiness.
+            </p>
+            <div class="about-highlights">
+              <span class="about-chip"><span>✓</span> Udyam MSME Registered</span>
+              <span class="about-chip"><span>✓</span> GeM Registered Vendor</span>
+              <span class="about-chip"><span>✓</span> Mobile &amp; Field Tested</span>
+            </div>
+          </div>
+
+          <div class="pillars-grid reveal">
+            <div class="pillar-card">
+              <span class="pillar-num">01</span>
+              <h4>Practical Site Focus</h4>
+              <p>Every workflow is modeled around actual site operations—minimal clicks, clear fields, and zero clutter.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">02</span>
+              <h4>Instant Accessibility</h4>
+              <p>Open any tool directly in a browser or deploy as a dedicated Android APK across project teams.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">03</span>
+              <h4>Structured Reporting</h4>
+              <p>Eliminate manual tally errors with live cloud-connected logs, calculators, and printable outputs.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">04</span>
+              <h4>Scalable Architecture</h4>
+              <p>Adaptable modules ready for single-site contractors as well as multi-location industrial operations.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;" id="footerRight">
-        <a id="footerWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none;">WhatsApp: <span id="displayPhone"></span></a>
-        <a id="footerEmail" href="#" style="color:var(--ink-2);text-decoration:none;"></a>
+    </section>
+
+    <!-- 5. CONTACT US (DIRECT NUMBER HIDDEN — WRAPPED IN WHATSAPP BUTTONS) -->
+    <section class="section-band slate" id="contact">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <span class="section-kicker">Contact Us</span>
+          <h2>Connect With Our Team</h2>
+          <p>Need a custom site module, demo assistance, or contractor deployment? Reach out to our team directly on WhatsApp or via email.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card reveal">
+            <div>
+              <h3>Direct Communication</h3>
+              <p>Fast, responsive support for operational queries, custom workflow setup, and technical assistance.</p>
+
+              <div class="contact-list">
+                <a class="contact-row wa-cta-card" id="contactWaLink" href="https://wa.me/918007389008" target="_blank" rel="noopener">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <small>Instant Support</small>
+                    <strong>Chat on WhatsApp &rarr;</strong>
+                  </div>
+                </a>
+
+                <a class="contact-row" id="contactEmailLink" href="mailto:hello@fieldincharge.in">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <small>Email</small>
+                    <strong id="contactEmailText">hello@fieldincharge.in</strong>
+                  </div>
+                </a>
+
+                <div class="contact-row" style="cursor:default;">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <small>Support Hours</small>
+                    <strong>Mon – Sat · 9:00 AM – 7:00 PM IST</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-meta" id="contactBrandNote">
+              Field Incharge · Industrial Scaffolding &amp; Site Operations Tools
+            </div>
+          </div>
+
+          <div class="contact-form-card reveal">
+            <h3>Send a Message</h3>
+            <p>Fill out the brief form below to send your message directly to our team on WhatsApp.</p>
+
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Full Name *</label>
+                  <input type="text" id="cName" required placeholder="Your Name" />
+                </div>
+                <div class="field">
+                  <label>WhatsApp / Mobile *</label>
+                  <input type="tel" id="cPhone" required placeholder="Your Mobile Number" />
+                </div>
+                <div class="field">
+                  <label>Company / Site Name</label>
+                  <input type="text" id="cCompany" placeholder="Optional" />
+                </div>
+                <div class="field">
+                  <label>Email Address</label>
+                  <input type="email" id="cEmail" placeholder="Optional" />
+                </div>
+                <div class="field full">
+                  <label>Topic</label>
+                  <select id="cTopic">
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Product Demo / Access">Product Demo / Access</option>
+                    <option value="Custom Site App Development">Custom Site App Development</option>
+                    <option value="Technical Support">Technical Support</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label>Message *</label>
+                  <textarea id="cMessage" rows="3" required placeholder="Tell us about your site requirement or question..."></textarea>
+                </div>
+              </div>
+              <button type="submit" id="contactSubmitBtn" class="btn btn-wa" style="width:100%;padding:12px;">
+                Send Message on WhatsApp &rarr;
+              </button>
+            </form>
+
+            <div class="modal-success" id="contactSuccess" style="padding:26px 8px;">
+              <div style="width:50px;height:50px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 12px;font-size:22px;font-weight:800;">✓</div>
+              <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;color:var(--navy);margin-bottom:6px;">Connecting to WhatsApp!</h4>
+              <p id="contactSuccessMsg" style="font-size:13.5px;color:var(--ink-2);margin-bottom:18px;"></p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <a id="contactWaConfirm" class="btn btn-wa" href="#" target="_blank" rel="noopener">Open WhatsApp Chat</a>
+                <button type="button" class="btn btn-outline" onclick="resetContactForm()">Send Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- CORPORATE NAVY BLUE FOOTER -->
+    <div class="footer-wrap" id="mainFooter">
+      <footer class="footer">
+        <div class="footer-top">
+          <div class="footer-col">
+            <span class="footer-brand-name" id="footerBrand">Field Incharge</span>
+            <p class="footer-desc" id="footerText">Industrial Scaffolding &amp; Site Operations Tools</p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#what-we-do">What We Do</a></li>
+              <li><a href="#products">Our Products</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul class="footer-links">
+              <li>
+                <a id="footerWaLink" class="footer-wa-btn" href="https://wa.me/918007389008" target="_blank" rel="noopener">
+                  Chat on WhatsApp &rarr;
+                </a>
+              </li>
+              <li><a id="footerEmail" href="mailto:hello@fieldincharge.in">hello@fieldincharge.in</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>
+            <span id="footerYearWrap">&copy; <span id="yearNow"></span> <span id="footerCopyBrand">Field Incharge</span>. All rights reserved.</span>
+          </div>
+          <div id="footerDot">Powered by Field Incharge Portal</div>
+        </div>
+      </footer>
+    </div>
   </div>
 
-  <!-- FULL-SCREEN APP VIEW -->
+  <!-- FULL-SCREEN APP WORKSPACE VIEW (COMPACT TOP-CENTER LOGO + HOME ONLY) -->
   <section class="workspace" id="workspaceView">
-    <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to All Apps">
+    <button type="button" class="ws-floating-logo" id="wsFloatingLogo" onclick="closeWorkspace(true)" title="Back to Field Incharge Website">
       <span class="logo-fallback">FI</span>
+      <span class="ws-home-text">Home</span>
     </button>
-
-    <div class="switcher-backdrop" id="switcherBackdrop" onclick="toggleAppSwitcher(false)"></div>
-
-    <div class="ws-switcher-wrap" id="wsSwitcherWrap">
-      <div class="ws-switcher-menu" id="wsSwitcherMenu">
-        <div class="sw-head">
-          <span class="sw-head-title">Switch Application</span>
-          <button type="button" class="sw-home-link" onclick="closeWorkspace(true)">&larr; All Apps</button>
-        </div>
-        <div class="sw-list" id="wsSwitcherList"></div>
-        <div class="sw-foot">
-          <button type="button" class="sw-util-btn" onclick="reloadWorkspace()">Reload</button>
-          <button type="button" class="sw-util-btn" id="swCredBtn" style="display:none;" onclick="showCredFloatFromMenu()">Login Info</button>
-          <button type="button" class="sw-util-btn" id="swApkBtn" style="display:none;color:var(--green);" onclick="openApkForActiveApp()">APK</button>
-        </div>
-      </div>
-
-      <button type="button" class="ws-switcher-fab" onclick="toggleAppSwitcher()" title="Switch Application">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="3" y="3" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="9.75" y="3" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="16.5" y="3" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="3" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="3" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
-          <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1.2"></rect>
-        </svg>
-        <span class="fab-label">Apps</span>
-      </button>
-    </div>
 
     <div class="ws-cred-float" id="wsCredFloat">
       <div class="ws-cred-items" id="wsCredItems"></div>
@@ -1029,7 +1798,7 @@
       </div>
       <div class="modal-body">
         <div class="qr-card-frame" id="coffeeQrFrame">
-          <img id="coffeeQrImg" src="" alt="Payment QR Code" style="display:none;" />
+          <img id="coffeeQrImg" src="" alt="Payment QR Code" referrerpolicy="no-referrer" style="display:none;" onerror="handleDriveImgError(this, 'qr')" />
           <div class="qr-missing" id="coffeeQrMissing" style="display:none;">
             QR image is not configured yet. Upload your QR from Google Sheet &rarr; <strong>Field Incharge Portal &rarr; 4. Upload Buy Me a Coffee QR</strong>.
           </div>
@@ -1069,7 +1838,7 @@
     </div>
     <div class="lb-stage" id="lbStage">
       <button type="button" class="lb-nav prev" id="lbPrevBtn" onclick="stepLightbox(-1)">&#8249;</button>
-      <img class="lb-img" id="lbImg" src="" alt="Screenshot Preview" />
+      <img class="lb-img" id="lbImg" src="" alt="Screenshot Preview" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, 'lightbox')" />
       <button type="button" class="lb-nav next" id="lbNextBtn" onclick="stepLightbox(1)">&#8250;</button>
     </div>
     <div class="lb-thumbs" id="lbThumbs"></div>
@@ -1102,7 +1871,7 @@
     </div>
   </div>
 
-  <!-- FUTURE INQUIRY / QUOTE MODAL -->
+  <!-- FUTURE INQUIRY / QUOTE MODAL (ACTIVATES WHEN SHOW_PRICING = Yes) -->
   <div class="modal-backdrop" id="quoteModal" onclick="if(event.target===this) closeQuoteModal()">
     <div class="modal">
       <div class="modal-head">
@@ -1131,7 +1900,7 @@
             </div>
             <div class="field">
               <label>WhatsApp / Mobile *</label>
-              <input type="tel" id="qPhone" required placeholder="+91 98XXXXXXXX" />
+              <input type="tel" id="qPhone" required placeholder="Your Mobile Number" />
             </div>
             <div class="field">
               <label>Company Name</label>
@@ -1165,8 +1934,9 @@
 
   <script>
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
+    const DEFAULT_WHATSAPP = "918007389008";
 
-    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V6";
+    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V9";
     let PORTAL_SETTINGS = {};
     let APPS_LIST = [];
     let PRICING_PLANS = [];
@@ -1175,7 +1945,7 @@
 
     // Lightbox state
     let LB_SLUG = "";
-    let LB_PHOTOS = [];
+    let LB_RAW_PHOTOS = [];
     let LB_INDEX = 0;
     let LB_TOUCH_X = 0;
 
@@ -1202,6 +1972,7 @@
       return isFlagOn("SHOW_PRICING", false);
     }
 
+    // ================= RELIABLE 3-STEP GOOGLE DRIVE IMAGE LOADER =================
     function extractDriveId(url) {
       if (!url) return "";
       const t = String(url).trim();
@@ -1211,13 +1982,67 @@
       return (m && m[1]) ? m[1] : "";
     }
 
-    function resolvePhotoUrl(url) {
-      if (!url) return "";
-      const t = String(url).trim();
-      if (!t) return "";
+    function getDriveImageCandidates(rawUrl, width) {
+      const t = String(rawUrl || "").trim();
+      if (!t) return [];
+      const w = width || 1000;
       const id = extractDriveId(t);
-      if (id) return `https://lh3.googleusercontent.com/d/${id}=w1200`;
-      return t;
+      if (id) {
+        return [
+          `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`,
+          `https://lh3.googleusercontent.com/d/${id}=w${w}`,
+          `https://drive.google.com/uc?export=view&id=${id}`
+        ];
+      }
+      return [t];
+    }
+
+    function resolvePhotoUrl(url, width) {
+      const candidates = getDriveImageCandidates(url, width || 1000);
+      return candidates.length ? candidates[0] : "";
+    }
+
+    function handleDriveImgError(img, mode) {
+      if (!img) return;
+      const rawUrl = img.dataset.rawUrl || "";
+      const width = Number(img.dataset.width) || 1000;
+      const retry = Number(img.dataset.retry || "0") + 1;
+      const candidates = getDriveImageCandidates(rawUrl, width);
+
+      if (retry < candidates.length) {
+        img.dataset.retry = String(retry);
+        img.src = candidates[retry];
+        return;
+      }
+
+      if (mode === "slide") {
+        const slide = img.parentElement;
+        if (slide) {
+          slide.innerHTML = fallbackPreview(img.dataset.slug || "", img.dataset.title || "", img.dataset.tagline || "");
+        }
+      } else if (mode === "brandLogo") {
+        const mark = document.getElementById("brandMark");
+        const brandName = String(PORTAL_SETTINGS.BRAND_NAME || "").trim() || "Field Incharge";
+        const initials = brandName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() || "FI";
+        if (mark) {
+          mark.classList.remove("has-logo");
+          mark.textContent = initials;
+        }
+      } else if (mode === "floatLogo") {
+        const floatLogo = document.getElementById("wsFloatingLogo");
+        const brandName = String(PORTAL_SETTINGS.BRAND_NAME || "").trim() || "Field Incharge";
+        const initials = brandName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() || "FI";
+        if (floatLogo) {
+          floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials)}</span><span class="ws-home-text">Home</span>`;
+        }
+      } else if (mode === "qr") {
+        img.style.display = "none";
+        const miss = document.getElementById("coffeeQrMissing");
+        if (miss) {
+          miss.innerHTML = "Unable to preview QR right now. Please tap <strong>Save QR Image</strong> below or check Drive sharing permission.";
+          miss.style.display = "block";
+        }
+      }
     }
 
     function resolveDirectDownloadUrl(url) {
@@ -1228,14 +2053,14 @@
       return t;
     }
 
-    function parsePhotoList(app) {
+    function parseRawPhotoList(app) {
       if (!app) return [];
       if (Array.isArray(app.photos) && app.photos.length) {
-        return app.photos.map(resolvePhotoUrl).filter(Boolean);
+        return app.photos.map(u => String(u || "").trim()).filter(Boolean);
       }
       const raw = String(app.photoUrl || "").trim();
       if (!raw) return [];
-      return raw.split(/\s*\|\s*|\r?\n+|,\s*(?=https?:\/\/)/).map(resolvePhotoUrl).filter(Boolean);
+      return raw.split(/\s*\|\s*|\r?\n+|,\s*(?=https?:\/\/)/).map(u => u.trim()).filter(Boolean);
     }
 
     function escapeHtml(str) {
@@ -1276,6 +2101,112 @@
       const clean = window.location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
       if (!clean || clean === "index.html" || clean === "home") return "";
       return clean.split("/")[0];
+    }
+
+    // ================= NAVBAR, MOBILE MENU, SCROLL-SPY & REVEAL =================
+    function goHomeTop() {
+      closeMobileDrawer();
+      if (ACTIVE_APP) closeWorkspace(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.remove("open");
+    }
+
+    function initCorporateEffects() {
+      const navbar = document.getElementById("mainNavbar");
+      const sectionIds = ["home", "what-we-do", "products", "about", "contact"];
+      const navItems = document.querySelectorAll("[data-nav]");
+
+      function updateScrollUI() {
+        if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 18);
+        if (ACTIVE_APP) return;
+
+        let currentId = "home";
+        const triggerY = window.scrollY + 130;
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.style.display !== "none" && el.offsetTop <= triggerY) {
+            currentId = id;
+          }
+        }
+        navItems.forEach(a => a.classList.toggle("active", a.dataset.nav === currentId));
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add("in-view"));
+      }
+    }
+
+    // ================= CONTACT FORM -> DIRECT WHATSAPP BUTTON (NUMBER HIDDEN) =================
+    function submitContactForm(e) {
+      e.preventDefault();
+
+      const payload = {
+        appName: "Website Contact",
+        planType: document.getElementById("cTopic").value.trim(),
+        clientName: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        companyName: document.getElementById("cCompany").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        teamSize: "-",
+        requirements: document.getElementById("cMessage").value.trim()
+      };
+
+      const waNum = String(PORTAL_SETTINGS.WHATSAPP_NUMBER || DEFAULT_WHATSAPP).replace(/\D/g, "") || DEFAULT_WHATSAPP;
+      const waMsg = [
+        `Hello ${PORTAL_SETTINGS.BRAND_NAME || "Field Incharge"},`,
+        `Topic: *${payload.planType}*`,
+        `Name: ${payload.clientName}`,
+        `Mobile: ${payload.phone}`,
+        payload.companyName ? `Company / Site: ${payload.companyName}` : "",
+        payload.email ? `Email: ${payload.email}` : "",
+        `Message: ${payload.requirements}`
+      ].filter(Boolean).join("\n");
+
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+
+      window.open(waUrl, "_blank", "noopener");
+
+      try {
+        fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch (err) {}
+
+      document.getElementById("contactWaConfirm").href = waUrl;
+      document.getElementById("contactSuccessMsg").textContent =
+        "Your message is ready on WhatsApp and logged with our team. If WhatsApp did not open automatically, tap the button below.";
+      document.getElementById("contactForm").style.display = "none";
+      document.getElementById("contactSuccess").style.display = "block";
+      document.getElementById("contactForm").reset();
+    }
+
+    function resetContactForm() {
+      document.getElementById("contactSuccess").style.display = "none";
+      document.getElementById("contactForm").style.display = "block";
     }
 
     // ================= BUY ME A COFFEE (DRAGGABLE + DIRECT BLOB QR DOWNLOAD) =================
@@ -1347,7 +2278,10 @@
       const saveBtn = document.getElementById("coffeeSaveQrBtn");
 
       if (qrRaw) {
-        qrImg.src = resolvePhotoUrl(qrRaw);
+        qrImg.dataset.rawUrl = qrRaw;
+        qrImg.dataset.width = "800";
+        qrImg.dataset.retry = "0";
+        qrImg.src = resolvePhotoUrl(qrRaw, 800);
         qrImg.style.display = "block";
         qrMissing.style.display = "none";
         saveBtn.style.display = "inline-flex";
@@ -1370,12 +2304,8 @@
       updateCoffeeVisibility();
     }
 
-    function openCoffeeModal() {
-      document.getElementById("coffeeModal").classList.add("open");
-    }
-    function closeCoffeeModal() {
-      document.getElementById("coffeeModal").classList.remove("open");
-    }
+    function openCoffeeModal() { document.getElementById("coffeeModal").classList.add("open"); }
+    function closeCoffeeModal() { document.getElementById("coffeeModal").classList.remove("open"); }
     function copyCoffeeUpi(btn) {
       const upi = String(PORTAL_SETTINGS.COFFEE_UPI_ID || "").trim();
       if (upi) copyText(upi, btn);
@@ -1428,7 +2358,7 @@
         throw new Error("QR fetch failed");
       } catch (err) {
         const id = extractDriveId(qrRaw);
-        const safeUrl = id ? `https://lh3.googleusercontent.com/d/${id}=s0-d` : qrRaw;
+        const safeUrl = id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200` : qrRaw;
         window.open(safeUrl, "_blank", "noopener");
         btn.innerHTML = origText;
         btn.disabled = false;
@@ -1499,24 +2429,18 @@
         fab.classList.remove("dragging");
         shield.classList.remove("active");
         try { fab.releasePointerCapture(e.pointerId); } catch (err) {}
-        if (!wasDragged && e.type === "pointerup") {
-          openCoffeeModal();
-        }
+        if (!wasDragged && e.type === "pointerup") openCoffeeModal();
       }
 
       fab.addEventListener("pointerup", endDrag);
       fab.addEventListener("pointercancel", endDrag);
       fab.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openCoffeeModal();
-        }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCoffeeModal(); }
       });
-
       window.addEventListener("resize", clampCoffeePosition);
     }
 
-    // ================= SHEET SETTINGS & HERO CONTROLS =================
+    // ================= SHEET SETTINGS SYNC =================
     function updateHeroVisibility() {
       const showHeroFlag = isFlagOn("SHOW_HERO_SECTION", true);
       const heading = String(PORTAL_SETTINGS.HERO_HEADING || "").trim();
@@ -1531,27 +2455,30 @@
       const tPill = document.getElementById("trustPill");
       const cPill = document.getElementById("appCountPill");
       const badgesWrap = document.getElementById("heroBadges");
-      const heroBand = document.getElementById("heroBand");
+      const heroBand = document.getElementById("home");
+      const liveCountEl = document.getElementById("heroLiveCount");
 
-      if (heading) { hEl.textContent = heading; hEl.style.display = "block"; }
-      else { hEl.textContent = ""; hEl.style.display = "none"; }
+      if (liveCountEl) liveCountEl.textContent = APPS_LIST.length ? String(APPS_LIST.length) : "Live";
 
-      if (subtitle) { sEl.textContent = subtitle; sEl.style.display = "block"; }
-      else { sEl.textContent = ""; sEl.style.display = "none"; }
+      hEl.textContent = heading || "Digital Operations & Field Applications";
+      sEl.textContent = subtitle || "Practical, mobile-ready software engineered for industrial scaffolding, safety compliance, workforce training, and daily site execution.";
 
-      if (trust) { document.getElementById("trustBadge").textContent = trust; tPill.style.display = "inline-flex"; }
-      else { tPill.style.display = "none"; }
+      if (trust) {
+        document.getElementById("trustBadge").textContent = trust;
+        tPill.style.display = "inline-flex";
+      } else {
+        tPill.style.display = "none";
+      }
 
       if (showCount) {
-        document.getElementById("appCountText").textContent = `${APPS_LIST.length} Active ${APPS_LIST.length === 1 ? 'App' : 'Apps'}`;
+        document.getElementById("appCountText").textContent = `${APPS_LIST.length} Active ${APPS_LIST.length === 1 ? "Product" : "Products"}`;
         cPill.style.display = "inline-flex";
       } else {
         cPill.style.display = "none";
       }
 
-      const hasBadges = Boolean(trust || showCount);
-      badgesWrap.style.display = hasBadges ? "flex" : "none";
-      heroBand.style.display = (showHeroFlag && Boolean(heading || subtitle || hasBadges)) ? "block" : "none";
+      badgesWrap.style.display = (trust || showCount) ? "flex" : "none";
+      heroBand.style.display = showHeroFlag ? "block" : "none";
     }
 
     function applySettings(s) {
@@ -1561,18 +2488,17 @@
 
       document.body.classList.toggle("pricing-enabled", isPricingEnabled());
 
-      if (s.PRIMARY_COLOR) root.style.setProperty("--brand", s.PRIMARY_COLOR);
       if (s.ACCENT_COLOR) root.style.setProperty("--accent", s.ACCENT_COLOR);
       if (s.BG_COLOR) root.style.setProperty("--bg", s.BG_COLOR);
       if (s.LOGO_HEIGHT_PX && !isNaN(Number(s.LOGO_HEIGHT_PX))) {
-        root.style.setProperty("--logo-h", Math.min(56, Math.max(24, Number(s.LOGO_HEIGHT_PX))) + "px");
+        root.style.setProperty("--logo-h", Math.min(50, Math.max(24, Number(s.LOGO_HEIGHT_PX))) + "px");
       }
 
-      const brandName = String(s.BRAND_NAME || "").trim();
+      const brandName = String(s.BRAND_NAME || "").trim() || "Field Incharge";
       const brandTag = String(s.BRAND_TAGLINE || "").trim();
       if (!ACTIVE_APP) {
         const customTitle = String(s.PAGE_TITLE || "").trim();
-        document.title = customTitle || (brandName ? (brandTag ? `${brandName} | ${brandTag}` : brandName) : "Applications");
+        document.title = customTitle || (brandTag ? `${brandName} | ${brandTag}` : brandName);
       }
 
       const bar = document.getElementById("announceBar");
@@ -1581,51 +2507,83 @@
       bar.style.display = annText ? "block" : "none";
 
       document.getElementById("mainNavbar").style.display = isFlagOn("SHOW_NAVBAR", true) ? "block" : "none";
+      document.getElementById("what-we-do").style.display = isFlagOn("SHOW_WHAT_WE_DO", true) ? "block" : "none";
+      document.getElementById("about").style.display = isFlagOn("SHOW_ABOUT", true) ? "block" : "none";
+      document.getElementById("contact").style.display = isFlagOn("SHOW_CONTACT", true) ? "block" : "none";
 
       const nameEl = document.getElementById("brandName");
       const tagEl = document.getElementById("brandTagline");
       nameEl.textContent = brandName;
-      nameEl.style.display = brandName ? "block" : "none";
       tagEl.textContent = brandTag;
       tagEl.style.display = brandTag ? "block" : "none";
-      document.getElementById("brandTextWrap").style.display = (brandName || brandTag) ? "flex" : "none";
 
+      const aboutBrand = document.getElementById("aboutBrandName");
+      if (aboutBrand) aboutBrand.textContent = brandName;
+
+      // Brand Logo (with no-referrer + 3-step Drive fallback)
       const mark = document.getElementById("brandMark");
       const floatLogo = document.getElementById("wsFloatingLogo");
       const logoUrl = String(s.LOGO_URL || "").trim();
       if (logoUrl) {
-        const logoSrc = resolvePhotoUrl(logoUrl);
+        const logoSrc = resolvePhotoUrl(logoUrl, 400);
         mark.style.display = "flex";
         mark.classList.add("has-logo");
-        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(brandName || 'Logo')}" />`;
-        floatLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Back to All Apps" />`;
-      } else if (brandName) {
-        const initials = brandName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        mark.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(brandName)}" referrerpolicy="no-referrer" data-raw-url="${escapeHtml(logoUrl)}" data-width="400" data-retry="0" onerror="handleDriveImgError(this, 'brandLogo')" />`;
+        floatLogo.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(brandName)}" referrerpolicy="no-referrer" data-raw-url="${escapeHtml(logoUrl)}" data-width="400" data-retry="0" onerror="handleDriveImgError(this, 'floatLogo')" /><span class="ws-home-text">Home</span>`;
+      } else {
+        const initials = brandName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() || "FI";
         mark.style.display = "flex";
         mark.classList.remove("has-logo");
         mark.textContent = initials;
-        floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials)}</span>`;
-      } else {
-        mark.style.display = "none";
-        floatLogo.innerHTML = `<span class="logo-fallback">Home</span>`;
+        floatLogo.innerHTML = `<span class="logo-fallback">${escapeHtml(initials)}</span><span class="ws-home-text">Home</span>`;
       }
-      floatLogo.style.display = isFlagOn("SHOW_FLOATING_LOGO", true) ? "inline-flex" : "none";
-      document.getElementById("wsSwitcherWrap").style.display = isFlagOn("SHOW_APP_SWITCHER", true) ? "block" : "none";
 
-      const favUrl = resolvePhotoUrl(s.FAVICON_URL || s.LOGO_URL || "");
+      floatLogo.style.display = isFlagOn("SHOW_FLOATING_LOGO", true) ? "inline-flex" : "none";
+
+      const favUrl = resolvePhotoUrl(s.FAVICON_URL || s.LOGO_URL || "", 256);
       if (favUrl) document.getElementById("dynamicFavicon").href = favUrl;
 
-      const waDigits = String(s.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+      // WhatsApp Wrapped Inside Buttons Everywhere (Direct Phone Number Never Printed)
+      const waDigits = String(s.WHATSAPP_NUMBER || DEFAULT_WHATSAPP).replace(/\D/g, "") || DEFAULT_WHATSAPP;
+      const waDirectUrl = "https://wa.me/" + waDigits;
+
       const supportBtn = document.getElementById("navSupportLink");
+      const mobileSupportBtn = document.getElementById("mobileSupportLink");
       const supportText = hasKey(s, "SUPPORT_BTN_TEXT") ? String(s.SUPPORT_BTN_TEXT || "").trim() : "Support";
-      if (waDigits && supportText) {
-        supportBtn.href = "https://wa.me/" + waDigits;
+      if (supportText) {
+        supportBtn.href = waDirectUrl;
         supportBtn.textContent = supportText;
-        supportBtn.style.display = "inline-flex";
+        supportBtn.style.display = "";
+        if (mobileSupportBtn) {
+          mobileSupportBtn.href = waDirectUrl;
+          mobileSupportBtn.textContent = supportText + " on WhatsApp";
+          mobileSupportBtn.style.display = "block";
+        }
       } else {
         supportBtn.style.display = "none";
+        if (mobileSupportBtn) mobileSupportBtn.style.display = "none";
       }
 
+      const contactEmail = String(s.CONTACT_EMAIL || "").trim();
+      const footerText = String(s.FOOTER_TEXT || "").trim();
+
+      const cWa = document.getElementById("contactWaLink");
+      cWa.href = waDirectUrl;
+      cWa.style.display = "flex";
+
+      const cEmail = document.getElementById("contactEmailLink");
+      if (contactEmail) {
+        cEmail.href = "mailto:" + contactEmail;
+        document.getElementById("contactEmailText").textContent = contactEmail;
+        cEmail.style.display = "flex";
+      } else {
+        cEmail.style.display = "none";
+      }
+
+      const cNote = document.getElementById("contactBrandNote");
+      if (cNote) cNote.textContent = footerText ? `${brandName} · ${footerText}` : brandName;
+
+      // Filters & Search Bar Controls
       const showFilters = isFlagOn("SHOW_FILTERS", true);
       const showSearch = isFlagOn("SHOW_SEARCH", true);
       document.getElementById("categoryFilters").style.display = showFilters ? "flex" : "none";
@@ -1636,33 +2594,16 @@
       if (s.PRICING_HEADING) document.getElementById("pricingHeading").textContent = s.PRICING_HEADING;
       if (s.PRICING_SUBTITLE) document.getElementById("pricingSubtitle").textContent = s.PRICING_SUBTITLE;
 
-      const footerEl = document.getElementById("mainFooter");
-      const footerBrandEl = document.getElementById("footerBrand");
-      const footerYearEl = document.getElementById("footerYearWrap");
-      const footerDotEl = document.getElementById("footerDot");
-      const footerTextEl = document.getElementById("footerText");
+      // Footer Sync
+      document.getElementById("footerBrand").textContent = brandName;
+      document.getElementById("footerCopyBrand").textContent = brandName;
+      document.getElementById("footerText").textContent = footerText || "Industrial Scaffolding & Site Operations Tools";
+
       const footerWaEl = document.getElementById("footerWaLink");
+      footerWaEl.href = waDirectUrl;
+      footerWaEl.style.display = "inline-flex";
+
       const footerEmailEl = document.getElementById("footerEmail");
-
-      const footerText = String(s.FOOTER_TEXT || "").trim();
-      const displayPhone = String(s.DISPLAY_PHONE || "").trim();
-      const contactEmail = String(s.CONTACT_EMAIL || "").trim();
-
-      footerBrandEl.textContent = brandName;
-      footerBrandEl.style.display = brandName ? "inline" : "none";
-      footerYearEl.style.display = brandName ? "inline" : "none";
-      footerTextEl.textContent = footerText;
-      footerTextEl.style.display = footerText ? "inline" : "none";
-      footerDotEl.style.display = (brandName && footerText) ? "inline" : "none";
-
-      if (waDigits && displayPhone) {
-        footerWaEl.href = "https://wa.me/" + waDigits;
-        document.getElementById("displayPhone").textContent = displayPhone;
-        footerWaEl.style.display = "inline";
-      } else {
-        footerWaEl.style.display = "none";
-      }
-
       if (contactEmail) {
         footerEmailEl.textContent = contactEmail;
         footerEmailEl.href = "mailto:" + contactEmail;
@@ -1671,8 +2612,7 @@
         footerEmailEl.style.display = "none";
       }
 
-      const hasFooterContent = Boolean(brandName || footerText || (waDigits && displayPhone) || contactEmail);
-      footerEl.style.display = (isFlagOn("SHOW_FOOTER", true) && hasFooterContent) ? "flex" : "none";
+      document.getElementById("mainFooter").style.display = isFlagOn("SHOW_FOOTER", true) ? "block" : "none";
 
       updateHeroVisibility();
       configureCoffeeWidget(s);
@@ -1708,11 +2648,6 @@
           </div>
         </div>
       `;
-    }
-
-    function handleSlideImgError(img) {
-      const slide = img.parentElement;
-      if (slide) slide.innerHTML = fallbackPreview(img.dataset.slug || "", img.dataset.title || "", img.dataset.tagline || "");
     }
 
     // ================= CARD SCREENSHOT SLIDER =================
@@ -1768,24 +2703,33 @@
       }
 
       grid.innerHTML = filtered.map((app, index) => {
-        const photos = parsePhotoList(app);
+        const rawPhotos = parseRawPhotoList(app);
         let mediaHtml = "";
 
-        if (photos.length > 0) {
-          const isMulti = photos.length > 1;
-          const slides = photos.map((src, i) => `
-            <div class="card-slide" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', ${i})">
-              <img src="${escapeHtml(src)}" alt="${escapeHtml(app.title)} screenshot ${i + 1}" loading="lazy"
-                   data-slug="${escapeHtml(app.slug)}"
-                   data-title="${escapeHtml(app.title)}"
-                   data-tagline="${escapeHtml(app.tagline)}"
-                   onerror="handleSlideImgError(this)" />
-            </div>
-          `).join("");
+        if (rawPhotos.length > 0) {
+          const isMulti = rawPhotos.length > 1;
+          const slides = rawPhotos.map((rawUrl, i) => {
+            const src = resolvePhotoUrl(rawUrl, 1000);
+            return `
+              <div class="card-slide" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', ${i})">
+                <img src="${escapeHtml(src)}"
+                     alt="${escapeHtml(app.title)} screenshot ${i + 1}"
+                     referrerpolicy="no-referrer"
+                     loading="${i === 0 ? 'eager' : 'lazy'}"
+                     data-raw-url="${escapeHtml(rawUrl)}"
+                     data-width="1000"
+                     data-retry="0"
+                     data-slug="${escapeHtml(app.slug)}"
+                     data-title="${escapeHtml(app.title)}"
+                     data-tagline="${escapeHtml(app.tagline)}"
+                     onerror="handleDriveImgError(this, 'slide')" />
+              </div>
+            `;
+          }).join("");
 
           const dots = isMulti ? `
             <div class="slider-dots" id="dots-${escapeHtml(app.slug)}">
-              ${photos.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="jumpCardSlide('${escapeHtml(app.slug)}', ${i}, event)" aria-label="Slide ${i + 1}"></button>`).join("")}
+              ${rawPhotos.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? 'active' : ''}" onclick="jumpCardSlide('${escapeHtml(app.slug)}', ${i}, event)" aria-label="Slide ${i + 1}"></button>`).join("")}
             </div>
           ` : "";
 
@@ -1793,12 +2737,12 @@
             <div class="card-slider-track" id="track-${escapeHtml(app.slug)}" onscroll="onCardTrackScroll('${escapeHtml(app.slug)}')">
               ${slides}
             </div>
-            ${isMulti ? `<span class="slider-counter" id="counter-${escapeHtml(app.slug)}">1 / ${photos.length}</span>` : ""}
+            ${isMulti ? `<span class="slider-counter" id="counter-${escapeHtml(app.slug)}">1 / ${rawPhotos.length}</span>` : ""}
             ${isMulti ? `<button type="button" class="slider-arrow prev" onclick="slideCard('${escapeHtml(app.slug)}', -1, event)" aria-label="Previous">&#8249;</button>` : ""}
             ${isMulti ? `<button type="button" class="slider-arrow next" onclick="slideCard('${escapeHtml(app.slug)}', 1, event)" aria-label="Next">&#8250;</button>` : ""}
             ${dots}
             <button type="button" class="slider-zoom-btn" onclick="openLightboxBySlug('${escapeHtml(app.slug)}', 0, event)">
-              &#128269; ${isMulti ? `View ${photos.length}` : 'Preview'}
+              &#128269; ${isMulti ? `View ${rawPhotos.length}` : 'Preview'}
             </button>
           `;
         } else {
@@ -1875,23 +2819,23 @@
       if (event) event.stopPropagation();
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app) return;
-      const photos = parsePhotoList(app);
-      if (!photos.length) return;
+      const rawPhotos = parseRawPhotoList(app);
+      if (!rawPhotos.length) return;
 
       LB_SLUG = slug;
-      LB_PHOTOS = photos;
-      LB_INDEX = Math.min(photos.length - 1, Math.max(0, startIndex || 0));
+      LB_RAW_PHOTOS = rawPhotos;
+      LB_INDEX = Math.min(rawPhotos.length - 1, Math.max(0, startIndex || 0));
 
       document.getElementById("lbTitle").textContent = app.title;
-      const isMulti = photos.length > 1;
+      const isMulti = rawPhotos.length > 1;
       document.getElementById("lbPrevBtn").style.display = isMulti ? "flex" : "none";
       document.getElementById("lbNextBtn").style.display = isMulti ? "flex" : "none";
 
       const thumbsEl = document.getElementById("lbThumbs");
       thumbsEl.style.display = isMulti ? "flex" : "none";
-      thumbsEl.innerHTML = photos.map((src, i) => `
+      thumbsEl.innerHTML = rawPhotos.map((rawUrl, i) => `
         <button type="button" class="lb-thumb ${i === LB_INDEX ? 'active' : ''}" onclick="setLightboxSlide(${i})">
-          <img src="${escapeHtml(src)}" alt="Thumb ${i + 1}" />
+          <img src="${escapeHtml(resolvePhotoUrl(rawUrl, 300))}" alt="Thumb ${i + 1}" referrerpolicy="no-referrer" data-raw-url="${escapeHtml(rawUrl)}" data-width="300" data-retry="0" onerror="handleDriveImgError(this, 'thumb')" />
         </button>
       `).join("");
 
@@ -1900,15 +2844,20 @@
     }
 
     function updateLightboxView() {
-      if (!LB_PHOTOS.length) return;
-      document.getElementById("lbImg").src = LB_PHOTOS[LB_INDEX];
-      document.getElementById("lbCounter").textContent = `Screenshot ${LB_INDEX + 1} of ${LB_PHOTOS.length}`;
+      if (!LB_RAW_PHOTOS.length) return;
+      const rawUrl = LB_RAW_PHOTOS[LB_INDEX];
+      const lbImg = document.getElementById("lbImg");
+      lbImg.dataset.rawUrl = rawUrl;
+      lbImg.dataset.width = "1400";
+      lbImg.dataset.retry = "0";
+      lbImg.src = resolvePhotoUrl(rawUrl, 1400);
+      document.getElementById("lbCounter").textContent = `Screenshot ${LB_INDEX + 1} of ${LB_RAW_PHOTOS.length}`;
       Array.from(document.getElementById("lbThumbs").children).forEach((el, i) => el.classList.toggle("active", i === LB_INDEX));
     }
     function setLightboxSlide(idx) { LB_INDEX = idx; updateLightboxView(); }
     function stepLightbox(delta) {
-      if (LB_PHOTOS.length <= 1) return;
-      LB_INDEX = (LB_INDEX + delta + LB_PHOTOS.length) % LB_PHOTOS.length;
+      if (LB_RAW_PHOTOS.length <= 1) return;
+      LB_INDEX = (LB_INDEX + delta + LB_RAW_PHOTOS.length) % LB_RAW_PHOTOS.length;
       updateLightboxView();
     }
     function closeLightbox() { document.getElementById("lightboxModal").classList.remove("open"); }
@@ -1942,50 +2891,7 @@
       `).join("");
     }
 
-    // ================= FULL-SCREEN WORKSPACE & SWITCHER =================
-    function renderWorkspaceSwitcher() {
-      const listEl = document.getElementById("wsSwitcherList");
-      if (!listEl) return;
-      listEl.innerHTML = APPS_LIST.map(a => {
-        const isCurrent = ACTIVE_APP && a.slug === ACTIVE_APP.slug;
-        return `
-          <button type="button" class="sw-item ${isCurrent ? 'active' : ''}" onclick="switchFromMenu('${escapeHtml(a.slug)}')">
-            <div class="sw-item-info">
-              <span class="sw-item-name">${escapeHtml(a.title)}</span>
-              <span class="sw-item-cat">${escapeHtml(a.category)}</span>
-            </div>
-            ${isCurrent ? '<span class="sw-active-dot" title="Active"></span>' : '<span style="color:var(--muted);font-size:12px;">&rarr;</span>'}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function toggleAppSwitcher(forceState) {
-      const wrap = document.getElementById("wsSwitcherWrap");
-      const backdrop = document.getElementById("switcherBackdrop");
-      const shouldOpen = typeof forceState === "boolean" ? forceState : !wrap.classList.contains("open");
-      wrap.classList.toggle("open", shouldOpen);
-      backdrop.classList.toggle("open", shouldOpen);
-    }
-
-    function switchFromMenu(slug) {
-      toggleAppSwitcher(false);
-      if (ACTIVE_APP && ACTIVE_APP.slug === slug) return;
-      launchApp(slug, true);
-    }
-
-    function showCredFloatFromMenu() {
-      toggleAppSwitcher(false);
-      document.getElementById("wsCredFloat").classList.add("show");
-    }
-
-    function reloadWorkspace() {
-      toggleAppSwitcher(false);
-      if (!ACTIVE_APP) return;
-      document.getElementById("stageLoader").style.display = "flex";
-      document.getElementById("appFrame").src = ACTIVE_APP.liveUrl;
-    }
-
+    // ================= FULL-SCREEN WORKSPACE =================
     function launchApp(slug, pushUrl) {
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app || !app.liveUrl) return;
@@ -1996,26 +2902,23 @@
       }
 
       ACTIVE_APP = app;
-      toggleAppSwitcher(false);
+      closeMobileDrawer();
 
       if (pushUrl) {
         try { history.pushState({ slug: app.slug }, app.title, "/" + app.slug); } catch (e) {}
       }
 
-      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim();
-      document.title = brand ? `${app.title} | ${brand}` : app.title;
+      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim() || "Field Incharge";
+      document.title = `${app.title} | ${brand}`;
       document.body.classList.add("app-open");
       document.getElementById("portalView").style.display = "none";
       document.getElementById("workspaceView").classList.add("active");
 
-      renderWorkspaceSwitcher();
       updateCoffeeVisibility();
 
       const hasCreds = Boolean(app.demoLoginId || app.demoPassword);
       const credFloat = document.getElementById("wsCredFloat");
       const credItems = document.getElementById("wsCredItems");
-      document.getElementById("swCredBtn").style.display = hasCreds ? "inline-block" : "none";
-      document.getElementById("swApkBtn").style.display = app.apkUrl ? "inline-block" : "none";
 
       if (hasCreds) {
         credItems.innerHTML = `
@@ -2051,7 +2954,6 @@
 
     function closeWorkspace(pushUrl) {
       ACTIVE_APP = null;
-      toggleAppSwitcher(false);
       document.body.classList.remove("app-open");
       document.getElementById("workspaceView").classList.remove("active");
       document.getElementById("wsCredFloat").classList.remove("show");
@@ -2059,14 +2961,15 @@
       document.getElementById("portalView").style.display = "block";
       updateCoffeeVisibility();
 
-      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim();
+      const brand = String(PORTAL_SETTINGS.BRAND_NAME || "").trim() || "Field Incharge";
       const tag = String(PORTAL_SETTINGS.BRAND_TAGLINE || "").trim();
       const customTitle = String(PORTAL_SETTINGS.PAGE_TITLE || "").trim();
-      document.title = customTitle || (brand ? (tag ? `${brand} | ${tag}` : brand) : "Applications");
+      document.title = customTitle || (tag ? `${brand} | ${tag}` : brand);
 
       if (pushUrl) {
         try { history.pushState({}, "", "/"); } catch (e) {}
       }
+      window.scrollTo(0, 0);
     }
 
     window.addEventListener("popstate", () => {
@@ -2083,7 +2986,7 @@
         return;
       }
       if (e.key === "Escape") {
-        toggleAppSwitcher(false);
+        closeMobileDrawer();
         closeCoffeeModal();
         closeApkModal();
         closeQuoteModal();
@@ -2097,10 +3000,6 @@
       document.getElementById("apkModalTitle").textContent = app.title + " — Android APK";
       document.getElementById("apkDownloadBtn").href = resolveDirectDownloadUrl(app.apkUrl);
       document.getElementById("apkModal").classList.add("open");
-    }
-    function openApkForActiveApp() {
-      toggleAppSwitcher(false);
-      if (ACTIVE_APP) openApkBySlug(ACTIVE_APP.slug);
     }
     function closeApkModal() { document.getElementById("apkModal").classList.remove("open"); }
 
@@ -2148,7 +3047,7 @@
         if (data && data.leadId) leadId = data.leadId;
       } catch (err) {}
 
-      const waNum = String(PORTAL_SETTINGS.WHATSAPP_NUMBER || "918007389008").replace(/\D/g, "");
+      const waNum = String(PORTAL_SETTINGS.WHATSAPP_NUMBER || DEFAULT_WHATSAPP).replace(/\D/g, "") || DEFAULT_WHATSAPP;
       const waMsg = [
         `Hello ${PORTAL_SETTINGS.BRAND_NAME || 'Team'},`,
         `Inquiry for *${payload.appName}* (${payload.planType})`,
@@ -2174,7 +3073,6 @@
       renderCategoryFilters();
       renderApps();
       renderPricingPlans();
-      if (ACTIVE_APP) renderWorkspaceSwitcher();
 
       if (checkRoute) {
         const slug = getCurrentSlugFromPath();
@@ -2213,6 +3111,7 @@
       }
     }
 
+    initCorporateEffects();
     initDraggableCoffee();
     const appFrameEl = document.getElementById("appFrame");
     if (appFrameEl) appFrameEl.addEventListener("load", onFrameLoaded);
