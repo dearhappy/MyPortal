@@ -1290,7 +1290,6 @@
       .nav-toggle { display: inline-flex; }
     }
     @media (max-width: 720px) {
-      /* Override inline JS display so Support never overflows mobile navbar (available inside drawer) */
       .btn-nav-ghost { display: none !important; }
     }
     @media (max-width: 640px) {
@@ -1762,6 +1761,8 @@
       <iframe
         id="appFrame"
         class="app-iframe"
+        loading="eager"
+        referrerpolicy="no-referrer-when-downgrade"
         allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
         allowfullscreen>
       </iframe>
@@ -1936,12 +1937,13 @@
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx9Em41E9xQt08Mf3vONHFzV36fHxotkO7OaPkcbqD5pLuMzfDzc6mXzRopfpmDmwWW/exec";
     const DEFAULT_WHATSAPP = "918007389008";
 
-    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V9";
+    const LOCAL_CACHE_KEY = "FI_PORTAL_CACHE_V10";
     let PORTAL_SETTINGS = {};
     let APPS_LIST = [];
     let PRICING_PLANS = [];
     let ACTIVE_CATEGORY = "All";
     let ACTIVE_APP = null;
+    let STAGE_LOADER_TIMER = null;
 
     // Lightbox state
     let LB_SLUG = "";
@@ -2891,7 +2893,15 @@
       `).join("");
     }
 
-    // ================= FULL-SCREEN WORKSPACE =================
+    // ================= FULL-SCREEN WORKSPACE (WITH SAFE LOADER TIMEOUT) =================
+    function hideStageLoader() {
+      if (STAGE_LOADER_TIMER) {
+        clearTimeout(STAGE_LOADER_TIMER);
+        STAGE_LOADER_TIMER = null;
+      }
+      document.getElementById("stageLoader").style.display = "none";
+    }
+
     function launchApp(slug, pushUrl) {
       const app = APPS_LIST.find(a => a.slug === slug);
       if (!app || !app.liveUrl) return;
@@ -2941,6 +2951,9 @@
 
       document.getElementById("stageLoaderText").textContent = "Opening " + app.title + "...";
       document.getElementById("stageLoader").style.display = "flex";
+      if (STAGE_LOADER_TIMER) clearTimeout(STAGE_LOADER_TIMER);
+      STAGE_LOADER_TIMER = setTimeout(hideStageLoader, 3000);
+
       document.getElementById("appFrame").src = app.liveUrl;
       window.scrollTo(0, 0);
     }
@@ -2948,12 +2961,13 @@
     function onFrameLoaded() {
       const frame = document.getElementById("appFrame");
       if (frame && frame.src && frame.src !== "about:blank") {
-        document.getElementById("stageLoader").style.display = "none";
+        hideStageLoader();
       }
     }
 
     function closeWorkspace(pushUrl) {
       ACTIVE_APP = null;
+      hideStageLoader();
       document.body.classList.remove("app-open");
       document.getElementById("workspaceView").classList.remove("active");
       document.getElementById("wsCredFloat").classList.remove("show");
@@ -3078,6 +3092,11 @@
         const slug = getCurrentSlugFromPath();
         if (slug && APPS_LIST.some(a => a.slug === slug)) {
           launchApp(slug, false);
+        }
+      } else if (ACTIVE_APP) {
+        const updated = APPS_LIST.find(a => a.slug === ACTIVE_APP.slug);
+        if (updated && updated.liveUrl && updated.liveUrl !== ACTIVE_APP.liveUrl) {
+          launchApp(updated.slug, false);
         }
       }
     }
